@@ -123,7 +123,7 @@ fieldset{border:0;padding:0;margin:0}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 .hidden{display:none!important}
 .ship{font-size:12.5px;line-height:1.35;padding:6px 9px;border-radius:10px;margin-top:2px}
-.ship.s-a{background:#e6f6ec;color:#2f6b47}.ship.s-b{background:#fff4d6;color:#7a5500}.ship.s-c{background:#f1e8ff;color:#5b3a99}.ship.s-d{background:#e3f0ff;color:#1f4f8a}.ship.s-e{background:#ffe9dc;color:#8a3f12}.ship.s-f{background:#efe6dd;color:#5e4330}
+.ship.s-a{background:#e6f6ec;color:#2f6b47}.ship.s-b{background:#fff4d6;color:#7a5500}.ship.s-c{background:#f1e8ff;color:#5b3a99}.ship.s-d{background:#e3f0ff;color:#1f4f8a}.ship.s-e{background:#ffe9dc;color:#8a3f12}.ship.s-g{background:#dff6f6;color:#1f6b6b}.ship.s-f{background:#efe6dd;color:#5e4330}
 .legend{display:grid;gap:6px;margin:0 0 14px}
 .final{background:var(--pink);border:1.5px solid var(--pink-2)!important;border-radius:16px;padding:14px 16px!important;margin-top:18px}
 .final .summary table td{border-color:var(--pink-2)}
@@ -144,8 +144,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
   <h1>MilkLove, NamtanFilm &amp; JanJingJing <span>fancon merch</span>, delivered to you in PH</h1>
   <p class="lead">Missed the <b>MilkLove</b>, <b>NamtanFilm</b> or <b>JanJingJing</b> fancon? We'll get the official merch for you and deliver it in the Philippines. Pick what you want, prices are already in pesos.</p>
   <div class="chips">
-    <span class="chip">🗓 Cut-off: <b>NamtanFilm Nov 29 · MilkLove Nov 30 · JanJingJing Dec 7 · DVD Boxsets Dec 27</b>, 11:59 PM</span>
-    <span class="chip">🚚 Pre-order items: <b>ship Dec to Mar</b></span>
+    <span class="chip">🗓 Cut-off: <b>NamtanFilm Nov 29 · MilkLove Nov 30 · JanJingJing Dec 7 · MuvMuv Bubble Puff &amp; Bag Tag Dec 13 · DVD Boxsets Dec 27</b>, 11:59 PM</span>
+    <span class="chip">🚚 Pre-order items: <b>ship Dec to Apr</b></span>
   </div>
   <div class="closed-note" role="status">
     <b>Round 2 is open! 🎉</b> Missed the fancon? Order the official <b>MilkLove</b> fancon merch until <b>Nov 30</b> , <b>NamtanFilm</b> fancon merch until <b>Nov 29</b> and <b>JanJingJing</b> fancon merch until <b>Dec 7</b> (11:59 PM). Yoonighty YO★ caps are also on hand at ₱1,100.
@@ -185,6 +185,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
     <div class="ship s-d" data-g="D">🔵 <b>D · Pre-order</b>: Acrylic Photo Display Set and T-shirt, ship early January 2027</div>
     <div class="ship s-e" data-g="E">🟠 <b>E · Pre-order</b>: Jewel Vixen Rouge Doll Keychain, ships late February 2027</div>
     <div class="ship s-f" data-g="F">🟤 <b>F · Pre-order</b>: Jewel Huggables Plush and DVD Boxsets, ship early March 2027</div>
+    <div class="ship s-g" data-g="G">🩵 <b>G · Pre-order</b>: MuvMuv Bubble Puff Doll Keychain, ships early April 2027</div>
     <div class="meta" style="font-size:12.5px;color:var(--muted)">We order each group separately so in-stock items aren't held back by pre-orders. Each group is sent to you as soon as it arrives.</div>
   </div>
   <div id="grid" class="grid"></div>
@@ -303,7 +304,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-11-28 auto cutoff';
+const PAGE_VERSION = '2026-11-30 bubble puff + bag tag';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -311,6 +312,8 @@ const FANCON = [
   {id:'yo_brown', ship:'onhand', name:'Yoonighty YO★ Cap (Beige / Brown)', thb:0, fixed:1100, max:3, taken:0, onhand:true, meta:'On hand, bought in Bangkok', tag:'On hand'},
   {id:'yo_grey', ship:'onhand', name:'Yoonighty YO★ Cap (White / Grey)', thb:0, fixed:1100, max:3, taken:0, onhand:true, meta:'On hand, bought in Bangkok', tag:'On hand'},
   {id:'dvd', ship:'F', shipg:1000, fixed:5600, cutoff:'2026-12-27T23:59:59+08:00', name:'MilkLove Whimsical House Fancon DVD Boxset', thb:2190, max:5, taken:0, meta:'2 DVDs · 100-page photobook · 4 signed photocards · 13 postcards · 6 special photocards (1 random of 2) · paper doll house · thank you card · order until Dec 27', tag:'Pre-order'},
+  {id:'bubble', ship:'G', shipg:80, name:'MuvMuv Bubble Puff Doll Keychain', thb:590, max:5, taken:0, cutoff:'2026-12-13T23:59:59+08:00', meta:'≈ 12 cm · squeeze it and a balloon pops out · order until Dec 13', tag:'Pre-order'},
+  {id:'bagtag', ship:'A', shipg:60, name:'Baby MuvMuv Rubber Bag Tag', thb:390, max:5, taken:0, cutoff:'2026-12-13T23:59:59+08:00', meta:'Flexible rubber luggage tag · write your details on the back · order until Dec 13', tag:'In stock'},
   {id:'talkie',shipg:300, ship:'C', name:'Talkie MuvMuv Doll Keychain', thb:990, max:5, taken:0, meta:'17 cm · 14 voice messages', tag:'Pre-order'},
   {id:'acrylic',shipg:400, ship:'B', name:'Acrylic Photo Display Set', thb:650, max:5, taken:0, meta:'19 × 14.8 cm · photocard 5.5 × 8.5 cm', tag:'Pre-order'},
   {id:'holder',shipg:250, ship:'A', name:'MuvMuv Card Holder with Photocard', thb:350, max:5, taken:0, meta:'12 × 14.7 cm · photocard 5.5 × 8.5 cm'},
@@ -380,6 +383,7 @@ const SHIP = {
   D:{cls:'s-d', txt:'🔵 <b>D · Pre-order</b> · ships early January 2027'},
   E:{cls:'s-e', txt:'🟠 <b>E · Pre-order</b> · ships late February 2027'},
   F:{cls:'s-f', txt:'🟤 <b>F · Pre-order</b> · ships early March 2027'},
+  G:{cls:'s-g', txt:'🩵 <b>G · Pre-order</b> · ships early April 2027'},
   onhand:{cls:'s-a', txt:'🟢 <b>On hand</b> · ships from Nov 21'}
 };
 // price = (baht + 12% markup in baht + est. GMMTV shipping to PH in baht) × ₱1.92, rounded up to the peso
@@ -430,7 +434,7 @@ function renderGrid(){
   const used=new Set(list.filter(i=>!i.closed).map(i=>i.ship)); document.querySelectorAll('.legend [data-g]').forEach(el=>el.classList.toggle('hidden',!used.has(el.dataset.g)));
   document.getElementById('shopnote').classList.toggle('hidden',tab!=='shop');
   document.getElementById('tabnote').textContent = tab==='fancon'
-    ? 'Official Milk Love Whimsical House Fancon merchandise. Merch orders close Nov 30, 11:59 PM · DVD Boxset orders close Dec 27, 11:59 PM.'
+    ? 'Official Milk Love Whimsical House Fancon merchandise. Merch orders close Nov 30, 11:59 PM · Bubble Puff Keychain & Bag Tag close Dec 13 · DVD Boxset closes Dec 27, 11:59 PM.'
     : tab==='namtan' ? 'Official NamtanFilm Glamorous Fancon merchandise. Merch orders close Nov 29, 11:59 PM · DVD Boxset orders close Dec 27, 11:59 PM.'
     : tab==='jj' ? 'Official JanJingJing Bewitch You Fancon merchandise. Orders close Dec 7, 11:59 PM.'
     : 'In-stock MuvMuv & MilkLove items from the GMMTV Shop. Order them on their own, or pick one as a backup.';
