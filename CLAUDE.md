@@ -61,3 +61,9 @@ Same UI as the earlier Claude-hosted tracker, now on **Firebase** (project `casi
 ## Working with Cath
 - Show changes on a phone-width screenshot before publishing when the change is visual.
 - Commit as `cathlauron`, then confirm the Pages build finished and the live page loads.
+
+## Pricing update (Nov 30, 2026)
+- Round-2 price = (baht × 1.12 + weight_g × shipping rate) × ₱1.92, rounded to the nearest ₱10.
+- Shipping rate for **new items is ฿0.80/g** (`SHIP_PER_G`). Small GMMTV parcels cost ≈ ฿0.80/g (฿880 for 1,100 g); ฿0.50/g lost money on small carts.
+- Items listed before Nov 30 carry `shipRate:0.5` so their prices stay the same. Don't add `shipRate` to new items.
+- Pre-orders go in separate GMMTV checkouts from in-stock items (GMMTV ships a whole order on its latest date).

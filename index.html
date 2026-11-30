@@ -304,55 +304,55 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-11-30 bubble puff + bag tag';
+const PAGE_VERSION = '2026-11-30 ship rate 0.80 for new items';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
 const FANCON = [
   {id:'yo_brown', ship:'onhand', name:'Yoonighty YO★ Cap (Beige / Brown)', thb:0, fixed:1100, max:3, taken:0, onhand:true, meta:'On hand, bought in Bangkok', tag:'On hand'},
   {id:'yo_grey', ship:'onhand', name:'Yoonighty YO★ Cap (White / Grey)', thb:0, fixed:1100, max:3, taken:0, onhand:true, meta:'On hand, bought in Bangkok', tag:'On hand'},
-  {id:'dvd', ship:'F', shipg:1000, fixed:5600, cutoff:'2026-12-27T23:59:59+08:00', name:'MilkLove Whimsical House Fancon DVD Boxset', thb:2190, max:5, taken:0, meta:'2 DVDs · 100-page photobook · 4 signed photocards · 13 postcards · 6 special photocards (1 random of 2) · paper doll house · thank you card · order until Dec 27', tag:'Pre-order'},
-  {id:'bubble', ship:'G', shipg:80, name:'MuvMuv Bubble Puff Doll Keychain', thb:590, max:5, taken:0, cutoff:'2026-12-13T23:59:59+08:00', meta:'≈ 12 cm · squeeze it and a balloon pops out · order until Dec 13', tag:'Pre-order'},
-  {id:'bagtag', ship:'A', shipg:60, name:'Baby MuvMuv Rubber Bag Tag', thb:390, max:5, taken:0, cutoff:'2026-12-13T23:59:59+08:00', meta:'Flexible rubber luggage tag · write your details on the back · order until Dec 13', tag:'In stock'},
-  {id:'talkie',shipg:300, ship:'C', name:'Talkie MuvMuv Doll Keychain', thb:990, max:5, taken:0, meta:'17 cm · 14 voice messages', tag:'Pre-order'},
-  {id:'acrylic',shipg:400, ship:'B', name:'Acrylic Photo Display Set', thb:650, max:5, taken:0, meta:'19 × 14.8 cm · photocard 5.5 × 8.5 cm', tag:'Pre-order'},
-  {id:'holder',shipg:250, ship:'A', name:'MuvMuv Card Holder with Photocard', thb:350, max:5, taken:0, meta:'12 × 14.7 cm · photocard 5.5 × 8.5 cm'},
-  {id:'tps',   shipg:150, ship:'A', name:'Transparent Photo Set', thb:370, max:10, taken:0, meta:'4 transparent photocards, 1 photo strip, 1 photo keychain'},
-  {id:'randoll',shipg:110, ship:'A', name:'MuvMuv Random Doll Keychain (single box)', thb:450, max:6, taken:0, meta:'1 sealed blind box · 7 designs (1 secret)', tag:'Random'},
-  {id:'randoll_set',shipg:650, ship:'A', name:'MuvMuv Random Doll Keychain (whole set, 6 boxes)', thb:2700, max:3, taken:0, meta:'6 sealed blind boxes · 7 designs (1 secret)', tag:'Random'},
-  {id:'headband',shipg:100, ship:'A', name:'MuvMuv Headband', thb:200, max:5, taken:0, meta:'≈ 24 × 5.5 cm'},
-  {id:'bag',   shipg:600, ship:'A', name:'MuvMuv Journey Bag', thb:1290, max:5, taken:0, meta:'31 × 24 × 12 cm · with postcard'},
-  {id:'strap', shipg:60, ship:'A', name:'MuvMuv Rubber Phone Strap', thb:250, max:5, taken:0, meta:'2.3 × 20.8 cm'},
+  {id:'dvd', ship:'F', shipg:1000, shipRate:0.5, fixed:5600, cutoff:'2026-12-27T23:59:59+08:00', name:'MilkLove Whimsical House Fancon DVD Boxset', thb:2190, max:5, taken:0, meta:'2 DVDs · 100-page photobook · 4 signed photocards · 13 postcards · 6 special photocards (1 random of 2) · paper doll house · thank you card · order until Dec 27', tag:'Pre-order'},
+  {id:'bubble', ship:'G', shipg:80, shipRate:0.5, name:'MuvMuv Bubble Puff Doll Keychain', thb:590, max:5, taken:0, cutoff:'2026-12-13T23:59:59+08:00', meta:'≈ 12 cm · squeeze it and a balloon pops out · order until Dec 13', tag:'Pre-order'},
+  {id:'bagtag', ship:'A', shipg:60, shipRate:0.5, name:'Baby MuvMuv Rubber Bag Tag', thb:390, max:5, taken:0, cutoff:'2026-12-13T23:59:59+08:00', meta:'Flexible rubber luggage tag · write your details on the back · order until Dec 13', tag:'In stock'},
+  {id:'talkie',shipg:300, shipRate:0.5, ship:'C', name:'Talkie MuvMuv Doll Keychain', thb:990, max:5, taken:0, meta:'17 cm · 14 voice messages', tag:'Pre-order'},
+  {id:'acrylic',shipg:400, shipRate:0.5, ship:'B', name:'Acrylic Photo Display Set', thb:650, max:5, taken:0, meta:'19 × 14.8 cm · photocard 5.5 × 8.5 cm', tag:'Pre-order'},
+  {id:'holder',shipg:250, shipRate:0.5, ship:'A', name:'MuvMuv Card Holder with Photocard', thb:350, max:5, taken:0, meta:'12 × 14.7 cm · photocard 5.5 × 8.5 cm'},
+  {id:'tps',   shipg:150, shipRate:0.5, ship:'A', name:'Transparent Photo Set', thb:370, max:10, taken:0, meta:'4 transparent photocards, 1 photo strip, 1 photo keychain'},
+  {id:'randoll',shipg:110, shipRate:0.5, ship:'A', name:'MuvMuv Random Doll Keychain (single box)', thb:450, max:6, taken:0, meta:'1 sealed blind box · 7 designs (1 secret)', tag:'Random'},
+  {id:'randoll_set',shipg:650, shipRate:0.5, ship:'A', name:'MuvMuv Random Doll Keychain (whole set, 6 boxes)', thb:2700, max:3, taken:0, meta:'6 sealed blind boxes · 7 designs (1 secret)', tag:'Random'},
+  {id:'headband',shipg:100, shipRate:0.5, ship:'A', name:'MuvMuv Headband', thb:200, max:5, taken:0, meta:'≈ 24 × 5.5 cm'},
+  {id:'bag',   shipg:600, shipRate:0.5, ship:'A', name:'MuvMuv Journey Bag', thb:1290, max:5, taken:0, meta:'31 × 24 × 12 cm · with postcard'},
+  {id:'strap', shipg:60, shipRate:0.5, ship:'A', name:'MuvMuv Rubber Phone Strap', thb:250, max:5, taken:0, meta:'2.3 × 20.8 cm'},
   {id:'card', soldout:true, name:'Collectible Random Card', thb:200, fixed:550, closed:true, max:10, taken:0, meta:'Sold out', tag:'Random'},
   {id:'gasha', name:'GMMTV Gasha Flip Acrylic Keychain', thb:200, fixed:475, closed:true, max:10, taken:0, meta:'≈ 4.7 cm · 1 random gasha capsule · 7 designs (1 secret)', tag:'Random'}
 ];
 const JJ = [
-  {id:'jj_doll', ship:'E', shipg:300, name:'JanJingJing Jewel Vixen Rouge Doll Keychain', thb:890, max:5, taken:0, meta:'17 cm', tag:'Pre-order'},
-  {id:'jj_acrylic', ship:'D', shipg:400, name:'JanJingJing Acrylic Photo Display Set', thb:650, max:5, taken:0, meta:'19 × 13.4 cm · with photocard 5.5 × 8.5 cm', tag:'Pre-order'},
-  {id:'jj_tee_white', ship:'D', shipg:250, name:'JanJingJing Official T-Shirt (White)', thb:750, max:5, taken:0, meta:'White version · with postcard 5 × 7 in', sizes:['S','M','L','XL','XXL'], tag:'Pre-order'},
-  {id:'jj_tee_black', ship:'D', shipg:250, name:'JanJingJing Official T-Shirt (Black)', thb:750, max:5, taken:0, meta:'Black version · with postcard 5 × 7 in', sizes:['S','M','L','XL','XXL'], tag:'Pre-order'},
-  {id:'jj_tps', ship:'A', shipg:150, name:'JanJingJing Transparent Photo Set', thb:390, max:10, taken:0, meta:'4 transparent photocards, 2 photo strips, 1 photo keychain'},
-  {id:'jj_plush', ship:'F', shipg:500, name:'Jewel Huggables Plush', thb:1190, max:5, taken:0, meta:'44 cm', tag:'Pre-order'},
-  {id:'jj_randoll', ship:'A', shipg:110, name:'Jewel Random Doll Keychain (single box)', thb:450, max:6, taken:0, meta:'1 sealed blind box · 7 designs (1 secret)', tag:'Random'},
-  {id:'jj_randoll_set', ship:'A', shipg:650, name:'Jewel Random Doll Keychain (whole set, 6 boxes)', thb:2700, max:3, taken:0, meta:'6 sealed blind boxes · 7 designs (1 secret)', tag:'Random'},
-  {id:'jj_holder', closed:true, soldout:true, ship:'A', shipg:250, name:'Jewel Card Holder with Photocard', thb:350, max:0, taken:0, meta:'11.6 × 15 cm · photocard 5.5 × 8.5 cm'},
-  {id:'jj_bag', ship:'A', shipg:600, name:'Jewel Journey Bag', thb:1290, max:5, taken:0, meta:'31 × 24 × 12 cm · with postcard'},
-  {id:'jj_headband', ship:'A', shipg:100, name:'Jewel Headband', thb:200, max:5, taken:0, meta:'≈ 24 × 5.5 cm'},
-  {id:'jj_strap', ship:'A', shipg:60, name:'Jewel Rubber Phone Strap', thb:250, max:5, taken:0, meta:'2.5 × 20.8 cm'},
+  {id:'jj_doll', ship:'E', shipg:300, shipRate:0.5, name:'JanJingJing Jewel Vixen Rouge Doll Keychain', thb:890, max:5, taken:0, meta:'17 cm', tag:'Pre-order'},
+  {id:'jj_acrylic', ship:'D', shipg:400, shipRate:0.5, name:'JanJingJing Acrylic Photo Display Set', thb:650, max:5, taken:0, meta:'19 × 13.4 cm · with photocard 5.5 × 8.5 cm', tag:'Pre-order'},
+  {id:'jj_tee_white', ship:'D', shipg:250, shipRate:0.5, name:'JanJingJing Official T-Shirt (White)', thb:750, max:5, taken:0, meta:'White version · with postcard 5 × 7 in', sizes:['S','M','L','XL','XXL'], tag:'Pre-order'},
+  {id:'jj_tee_black', ship:'D', shipg:250, shipRate:0.5, name:'JanJingJing Official T-Shirt (Black)', thb:750, max:5, taken:0, meta:'Black version · with postcard 5 × 7 in', sizes:['S','M','L','XL','XXL'], tag:'Pre-order'},
+  {id:'jj_tps', ship:'A', shipg:150, shipRate:0.5, name:'JanJingJing Transparent Photo Set', thb:390, max:10, taken:0, meta:'4 transparent photocards, 2 photo strips, 1 photo keychain'},
+  {id:'jj_plush', ship:'F', shipg:500, shipRate:0.5, name:'Jewel Huggables Plush', thb:1190, max:5, taken:0, meta:'44 cm', tag:'Pre-order'},
+  {id:'jj_randoll', ship:'A', shipg:110, shipRate:0.5, name:'Jewel Random Doll Keychain (single box)', thb:450, max:6, taken:0, meta:'1 sealed blind box · 7 designs (1 secret)', tag:'Random'},
+  {id:'jj_randoll_set', ship:'A', shipg:650, shipRate:0.5, name:'Jewel Random Doll Keychain (whole set, 6 boxes)', thb:2700, max:3, taken:0, meta:'6 sealed blind boxes · 7 designs (1 secret)', tag:'Random'},
+  {id:'jj_holder', closed:true, soldout:true, ship:'A', shipg:250, shipRate:0.5, name:'Jewel Card Holder with Photocard', thb:350, max:0, taken:0, meta:'11.6 × 15 cm · photocard 5.5 × 8.5 cm'},
+  {id:'jj_bag', ship:'A', shipg:600, shipRate:0.5, name:'Jewel Journey Bag', thb:1290, max:5, taken:0, meta:'31 × 24 × 12 cm · with postcard'},
+  {id:'jj_headband', ship:'A', shipg:100, shipRate:0.5, name:'Jewel Headband', thb:200, max:5, taken:0, meta:'≈ 24 × 5.5 cm'},
+  {id:'jj_strap', ship:'A', shipg:60, shipRate:0.5, name:'Jewel Rubber Phone Strap', thb:250, max:5, taken:0, meta:'2.5 × 20.8 cm'},
   {id:'jj_card', soldout:true, name:'JanJingJing Collectible Random Card', thb:200, max:0, taken:0, closed:true, meta:'Sold out at GMMTV', tag:'Random'},
 ];
 const NAMTAN = [
-  {id:'nf_dvd', ship:'F', shipg:1000, fixed:5600, cutoff:'2026-12-27T23:59:59+08:00', name:'NamtanFilm Glamorous Fancon DVD Boxset', thb:2190, max:5, taken:0, meta:'2 DVDs · 100-page photobook · 4 signed photocards · 13 postcards · 6 special photocards (1 random of 2) · paper hand fan with acrylic keychain · 2 thank you cards · order until Dec 27', tag:'Pre-order'},
-  {id:'nf_talkie', ship:'C', shipg:300, name:'NamtanFilm Talkie Lunar Doll Keychain', thb:990, max:5, taken:0, meta:'15 cm · 14 voice messages (Thai)', tag:'Pre-order'},
-  {id:'nf_acrylic', ship:'B', shipg:400, name:'NamtanFilm Acrylic Photo Display Set', thb:650, max:5, taken:0, meta:'Acrylic stand set with photo frame', tag:'Pre-order'},
-  {id:'nf_tps', ship:'A', shipg:150, name:'NamtanFilm Transparent Photo Set', thb:390, max:10, taken:0, meta:'4 transparent photocards, 2 photo strips, 1 transparent tag'},
-  {id:'nf_tee', ship:'A', shipg:250, name:'NamtanFilm Official T-Shirt', thb:750, max:5, taken:0, meta:'Black tee with turquoise trim · with postcard', sizes:['S','M','L','XL','XXL']},
-  {id:'nf_randoll', ship:'A', shipg:110, name:'NamtanFilm Lunar Random Doll Keychain (single box)', thb:450, max:6, taken:0, meta:'1 sealed blind box · 7 designs (1 secret)', tag:'Random'},
-  {id:'nf_randoll_set', ship:'A', shipg:650, name:'NamtanFilm Lunar Random Doll Keychain (whole set, 6 boxes)', thb:2700, max:3, taken:0, meta:'6 sealed blind boxes · 7 designs (1 secret)', tag:'Random'},
-  {id:'nf_holder', closed:true, soldout:true, ship:'A', shipg:250, name:'NamtanFilm Card Holder with Photocard', thb:350, max:0, taken:0, meta:'12.3 × 14.6 cm · photocard 5.5 × 8.5 cm'},
-  {id:'nf_bag', ship:'A', shipg:600, name:'NamtanFilm Lunar Journey Bag', thb:1290, max:5, taken:0, meta:'31 × 24 × 12 cm · with postcard'},
-  {id:'nf_headband', ship:'A', shipg:100, name:'NamtanFilm Lunar Headband', thb:200, max:5, taken:0, meta:'≈ 24 × 5.5 cm'},
-  {id:'nf_strap', ship:'A', shipg:60, name:'NamtanFilm Lunar Rubber Phone Strap', thb:250, max:5, taken:0, meta:'2.3 × 20.8 cm'},
+  {id:'nf_dvd', ship:'F', shipg:1000, shipRate:0.5, fixed:5600, cutoff:'2026-12-27T23:59:59+08:00', name:'NamtanFilm Glamorous Fancon DVD Boxset', thb:2190, max:5, taken:0, meta:'2 DVDs · 100-page photobook · 4 signed photocards · 13 postcards · 6 special photocards (1 random of 2) · paper hand fan with acrylic keychain · 2 thank you cards · order until Dec 27', tag:'Pre-order'},
+  {id:'nf_talkie', ship:'C', shipg:300, shipRate:0.5, name:'NamtanFilm Talkie Lunar Doll Keychain', thb:990, max:5, taken:0, meta:'15 cm · 14 voice messages (Thai)', tag:'Pre-order'},
+  {id:'nf_acrylic', ship:'B', shipg:400, shipRate:0.5, name:'NamtanFilm Acrylic Photo Display Set', thb:650, max:5, taken:0, meta:'Acrylic stand set with photo frame', tag:'Pre-order'},
+  {id:'nf_tps', ship:'A', shipg:150, shipRate:0.5, name:'NamtanFilm Transparent Photo Set', thb:390, max:10, taken:0, meta:'4 transparent photocards, 2 photo strips, 1 transparent tag'},
+  {id:'nf_tee', ship:'A', shipg:250, shipRate:0.5, name:'NamtanFilm Official T-Shirt', thb:750, max:5, taken:0, meta:'Black tee with turquoise trim · with postcard', sizes:['S','M','L','XL','XXL']},
+  {id:'nf_randoll', ship:'A', shipg:110, shipRate:0.5, name:'NamtanFilm Lunar Random Doll Keychain (single box)', thb:450, max:6, taken:0, meta:'1 sealed blind box · 7 designs (1 secret)', tag:'Random'},
+  {id:'nf_randoll_set', ship:'A', shipg:650, shipRate:0.5, name:'NamtanFilm Lunar Random Doll Keychain (whole set, 6 boxes)', thb:2700, max:3, taken:0, meta:'6 sealed blind boxes · 7 designs (1 secret)', tag:'Random'},
+  {id:'nf_holder', closed:true, soldout:true, ship:'A', shipg:250, shipRate:0.5, name:'NamtanFilm Card Holder with Photocard', thb:350, max:0, taken:0, meta:'12.3 × 14.6 cm · photocard 5.5 × 8.5 cm'},
+  {id:'nf_bag', ship:'A', shipg:600, shipRate:0.5, name:'NamtanFilm Lunar Journey Bag', thb:1290, max:5, taken:0, meta:'31 × 24 × 12 cm · with postcard'},
+  {id:'nf_headband', ship:'A', shipg:100, shipRate:0.5, name:'NamtanFilm Lunar Headband', thb:200, max:5, taken:0, meta:'≈ 24 × 5.5 cm'},
+  {id:'nf_strap', ship:'A', shipg:60, shipRate:0.5, name:'NamtanFilm Lunar Rubber Phone Strap', thb:250, max:5, taken:0, meta:'2.3 × 20.8 cm'},
   {id:'nf_card', soldout:true, name:'NamtanFilm Collectible Random Card', thb:200, closed:true, max:10, taken:0, meta:'Sold out', tag:'Random'}
 ];
 const SHOP = [
@@ -388,9 +388,9 @@ const SHIP = {
 };
 // price = (baht + 12% markup in baht + est. GMMTV shipping to PH in baht) × ₱1.92, rounded up to the peso
 // shipping estimate: item weight (shipg, grams) × SHIP_PER_G. Cart check: 2,250 g = ฿1,060 (≈฿0.47/g) → ฿0.50/g with buffer.
-const SHIP_PER_G = 0.50;
-const price = i => i.fixed || php(i.thb, i.shipg||0);
-const php = (thb, g=0) => { const withFee = thb*(1+MARKUP) + g*SHIP_PER_G; return Math.round(Math.ceil(Math.round(withFee*RATE*100)/100)/10)*10; }; // rounded to the nearest ₱10
+const SHIP_PER_G = 0.80; // default for NEW items (small GMMTV parcels cost ≈฿0.80/g). Items listed before Nov 30 keep shipRate:0.5 so their prices don't change.
+const price = i => i.fixed || php(i.thb, i.shipg||0, i.shipRate);
+const php = (thb, g=0, rate) => { const withFee = thb*(1+MARKUP) + g*(rate ?? SHIP_PER_G); return Math.round(Math.ceil(Math.round(withFee*RATE*100)/100)/10)*10; }; // rounded to the nearest ₱10
 const peso = n => '₱' + n.toLocaleString('en-PH');
 const baht = n => '฿' + n.toLocaleString('en-US');
 const ALL = {}; FANCON.forEach(i=>{i.src='fancon';ALL[i.id]=i}); SHOP.forEach(i=>{i.src='shop';ALL[i.id]=i}); NAMTAN.forEach(i=>{i.src='namtan';ALL[i.id]=i}); JJ.forEach(i=>{i.src='jj';ALL[i.id]=i});
