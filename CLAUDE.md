@@ -67,4 +67,4 @@ Same UI as the earlier Claude-hosted tracker, now on **Firebase** (project `casi
 - Shipping rate for **new items is ฿0.80/g** (`SHIP_PER_G`). Small GMMTV parcels cost ≈ ฿0.80/g (฿880 for 1,100 g); ฿0.50/g lost money on small carts.
 - Items listed before Nov 30 carry `shipRate:0.5` so their prices stay the same. Don't add `shipRate` to new items.
 - Pre-orders go in separate GMMTV checkouts from in-stock items (GMMTV ships a whole order on its latest date).
-- **Customs (Cath asked, Nov 30):** always factor PH customs/PhilPost fees into new-item pricing and every cart profit check. No duties/taxes at ₱10,000 FOB or below, but expect ≈ ₱300–400 per GMMTV parcel in processing fees (CAO 02-2025: ₱50 up to ₱2,000, 2.5% above ₱2,000 to ₱10,000, plus forms; plus PhilPost handling). Keep each GMMTV checkout under ≈ ฿5,200 (₱10,000) — e.g. no more than 2 DVD Boxsets per checkout. Warn Cath when a cart gets close.
+- **Customs (updated Dec 2):** Cath does NOT want customs fees counted in profit checks for GMMTV orders under ₱10,000 (≈ ฿5,200). Only warn her and factor in duties/taxes if a cart goes over ₱10,000 — e.g. no more than 2 DVD Boxsets per checkout.
