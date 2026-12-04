@@ -68,3 +68,18 @@ Same UI as the earlier Claude-hosted tracker, now on **Firebase** (project `casi
 - Items listed before Nov 30 carry `shipRate:0.5` so their prices stay the same. Don't add `shipRate` to new items.
 - Pre-orders go in separate GMMTV checkouts from in-stock items (GMMTV ships a whole order on its latest date).
 - **Customs (updated Dec 2):** Cath does NOT want customs fees counted in profit checks for GMMTV orders under ₱10,000 (≈ ฿5,200). Only warn her and factor in duties/taxes if a cart goes over ₱10,000 — e.g. no more than 2 DVD Boxsets per checkout.
+
+## GMMTV Shop → Philippines shipping log (Cath asked to keep every real checkout figure)
+Add each new checkout she shares. Use this table, not a per-gram guess, when checking a cart.
+| Cart weight | Shipping |
+|---|---|
+| 400 g | ฿720 |
+| 800 g | ฿720 |
+| 1,100 g | ฿880 |
+| 1,200 g | ฿880 |
+| 1,300 g | ฿880 |
+| 1,500 g | ฿880 |
+| 1,700 g | ฿880 |
+| 2,000 g | ฿880 |
+| 2,250 g | ฿1,060 |
+Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more (฿1,060 at 2.25 kg). Fill a cart up to 2 kg when possible.
