@@ -85,7 +85,7 @@ Add each new checkout she shares. Use this table, not a per-gram guess, when che
 Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more (฿1,060 at 2.25 kg). Fill a cart up to 2 kg when possible.
 
 ## Dragon Courier (Thai forwarder) — quote received Dec 6, 2026
-- Bangkok office (GMMTV can deliver here): 217/3 Crystal Garden Bldg., 3rd floor, Sukhumvit Soi 4, Klongtoey, Bangkok 10110. Put Cath's full name, contact and **customer code EP5S2U8** on each box; send them a photo.
+- Bangkok office (GMMTV can deliver here): 217/3 Crystal Garden Bldg., 3rd floor, Sukhumvit Soi 4, Klongtoey, Bangkok 10110. Account is under **Angelita Punzalan** (Cath's partner). GMMTV checkout: recipient **"Angelita Punzalan – EP5S2U8"**, phone **02 656 9019** (Dragon office line), their office address. They repack into a smaller box for free.
 - Contact: LINE "Dragon Courier", FB "Dragon Courier Service Thailand", +66 65 937 0812, WhatsApp +66 97 919 0199, info@dragoncourier.com. 30+ yrs, family owned.
 - Express air, **duties & taxes included** (nothing to pay in PH), door-to-door with tracking, no min/max weight, optional insurance.
 - Cavite = Luzon zone 31-C, 2–6 working days (J&T/GO21). Pick-up option at GO21, Lot 3-C Victoria Park, Manila Doctors Village, Almanza Uno, Las Piñas (Mon–Sat 9–18, bring photo ID) — cheaper.
@@ -93,4 +93,5 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
   0.5 kg 349/338 · 1 kg 457/416 · 1.5 kg 530/494 · 2 kg 612/571 · 2.5 kg 711/665 · 3 kg 809/758 · 3.5 kg 935/851 · 4 kg 1,033/944 · 5 kg 1,242/1,131 · 6 kg 1,450/1,317 · 8 kg 1,868/1,690 · 10 kg 2,285/2,063 · 15 kg 3,329/2,996 · 20 kg 4,372/3,928 · 30 kg 6,459/5,793. 31–70 kg: 213/165 per kg.
 - Add ≈ ฿50 GMMTV domestic delivery to their office. Vs GMMTV direct: 1 kg ฿507 vs ฿720; 2 kg ฿662 vs ฿880; 4 kg ฿1,083 vs ~฿1,760.
 - Confirmed Dec 6: prices are in **THB**. Payment: cash, bank transfer (Krung Thai Bank, Dragon Courier Co., Ltd. — details in their LINE), Thai QR / PromptPay, or **Wise** (easiest from PH). Pay **after** parcels reach their office and they confirm the final cost, **before** export. Charged by actual or volumetric weight, whichever is higher (bulky light items like plushies/hats may cost more). Insurance = 2% of insured value.
+- Quote Dec 6 for the Jewel box + headband + Polcasan Sitting Buddy + hat cart (≈1.2 kg): ฿530 to Cavite, more if volume weight is higher.
 - Still pending (they reply Monday): can they hold and combine parcels arriving on different dates, storage fee, and arrival notifications. Not used for a real shipment yet — test with one small in-stock order first.
