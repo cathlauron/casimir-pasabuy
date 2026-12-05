@@ -98,7 +98,22 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
   1. Recipient: **Angelita Punzalan – EP5S2U8** · Address: **217/3 Crystal Garden Bldg., 3rd floor, Sukhumvit Soi 4, Klongtoey, Bangkok 10110** · Phone: **02 656 9019**.
   2. Before paying, check the Thai domestic shipping fee in the cart. If it's much more than ~฿100, stop and re-compare with GMMTV direct.
   3. After placing the order, send the GMMTV order number to Dragon Courier (LINE).
-- Still pending (they reply Monday): can they hold and combine parcels arriving on different dates, storage fee, and arrival notifications. Not used for a real shipment yet — test with one small in-stock order first.
+- Not used for a real shipment yet — test with one small insured in-stock order first.
+- **Questions to ask Dragon Courier (Bebi asked to keep this list, Dec 6). Tick off and write the answer next to each:**
+  Already asked (they reply Mon Dec 7):
+  1. Can you hold parcels arriving on different dates and combine them into one shipment? For how long?
+  2. Is there a storage fee? How much, and after how many days?
+  3. Do you notify us (with a photo) when each parcel arrives at your office?
+  Still to ask:
+  4. If a box is worth more than ₱10,000, is it still duties & taxes included? Will we ever be billed extra after it ships?
+  5. If a parcel is lost or damaged on the way to the Philippines: what is the claim process, how long does it take, and how much is paid back?
+  6. Insurance (2% of declared value): does it pay the full declared value? Is it required on every shipment?
+  7. How do you compute volumetric weight (L×W×H ÷ ?), so we can estimate plushies, hats and bulky items?
+  8. Can other Thai shops (Lily House books, Jayna, Bint, Jane Yeh) send to the same address and code (EP5S2U8) and be combined with GMMTV parcels?
+  9. Can you send photos of the contents before export? Can you remove the shop's outer boxes to lower the weight?
+  10. Paying by Wise: which currency, and any extra fee on your side?
+  11. Which days do shipments leave for the Philippines (weekly cut-off), so we can set fixed pasabuy days?
+  12. Can one shipment be split and delivered to several buyers' addresses in the PH, and how much is it per extra address?
 
 ## Growth limits (agreed with Cath, Dec 6, 2026) — remind her when a round goes over
 1. **Money:** only hold as much prepaid buyer money (unshipped orders) as she could refund from her own pocket if a parcel is lost or items sell out. Raise as savings grow.
