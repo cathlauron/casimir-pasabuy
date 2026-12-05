@@ -94,4 +94,8 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - Add ≈ ฿50 GMMTV domestic delivery to their office. Vs GMMTV direct: 1 kg ฿507 vs ฿720; 2 kg ฿662 vs ฿880; 4 kg ฿1,083 vs ~฿1,760.
 - Confirmed Dec 6: prices are in **THB**. Payment: cash, bank transfer (Krung Thai Bank, Dragon Courier Co., Ltd. — details in their LINE), Thai QR / PromptPay, or **Wise** (easiest from PH). Pay **after** parcels reach their office and they confirm the final cost, **before** export. Charged by actual or volumetric weight, whichever is higher (bulky light items like plushies/hats may cost more). Insurance = 2% of insured value.
 - Quote Dec 6 for the Jewel box + headband + Polcasan Sitting Buddy + hat cart (≈1.2 kg): ฿530 to Cavite, more if volume weight is higher.
+- **GMMTV checkout checklist when shipping via Dragon (Cath asked to keep this, Dec 6):**
+  1. Recipient: **Angelita Punzalan – EP5S2U8** · Address: **217/3 Crystal Garden Bldg., 3rd floor, Sukhumvit Soi 4, Klongtoey, Bangkok 10110** · Phone: **02 656 9019**.
+  2. Before paying, check the Thai domestic shipping fee in the cart. If it's much more than ~฿100, stop and re-compare with GMMTV direct.
+  3. After placing the order, send the GMMTV order number to Dragon Courier (LINE).
 - Still pending (they reply Monday): can they hold and combine parcels arriving on different dates, storage fee, and arrival notifications. Not used for a real shipment yet — test with one small in-stock order first.
