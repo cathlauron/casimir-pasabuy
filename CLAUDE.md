@@ -99,3 +99,13 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
   2. Before paying, check the Thai domestic shipping fee in the cart. If it's much more than ~฿100, stop and re-compare with GMMTV direct.
   3. After placing the order, send the GMMTV order number to Dragon Courier (LINE).
 - Still pending (they reply Monday): can they hold and combine parcels arriving on different dates, storage fee, and arrival notifications. Not used for a real shipment yet — test with one small in-stock order first.
+
+## Growth limits (agreed with Cath, Dec 6, 2026) — remind her when a round goes over
+1. **Money:** only hold as much prepaid buyer money (unshipped orders) as she could refund from her own pocket if a parcel is lost or items sell out. Raise as savings grow.
+2. **Orders per round:** ~15–20 buyers until the first Dragon Courier test shipment arrives; 30–40 after 1–2 successful Dragon shipments (then send bigger combined 5–10 kg shipments).
+3. **Slots per item:** 5 by default; 10 only for fast sellers (Random Doll Keychains, DVD Boxsets).
+4. **Pre-orders:** cap at ~3 months wait (Feb 2027 items like Jane Yeh's KOKO are at the edge).
+5. **New sources:** add one shop at a time (test Lily House books first, then Jayna / Bint / Jane Yeh).
+6. **Time:** fixed pasabuy days (e.g. weekly checkouts, set update days) because of her night shift.
+7. **Price floor:** never below cost + shipping (e.g. DVD Boxset ≈ ₱5,050 via GMMTV direct).
+8. **When it's regular income:** look into DTI business name + BIR registration (not legal advice; she should check requirements).
