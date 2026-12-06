@@ -117,6 +117,15 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
   12. Can one shipment be split and delivered to several buyers' addresses in the PH, and how much is it per extra address?
   13. What value do you write on the customs declaration — the real purchase price we give you? Can we see the declaration before export? (Added Dec 6 after a Reddit post alleged they under-declare values; under-declaring would also shrink any insurance payout.)
 
+## Lily House (Thai GL novels, English translations) — answers received Dec 6, 2026 (LINE)
+- Shipping to PH direct: computed at checkout by weight (add to cart + enter address to see). 7–14 working days, with tracking. Their guide: import duties/taxes are the **buyer's** responsibility, not in the checkout price (refused parcel = destroyed, no refund).
+- Can deliver to **any Bangkok address** (e.g. Dragon Courier's office) — fill the address in yourself; **Thai phone number required** (use Dragon's 02 656 9020).
+- In-stock + pre-order in one order = **shipped together when all books are ready** → put pre-orders in a separate order (same rule as GMMTV).
+- Pre-orders: 7–14 days for restocked titles, ~30 days for new releases (guide: production 2–4 weeks after the pre-order period ends; [PRE] tag on pre-order items).
+- Payment: credit card on the website (overseas orders OK); wire transfer if no card; orders held 24 h.
+- Refunds (https://lily-house.com/international-shipping-guide-2/): **no refund for damaged items** — only wrong items get a full refund. Sold-out case not stated. → Damage risk is ours: tell buyers before they order, and ask Dragon to pack books well.
+- Next: compare Lily House direct-to-PH shipping (check a 1–2 kg cart at checkout) vs Lily House → Dragon office (≈free/cheap Thai delivery) + Dragon rate.
+
 ## Growth limits (agreed with Cath, Dec 6, 2026) — remind her when a round goes over
 1. **Money:** only hold as much prepaid buyer money (unshipped orders) as she could refund from her own pocket if a parcel is lost or items sell out. Raise as savings grow.
 2. **Orders per round:** ~15–20 buyers until the first Dragon Courier test shipment arrives; 30–40 after 1–2 successful Dragon shipments (then send bigger combined 5–10 kg shipments).
