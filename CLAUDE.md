@@ -85,7 +85,7 @@ Add each new checkout she shares. Use this table, not a per-gram guess, when che
 Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more (฿1,060 at 2.25 kg). Fill a cart up to 2 kg when possible.
 
 ## Dragon Courier (Thai forwarder) — quote received Dec 6, 2026
-- Bangkok office (GMMTV can deliver here): 217/3 Crystal Garden Bldg., 3rd floor, Sukhumvit Soi 4, Klongtoey, Bangkok 10110. Account is under **Angelita Punzalan** (Cath's partner). GMMTV checkout: recipient **"Angelita Punzalan – EP5S2U8"**, phone **02 656 9019** (Dragon office line), their office address. They repack into a smaller box for free.
+- Bangkok office (GMMTV can deliver here): 217/3 Crystal Garden Bldg., 3rd floor, Sukhumvit Soi 4, Klongtoey, Bangkok 10110. Account is under **Angelita Punzalan** (Cath's partner). GMMTV checkout: recipient name with code **EP5S2U8** (Angel vs Angelita Punzalan — they confirm Mon Dec 7), phone **02 656 9020** (confirmed by Dragon on LINE Dec 6), their office address. They repack into a smaller box for free.
 - Contact: LINE "Dragon Courier", FB "Dragon Courier Service Thailand", +66 65 937 0812, WhatsApp +66 97 919 0199, info@dragoncourier.com. 30+ yrs, family owned.
 - Express air, **duties & taxes included** (nothing to pay in PH), door-to-door with tracking, no min/max weight, optional insurance.
 - Cavite = Luzon zone 31-C, 2–6 working days (J&T/GO21). Pick-up option at GO21, Lot 3-C Victoria Park, Manila Doctors Village, Almanza Uno, Las Piñas (Mon–Sat 9–18, bring photo ID) — cheaper.
@@ -95,10 +95,10 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - Confirmed Dec 6: prices are in **THB**. Payment: cash, bank transfer (Krung Thai Bank, Dragon Courier Co., Ltd. — details in their LINE), Thai QR / PromptPay, or **Wise** (easiest from PH). Pay **after** parcels reach their office and they confirm the final cost, **before** export. Charged by actual or volumetric weight, whichever is higher (bulky light items like plushies/hats may cost more). Insurance = 2% of insured value.
 - Quote Dec 6 for the Jewel box + headband + Polcasan Sitting Buddy + hat cart (≈1.2 kg): ฿530 to Cavite, more if volume weight is higher.
 - **GMMTV checkout checklist when shipping via Dragon (Cath asked to keep this, Dec 6):**
-  1. Recipient: **Angelita Punzalan – EP5S2U8** · Address: **217/3 Crystal Garden Bldg., 3rd floor, Sukhumvit Soi 4, Klongtoey, Bangkok 10110** · Phone: **02 656 9019**.
+  1. Recipient: **Angel (Angelita Punzalan) EP5S2U8** until Dragon confirms the exact name on Mon Dec 7 · Address: **217/3 Crystal Garden Bldg., 3rd floor, Sukhumvit Soi 4, Klongtoey, Bangkok 10110** · Phone: **02 656 9020** (confirmed Dec 6).
   2. Before paying, check the Thai domestic shipping fee in the cart. If it's much more than ~฿100, stop and re-compare with GMMTV direct.
   3. After placing the order, send the GMMTV order number **and the Thai tracking number** to Dragon Courier (LINE) so they can follow up.
-  - Dragon's own instruction (LINE, Dec 6): mark the package and the delivery label with **"Angel EP5S2U8"**; phone **02 656 9020**; address Dragon Courier, Crystal Garden, 217/3 Sukhumvit Soi 4, Klongtoey, Bangkok 10110. ⚠ Differs from what we saved (name "Angelita Punzalan – EP5S2U8", phone 02 656 9019 = number on their website) — ask them which name/phone to use before the first checkout. Safe label meanwhile: "Angel (Angelita Punzalan) EP5S2U8".
+  - Dragon (LINE, Dec 6): mark the package and delivery label with your name + EP5S2U8. **Phone: use 02 656 9020** (they confirmed; 9019 was a conflicting number). **Label name (Angel vs Angelita Punzalan): their team confirms Mon Dec 7** — update item 1 when they answer.
 - Not used for a real shipment yet — test with one small insured in-stock order first.
 - **Questions to ask Dragon Courier (Bebi asked to keep this list, Dec 6). Tick off and write the answer next to each:**
   Already asked (they reply Mon Dec 7):
