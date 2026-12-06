@@ -114,6 +114,7 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
   10. Paying by Wise: which currency, and any extra fee on your side?
   11. Which days do shipments leave for the Philippines (weekly cut-off), so we can set fixed pasabuy days?
   12. Can one shipment be split and delivered to several buyers' addresses in the PH, and how much is it per extra address?
+  13. What value do you write on the customs declaration — the real purchase price we give you? Can we see the declaration before export? (Added Dec 6 after a Reddit post alleged they under-declare values; under-declaring would also shrink any insurance payout.)
 
 ## Growth limits (agreed with Cath, Dec 6, 2026) — remind her when a round goes over
 1. **Money:** only hold as much prepaid buyer money (unshipped orders) as she could refund from her own pocket if a parcel is lost or items sell out. Raise as savings grow.
