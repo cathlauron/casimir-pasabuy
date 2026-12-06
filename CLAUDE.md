@@ -97,7 +97,8 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - **GMMTV checkout checklist when shipping via Dragon (Cath asked to keep this, Dec 6):**
   1. Recipient: **Angelita Punzalan – EP5S2U8** · Address: **217/3 Crystal Garden Bldg., 3rd floor, Sukhumvit Soi 4, Klongtoey, Bangkok 10110** · Phone: **02 656 9019**.
   2. Before paying, check the Thai domestic shipping fee in the cart. If it's much more than ~฿100, stop and re-compare with GMMTV direct.
-  3. After placing the order, send the GMMTV order number to Dragon Courier (LINE).
+  3. After placing the order, send the GMMTV order number **and the Thai tracking number** to Dragon Courier (LINE) so they can follow up.
+  - Dragon's own instruction (LINE, Dec 6): mark the package and the delivery label with **"Angel EP5S2U8"**; phone **02 656 9020**; address Dragon Courier, Crystal Garden, 217/3 Sukhumvit Soi 4, Klongtoey, Bangkok 10110. ⚠ Differs from what we saved (name "Angelita Punzalan – EP5S2U8", phone 02 656 9019 = number on their website) — ask them which name/phone to use before the first checkout. Safe label meanwhile: "Angel (Angelita Punzalan) EP5S2U8".
 - Not used for a real shipment yet — test with one small insured in-stock order first.
 - **Questions to ask Dragon Courier (Bebi asked to keep this list, Dec 6). Tick off and write the answer next to each:**
   Already asked (they reply Mon Dec 7):
