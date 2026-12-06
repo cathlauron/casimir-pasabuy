@@ -144,11 +144,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
   <h1>MilkLove, NamtanFilm &amp; JanJingJing <span>fancon merch</span>, delivered to you in PH</h1>
   <p class="lead">Missed the <b>MilkLove</b>, <b>NamtanFilm</b> or <b>JanJingJing</b> fancon? We'll get the official merch for you and deliver it in the Philippines. Pick what you want, prices are already in pesos.</p>
   <div class="chips">
-    <span class="chip">🗓 Cut-off: <b>NamtanFilm Nov 29 · MilkLove Nov 30 · JanJingJing Dec 7 · MuvMuv Bubble Puff &amp; Bag Tag Dec 13 · DVD Boxsets Dec 27</b>, 11:59 PM</span>
+    <span class="chip">🗓 Cut-off: <b>NamtanFilm Nov 29 · MilkLove Nov 30 · JanJingJing Dec 7 (8 PM) · MuvMuv Bubble Puff &amp; Bag Tag Dec 13 · DVD Boxsets Dec 27</b>, 11:59 PM</span>
     <span class="chip">🚚 Pre-order items: <b>ship Dec to Apr</b></span>
   </div>
   <div class="closed-note" role="status">
-    <b>Round 2 is open! 🎉</b> Missed the fancon? Order the official <b>MilkLove</b> fancon merch until <b>Nov 30</b> , <b>NamtanFilm</b> fancon merch until <b>Nov 29</b> and <b>JanJingJing</b> fancon merch until <b>Dec 7</b> (11:59 PM). Yoonighty YO★ caps are also on hand at ₱1,100.
+    <b>Round 2 is open! 🎉</b> Missed the fancon? Order the official <b>MilkLove</b> fancon merch until <b>Nov 30</b> , <b>NamtanFilm</b> fancon merch until <b>Nov 29</b> and <b>JanJingJing</b> fancon merch until <b>Dec 7, 8 PM</b>. Yoonighty YO★ caps are also on hand at ₱1,100.
     <span>Already ordered in round 1? Nothing changes for you: parcels ship from Nov 21, and we'll update you in your DMs (<b>@csmrzrzr</b>).</span>
   </div>
 </header>
@@ -306,7 +306,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-04 jj dvd 5600';
+const PAGE_VERSION = '2026-12-07 jj cutoff 8pm';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -405,7 +405,7 @@ const peso = n => '₱' + n.toLocaleString('en-PH');
 const baht = n => '฿' + n.toLocaleString('en-US');
 const ALL = {}; FANCON.forEach(i=>{i.src='fancon';ALL[i.id]=i}); SHOP.forEach(i=>{i.src='shop';ALL[i.id]=i}); NAMTAN.forEach(i=>{i.src='namtan';ALL[i.id]=i}); JJ.forEach(i=>{i.src='jj';ALL[i.id]=i}); BL.forEach(i=>{i.src='bl';ALL[i.id]=i});
 // Automatic cut-off: after 11:59 PM (PH time) on each date, items close by themselves
-const CUTOFF={fancon:'2026-11-30T23:59:59+08:00', namtan:'2026-11-29T23:59:59+08:00', jj:'2026-12-07T23:59:59+08:00'};
+const CUTOFF={fancon:'2026-11-30T23:59:59+08:00', namtan:'2026-11-29T23:59:59+08:00', jj:'2026-12-07T20:00:00+08:00'};
 (function(){const now=Date.now();
   for(const [tab,list] of [['fancon',FANCON],['namtan',NAMTAN],['jj',JJ],['bl',BL]]) for(const i of list){
     const c=i.cutoff||((i.ship==='onhand'||i.ship==='transit')?null:CUTOFF[tab]); if(c&&now>Date.parse(c)) i.closed=true; }})();
@@ -446,7 +446,7 @@ function renderGrid(){
   document.getElementById('tabnote').textContent = tab==='fancon'
     ? 'Official Milk Love Whimsical House Fancon merchandise. Merch orders close Nov 30, 11:59 PM · Bubble Puff Keychain & Bag Tag close Dec 13 · DVD Boxset closes Dec 27, 11:59 PM.'
     : tab==='namtan' ? 'Official NamtanFilm Glamorous Fancon merchandise. Merch orders close Nov 29, 11:59 PM · DVD Boxset orders close Dec 27, 11:59 PM.'
-    : tab==='jj' ? 'Official JanJingJing Bewitch You Fancon merchandise. Merch orders close Dec 7, 11:59 PM · DVD Boxset closes Jan 3, 11:59 PM.'
+    : tab==='jj' ? 'Official JanJingJing Bewitch You Fancon merchandise. Merch orders close Dec 7, 8:00 PM · DVD Boxset closes Jan 3, 11:59 PM.'
     : tab==='bl' ? 'Official BL merchandise and books.'
     : 'In-stock MuvMuv & MilkLove items from the GMMTV Shop. Order them on their own, or pick one as a backup.';
 }
