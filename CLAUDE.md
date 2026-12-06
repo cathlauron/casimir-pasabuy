@@ -100,22 +100,20 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
   3. After placing the order, send the GMMTV order number **and the Thai tracking number** to Dragon Courier (LINE) so they can follow up.
   - Dragon (LINE, Dec 6): mark the package and delivery label with your name + EP5S2U8. **Phone: use 02 656 9020** (they confirmed; 9019 was a conflicting number). **Label name: "Angel EP5S2U8"** (confirmed Dec 6, 9:25 pm).
 - Not used for a real shipment yet — test with one small insured in-stock order first.
-- **Questions to ask Dragon Courier (Bebi asked to keep this list, Dec 6). Tick off and write the answer next to each:**
-  Already asked (they reply Mon Dec 7):
-  1. Can you hold parcels arriving on different dates and combine them into one shipment? For how long?
-  2. Is there a storage fee? How much, and after how many days?
-  3. Do you notify us (with a photo) when each parcel arrives at your office?
-  Still to ask:
-  4. If a box is worth more than ₱10,000, is it still duties & taxes included? Will we ever be billed extra after it ships?
-  5. If a parcel is lost or damaged on the way to the Philippines: what is the claim process, how long does it take, and how much is paid back?
-  6. Insurance (2% of declared value): does it pay the full declared value? Is it required on every shipment?
-  7. How do you compute volumetric weight (L×W×H ÷ ?), so we can estimate plushies, hats and bulky items?
-  8. Can other Thai shops (Lily House books, Jayna, Bint, Jane Yeh) send to the same address and code (EP5S2U8) and be combined with GMMTV parcels?
-  9. Can you send photos of the contents before export? Can you remove the shop's outer boxes to lower the weight?
-  10. Paying by Wise: which currency, and any extra fee on your side?
-  11. Which days do shipments leave for the Philippines (weekly cut-off), so we can set fixed pasabuy days?
-  12. Can one shipment be split and delivered to several buyers' addresses in the PH, and how much is it per extra address?
-  13. What value do you write on the customs declaration — the real purchase price we give you? Can we see the declaration before export? (Added Dec 6 after a Reddit post alleged they under-declare values; under-declaring would also shrink any insurance payout.)
+- **Questions to ask Dragon Courier (Bebi asked to keep this list, Dec 6). Answers from LINE Dec 6, 9:29 pm marked ✅; ⏳ = their team replies Mon Dec 7:**
+  1. ⏳ Can you hold parcels arriving on different dates and combine them into one shipment? For how long?
+  2. ⏳ Storage fee? How much, after how many days?
+  3. ⏳ Do you notify us (with a photo) when each parcel arrives?
+  4. ✅ Box worth over ₱10,000: **still duty & tax included for Cavite — no separate customs bill to the receiver.**
+  5. ⏳ Lost/damaged claim process, how long, how much paid back.
+  6. ✅ Insurance: **optional**, 2% of the insured value you choose. **Covers LOSS of the box only — not damage, not delay.** Insured value has limits; they "can't promise a full-value payout". → Damage risk is ours (same as Lily House): pack well, tell buyers.
+  7. ✅ Volume weight (kg) = **L × W × H (cm) ÷ 5,000**; charged on whichever is higher, actual or volume. E.g. 30×20×15 cm box = 1.8 kg even if it weighs 1 kg.
+  8. ⏳ Can other Thai shops (Lily House, Jayna, Bint, Jane Yeh) send to "Angel EP5S2U8" and be combined with GMMTV parcels?
+  9. ✅ Repack at their office **free** if needed. ⏳ Photos of contents before export / removing shops' outer boxes.
+  10. ✅ They charge in **Thai baht only**; Wise converts when you pay. ⏳ Any extra fee on their side.
+  11. ✅ PH export days: usually **Mon, Wed, Thu, Sat**. Parcels must reach their office **at least 1 day before** export.
+  12. ⏳ Split one shipment to several PH addresses? Cost per extra address?
+  13. ✅ **You can write the real purchase value on the Dragon airway bill.** Don't put value info or paperwork (receipts) inside the box. ⏳ Seeing the declaration before export.
 
 ## Lily House (Thai GL novels, English translations) — answers received Dec 6, 2026 (LINE)
 - Shipping to PH direct: computed at checkout by weight (add to cart + enter address to see). 7–14 working days, with tracking. Their guide: import duties/taxes are the **buyer's** responsibility, not in the checkout price (refused parcel = destroyed, no refund).
