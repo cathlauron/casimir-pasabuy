@@ -101,16 +101,16 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
   - Dragon (LINE, Dec 6): mark the package and delivery label with your name + EP5S2U8. **Phone: use 02 656 9020** (they confirmed; 9019 was a conflicting number). **Label name: "Angel EP5S2U8"** (confirmed Dec 6, 9:25 pm).
 - Not used for a real shipment yet — test with one small insured in-stock order first.
 - **Questions to ask Dragon Courier (Bebi asked to keep this list, Dec 6). Answers from LINE Dec 6, 9:29 pm marked ✅; ⏳ = their team replies Mon Dec 7:**
-  1. ⏳ Can you hold parcels arriving on different dates and combine them into one shipment? For how long?
-  2. ⏳ Storage fee? How much, after how many days?
-  3. ⏳ Do you notify us (with a photo) when each parcel arrives?
+  1. ✅ (Dec 7) They combine parcels from different shops **only if all arrive the same day**. Parcels arriving on different days → **storage fee ฿50 per day**.
+  2. ✅ Storage: **฿50/day** (see 1). Combining 2 × 1 kg (฿914) into 2 kg (฿612) saves ≈ ฿300 = ~6 days of storage, so holding a parcel a few days can still pay off; otherwise ship on the next export day.
+  3. ✅ They send **photos on LINE whenever they receive your items**.
   4. ✅ Box worth over ₱10,000: **still duty & tax included for Cavite — no separate customs bill to the receiver.**
   5. ⏳ Lost/damaged claim process, how long, how much paid back.
   6. ✅ Insurance: **optional**, 2% of the insured value you choose. **Covers LOSS of the box only — not damage, not delay.** Insured value has limits; they "can't promise a full-value payout". → Damage risk is ours (same as Lily House): pack well, tell buyers.
   7. ✅ Volume weight (kg) = **L × W × H (cm) ÷ 5,000**; charged on whichever is higher, actual or volume. E.g. 30×20×15 cm box = 1.8 kg even if it weighs 1 kg.
-  8. ⏳ Can other Thai shops (Lily House, Jayna, Bint, Jane Yeh) send to "Angel EP5S2U8" and be combined with GMMTV parcels?
+  8. ✅ (Dec 7) Yes, parcels from different shops can be combined (same-day arrival rule / ฿50/day storage). Can other Thai shops (Lily House, Jayna, Bint, Jane Yeh) send to "Angel EP5S2U8" and be combined with GMMTV parcels?
   9. ✅ Repack at their office **free** if needed. ⏳ Photos of contents before export / removing shops' outer boxes.
-  10. ✅ They charge in **Thai baht only**; Wise converts when you pay. ⏳ Any extra fee on their side.
+  10. ✅ They charge in **Thai baht only**; Wise converts when you pay. ✅ (Dec 7) For Wise / international transfer **the sender pays all bank costs (local + international)** so they receive the full baht amount. Payment options (Dec 7): Thai bank transfer (**Kasikorn Bank**, account name Dragon Courier, Nana Nua branch — number in their LINE; note: earlier notes said Krung Thai — use only the details from their official LINE and confirm before the first payment), cash at the Bangkok office, Wise / international transfer, or PH remittance service J&L (independent of Dragon; details in their LINE).
   11. ✅ PH export days: usually **Mon, Wed, Thu, Sat**. Parcels must reach their office **at least 1 day before** export.
   12. ⏳ Split one shipment to several PH addresses? Cost per extra address?
   13. ✅ **You can write the real purchase value on the Dragon airway bill.** Don't put value info or paperwork (receipts) inside the box. ⏳ Seeing the declaration before export.
