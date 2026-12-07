@@ -99,7 +99,7 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
   2. Before paying, check the Thai domestic shipping fee in the cart. If it's much more than ~฿100, stop and re-compare with GMMTV direct.
   3. After placing the order, send the GMMTV order number **and the Thai tracking number** to Dragon Courier (LINE) so they can follow up.
   - Dragon (LINE, Dec 6): mark the package and delivery label with your name + EP5S2U8. **Phone: use 02 656 9020** (they confirmed; 9019 was a conflicting number). **Label name: "Angel EP5S2U8"** (confirmed Dec 6, 9:25 pm).
-- Not used for a real shipment yet — test with one small insured in-stock order first.
+- **First Dragon test order placed Dec 7, 2026:** GMMTV order **#3442111** (paid, 19:22 Thai time) → Angel EP5S2U8 at Dragon's office. Items: Jewel Random Doll Keychain ×2, Jewel Headband ×1, Polcasan (MuvMuv) Sitting Buddy ×1, Polcasan (MuvMuv) Fluffy Ear Pop Hat ×1. Subtotal ฿3,180, **Thai shipping ฿0** (free domestic delivery to Dragon on this order), total ฿3,180. Next: send order number + tracking to Dragon, wait for arrival photos + final cost, pay to the Krung Thai account, export Mon/Wed/Thu/Sat.
 - **Questions to ask Dragon Courier (Bebi asked to keep this list, Dec 6). Answers from LINE Dec 6, 9:29 pm marked ✅; ⏳ = their team replies Mon Dec 7:**
   1. ✅ (Dec 7) They combine parcels from different shops **only if all arrive the same day**. Parcels arriving on different days → **storage fee ฿50 per day**.
   2. ✅ Storage: **฿50/day** (see 1). Combining 2 × 1 kg (฿914) into 2 kg (฿612) saves ≈ ฿300 = ~6 days of storage, so holding a parcel a few days can still pay off; otherwise ship on the next export day.
