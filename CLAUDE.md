@@ -16,7 +16,7 @@ and MuvMuv / MilkLove items from the **GMMTV Shop**, then ship to buyers in the 
 - Order cut-off **Nov 14, 11:59 PM**. Refunds by **Nov 16**. Shipping in PH from **Nov 21**; buyer pays local shipping separately; **no meetups**.
 - If sold out: buyer chooses **full refund** or **swap** for a GMMTV Shop item (pays the difference; if cheaper, the difference is refunded; if the backup is also gone, full refund). GMMTV Shop items are refund-only.
 - Random items can't be chosen/exchanged. No cancellation after purchase.
-- Contact: IG / TikTok **@csmrzrzr**, X **@casimirpasabuy** (https://x.com/casimirpasabuy, created Dec 8, 2026; on the website in step 3, the FAQ and a "Copy & open X" button). Orders are captured only when the buyer DMs the order message.
+- Contact: IG / TikTok **@csmrzrzr**, X **@casimirpasabuy** (https://x.com/casimirpasabuy, created Dec 8, 2026; on the website in step 3, the FAQ, a "Copy & open X" button, and the `/links/` page — Cath's IG bio link page). Orders are captured only when the buyer DMs the order message.
 
 ## Slots (max quantities Cath can carry)
 Fancon: random card 10 · transparent photo set 10 · Talkie doll 5 · card holder 5 · T-shirt 5 (shared across S–XXL) · acrylic display 5 · random doll keychain **single box only, 6** (whole 8-box set NOT offered) · headband 5 · journey bag 5 · phone strap 5 · GMMTV Gasha flip acrylic keychain 10 (one random capsule, ฿200, added Nov 10; `img/gasha.jpg` is a crop of the gasha poster with the baht heart painted out).
