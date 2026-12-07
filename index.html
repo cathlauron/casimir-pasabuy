@@ -160,7 +160,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
   <div class="steps">
     <div class="step"><div class="n">1</div><h3>Pick your items</h3><p>Add items below. All prices are in pesos.</p></div>
     <div class="step"><div class="n">2</div><h3>Fill in your details</h3><p>Tell us where to ship and what to do if an item sells out.</p></div>
-    <div class="step"><div class="n">3</div><h3>DM us your order</h3><p>Copy your order summary and send it to <b>@csmrzrzr</b> on IG or TikTok. We'll confirm your slots.</p></div>
+    <div class="step"><div class="n">3</div><h3>DM us your order</h3><p>Copy your order summary and send it to <b>@csmrzrzr</b> on IG or TikTok, or <b>@casimirpasabuy</b> on X. We'll confirm your slots.</p></div>
     <div class="step"><div class="n">4</div><h3>Pay in full via GCash</h3><p>Once we confirm, scan our GCash QR and send your screenshot + reference number.</p></div>
   </div>
 </section>
@@ -265,7 +265,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
   <div class="sec-head"><div><h2>Good to know</h2></div></div>
   <details><summary>What about random items?</summary><p>Collectible random cards (10 of 35 per pack) and MuvMuv random doll keychain boxes are sealed blind items, and each GMMTV Gasha flip acrylic keychain is one random capsule from the gasha machine (7 designs, 1 secret). You get whatever is inside, and they can't be exchanged.</p></details>
   <details><summary>Can I cancel?</summary><p>You can cancel and get a full refund up until the cut-off (Nov 14, 11:59 PM). After we buy your items, orders are final.</p></details>
-  <details><summary>How do I reach you?</summary><p>DM <b>@csmrzrzr</b> on <a href="https://www.instagram.com/csmrzrzr/" target="_blank" rel="noopener">Instagram</a> or <a href="https://www.tiktok.com/@csmrzrzr" target="_blank" rel="noopener">TikTok</a>.</p></details>
+  <details><summary>How do I reach you?</summary><p>DM <b>@csmrzrzr</b> on <a href="https://www.instagram.com/csmrzrzr/" target="_blank" rel="noopener">Instagram</a> or <a href="https://www.tiktok.com/@csmrzrzr" target="_blank" rel="noopener">TikTok</a>, or <b>@casimirpasabuy</b> on <a href="https://x.com/casimirpasabuy" target="_blank" rel="noopener">X</a>.</p></details>
 </section>
 
 <footer>Casimir Pasa"buy" is a personal shopping service run by fans. We're not affiliated with GMMTV. Product photos are from the official merch announcements and product listings.</footer>
@@ -292,6 +292,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
     <div class="acts">
       <a class="btn" id="go-ig" href="https://ig.me/m/csmrzrzr" target="_blank" rel="noopener">Copy &amp; open Instagram DM</a>
       <a class="btn ghost" id="go-tt" href="https://www.tiktok.com/@csmrzrzr" target="_blank" rel="noopener">Copy &amp; open TikTok</a>
+      <a class="btn ghost" id="go-x" href="https://x.com/casimirpasabuy" target="_blank" rel="noopener">Copy &amp; open X</a>
     </div>
     <p id="copymsg" style="font-size:13px;color:var(--mint-ink);font-weight:700;min-height:1em;margin:8px 0"></p>
     <details><summary style="cursor:pointer;font-weight:700;font-size:14px">See the message we'll receive</summary><pre id="otext"></pre>
@@ -306,7 +307,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-07 extra jewel box on the way';
+const PAGE_VERSION = '2026-12-08 X account added';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -562,6 +563,7 @@ function copyOrder(){
 document.getElementById('copy').addEventListener('click',copyOrder);
 document.getElementById('go-ig').addEventListener('click',copyOrder);
 document.getElementById('go-tt').addEventListener('click',copyOrder);
+document.getElementById('go-x').addEventListener('click',copyOrder);
 document.getElementById('sent').addEventListener('change',e=>{document.getElementById('oid2').textContent=document.getElementById('oid').textContent;document.getElementById('donebox').classList.toggle('hidden',!e.target.checked)});
 document.getElementById('bar-go').addEventListener('click',()=>{
   const f=document.getElementById('form');
