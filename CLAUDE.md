@@ -124,6 +124,7 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - Pre-orders: 7–14 days for restocked titles, ~30 days for new releases (guide: production 2–4 weeks after the pre-order period ends; [PRE] tag on pre-order items).
 - Payment: credit card on the website (overseas orders OK); wire transfer if no card; orders held 24 h.
 - Refunds (https://lily-house.com/international-shipping-guide-2/): **no refund for damaged items** — only wrong items get a full refund. Sold-out case not stated. → Damage risk is ours: tell buyers before they order, and ask Dragon to pack books well.
+- More answers (LINE, Dec 8): sold-out books **can't be ordered at all** (so no sold-out refunds to handle once an order goes through). Delivery within Bangkok (e.g. to Dragon's office) **1–3 days, from ฿50** (exact fee shows in the cart). Every order, domestic and international, is packed with **bubble wrap in a sturdy box**. **No discount for 10+ books**; wholesale has a minimum order value and goes through their sales team.
 - Next: compare Lily House direct-to-PH shipping (check a 1–2 kg cart at checkout) vs Lily House → Dragon office (≈free/cheap Thai delivery) + Dragon rate.
 
 ## Growth limits (agreed with Cath, Dec 6, 2026) — remind her when a round goes over
