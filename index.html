@@ -308,7 +308,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-12 EmiBonnie tab + Lunar items';
+const PAGE_VERSION = '2026-12-12 Lunar/ANY Dragon pricing';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -350,8 +350,8 @@ const JJ = [
   {id:'jj_card', soldout:true, name:'JanJingJing Collectible Random Card', thb:200, max:0, taken:0, closed:true, meta:'Sold out at GMMTV', tag:'Random'},
 ];
 const EB = [
-  {id:'eb_tee', ship:'A', shipg:250, cutoff:'2027-01-02T23:59:59+08:00', name:'EmiBonnie ANY Official T-Shirt (Love Session)', thb:790, max:5, taken:0, meta:'White ringer tee, pink & orange trim · bonus EmiBonnie postcard 5 × 7 in · S sold out · order until Jan 2', sizes:['M','L','XL','XXL'], tag:'In stock'},
-  {id:'eb_earhat', ship:'A', shipg:250, cutoff:'2027-01-02T23:59:59+08:00', name:'EmiBonnie ANY Fluffy Ear Pop Hat', thb:890, max:5, taken:0, meta:'80 cm · squeeze the tips and the ears pop up · bonus EmiBonnie postcard 5 × 7 in · order until Jan 2', tag:'In stock'},
+  {id:'eb_tee', ship:'A', shipg:250, shipRate:0.5, cutoff:'2027-01-02T23:59:59+08:00', name:'EmiBonnie ANY Official T-Shirt (Love Session)', thb:790, max:5, taken:0, meta:'White ringer tee, pink & orange trim · bonus EmiBonnie postcard 5 × 7 in · S sold out · order until Jan 2', sizes:['M','L','XL','XXL'], tag:'In stock'},
+  {id:'eb_earhat', ship:'A', shipg:250, shipRate:0.5, cutoff:'2027-01-02T23:59:59+08:00', name:'EmiBonnie ANY Fluffy Ear Pop Hat', thb:890, max:5, taken:0, meta:'80 cm · squeeze the tips and the ears pop up · bonus EmiBonnie postcard 5 × 7 in · order until Jan 2', tag:'In stock'},
 ];
 const BL = [
   {id:'bl_tth_novel', ship:'A', shipg:500, shipRate:0.5, name:'Ticket to Heaven Novel, Second Edition (English Version)', thb:450, max:5, taken:0, meta:'Novel by Kittisak Kongka · English translation · bonus: 2 postcards, 1 bookmark, 4 photocards', tag:'In stock'},
@@ -364,7 +364,7 @@ const NAMTAN = [
   {id:'nf_tee', ship:'A', shipg:250, shipRate:0.5, name:'NamtanFilm Official T-Shirt', thb:750, max:5, taken:0, meta:'Black tee with turquoise trim · with postcard', sizes:['S','M','L','XL','XXL']},
   {id:'nf_randoll', ship:'A', shipg:110, shipRate:0.5, name:'NamtanFilm Lunar Random Doll Keychain (single box)', thb:450, max:6, taken:0, meta:'1 sealed blind box · 7 designs (1 secret)', tag:'Random'},
   {id:'nf_randoll_set', ship:'A', shipg:650, shipRate:0.5, cutoff:'2027-01-02T23:59:59+08:00', name:'NamtanFilm Lunar Random Doll Keychain (whole set, 6 boxes)', thb:2700, max:3, taken:0, meta:'1 box of 6 keychains · all 6 designs, chance of the secret · order until Jan 2', tag:'In stock'},
-  {id:'nf_earhat', ship:'A', shipg:250, cutoff:'2027-01-02T23:59:59+08:00', name:'NamtanFilm Lunar Fluffy Ear Pop Hat', thb:890, max:5, taken:0, meta:'80 cm · squeeze the tips and the ears pop up · bonus NamtanFilm postcard 5 × 7 in · order until Jan 2', tag:'In stock'},
+  {id:'nf_earhat', ship:'A', shipg:250, shipRate:0.5, cutoff:'2027-01-02T23:59:59+08:00', name:'NamtanFilm Lunar Fluffy Ear Pop Hat', thb:890, max:5, taken:0, meta:'80 cm · squeeze the tips and the ears pop up · bonus NamtanFilm postcard 5 × 7 in · order until Jan 2', tag:'In stock'},
   {id:'nf_holder', closed:true, soldout:true, ship:'A', shipg:250, shipRate:0.5, name:'NamtanFilm Card Holder with Photocard', thb:350, max:0, taken:0, meta:'12.3 × 14.6 cm · photocard 5.5 × 8.5 cm'},
   {id:'nf_bag', ship:'A', shipg:600, shipRate:0.5, name:'NamtanFilm Lunar Journey Bag', thb:1290, max:5, taken:0, meta:'31 × 24 × 12 cm · with postcard'},
   {id:'nf_headband', ship:'A', shipg:100, shipRate:0.5, name:'NamtanFilm Lunar Headband', thb:200, max:5, taken:0, meta:'≈ 24 × 5.5 cm'},
