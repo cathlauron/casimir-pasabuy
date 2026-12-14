@@ -170,3 +170,10 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 ## Dec 15, 2026 — kept on the public site (Bebi confirmed)
 - Bebi briefly asked to remove Reviews + My order (Dec 15, ~midnight), then clarified the tabs **should be on the official website**. They were restored the same night. The private tracker keeps the Buyer page box, PIN buttons and Reviews inbox (needed to run them; the tracker itself stays admin-only).
 - The tab row sits on its own line under "Choose your items" (`.shop-sec .sec-head` column layout) so it never jumps when the tab note length changes. Tab notes list only deadlines that are still open.
+
+## Order status by code (Dec 15, 2026 — Bebi's design)
+- Website "📦 My order" tab: buyer types only the order code (CSB-XXXXX) → sees each item with 6 steps: Order placed → Bought → On the way to PH → Preparing in PH → PH to customer → Delivered (or "Sold out · refunded"). Nothing else (no money, tracking, names). Link form: `…/casimir-pasabuy/#CSB-XXXXX`.
+- Data: public Firestore `status/{OID}` with one field `data` = JSON of `statusView()` in the tracker (item name, qty, step, flag). Every tracker save updates it; "🔗 Update all order statuses" refreshes all.
+- Step mapping: item stage Waiting to buy → 0, Bought/Pre-order placed → 1, On the way to us → 2, Arrived at our place → 3; order shipStatus Packed → 3, Shipped → 4, Delivered → 5.
+- PIN pages (`my-order/`, `#CSB-XXXXX-PIN`) still exist for the review form.
+- Rules add: `match /status/{id} { allow get: if true; allow list: if false; allow write: if isAdmin(); }`

@@ -36,6 +36,18 @@ header.hero{padding-top:34px;padding-bottom:18px}
 .closed-note{margin-top:16px;background:var(--pink-ink);color:#fff;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.5}
 .closed-note b{color:#fff}
 .closed-note a{color:#fff;font-weight:800}
+.st-find{display:flex;gap:8px;max-width:520px}.st-find input{flex:1;font:700 20px Fredoka,Nunito,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;min-width:0}
+.st-find input:focus{outline:none;border-color:var(--pink-2)}
+#stres{margin-top:14px;max-width:620px}
+.st-item{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.st-item h3{font-size:17px;margin-bottom:4px}.st-now{font-weight:800;color:var(--pink-ink);margin-bottom:10px}
+.st-steps{list-style:none;margin:0;padding:0}
+.st-steps li{display:flex;align-items:center;gap:10px;padding:5px 0;font-weight:700;color:var(--muted);position:relative}
+.st-steps li i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;background:#f4eef1;filter:grayscale(1);opacity:.6}
+.st-steps li.done{color:var(--mint-ink)}.st-steps li.done i{background:var(--mint);filter:none;opacity:1}
+.st-steps li.now{color:var(--ink);font-weight:900}.st-steps li.now i{background:#ffe14d;filter:none;opacity:1;box-shadow:0 0 0 4px rgba(255,225,77,.35)}
+.st-steps li.now:after{content:"You are here";margin-left:auto;background:var(--pink-ink);color:#fff;border-radius:999px;padding:2px 9px;font-size:11.5px}
+.st-msg{background:#fff;border:1.5px dashed var(--pink-2);border-radius:var(--radius);padding:16px;font-weight:700;color:var(--muted)}
 #orderbox iframe{width:100%;border:0;min-height:640px;display:block;background:transparent}
 .closed-note span{display:block;margin-top:6px;color:#f1dce4;font-size:14px}
 section{margin:26px 0}
@@ -210,7 +222,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
   </div>
   <div id="grid" class="grid"></div>
   <div id="reviews" class="hidden"></div>
-  <div id="orderbox" class="hidden"><iframe id="orderframe" title="My order" loading="lazy"></iframe></div>
+  <div id="orderbox" class="hidden">
+    <div class="st-find"><input id="stcode" placeholder="CSB-XXXXX" autocomplete="off" autocapitalize="characters" maxlength="12"><button class="btn" id="stgo" type="button">Check status</button></div>
+    <div id="stres"></div>
+    <iframe id="orderframe" title="My order" loading="lazy" class="hidden"></iframe>
+  </div>
   <p id="shopnote" class="note mint hidden" style="margin-top:14px">These were <b>in stock on the GMMTV Shop website as of Oct 30, 2026</b>. We'll buy them at the GMMTV Shop while we're in Bangkok (Nov 13–20). Stock can change before then, so the same refund-or-swap choice applies.</p>
 </section>
 
@@ -327,7 +343,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-15 Reviews + My order back';
+const PAGE_VERSION = '2026-12-15 Order status by code';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -506,7 +522,7 @@ function renderGrid(){
   document.getElementById('grid').classList.toggle('hidden',isRev||isOrd); document.getElementById('reviews').classList.toggle('hidden',!isRev);
   document.getElementById('orderbox').classList.toggle('hidden',!isOrd);
   document.querySelector('#shop .legend').classList.toggle('hidden',isRev||isOrd);
-  if(isOrd){ document.getElementById('shopnote').classList.add('hidden'); document.getElementById('tabnote').textContent='Check your order anytime: what\'s bought, where your items are, payments and tracking. Use the order ID and PIN from our DM.'; openOrderFrame(); return; }
+  if(isOrd){ document.getElementById('shopnote').classList.add('hidden'); document.getElementById('tabnote').textContent='Type your order code (CSB-XXXXX) to see where your items are.'; openOrderFrame(); return; }
   if(isRev){ document.getElementById('shopnote').classList.add('hidden'); document.getElementById('tabnote').textContent='What our buyers say. Every review is from a real Casimir Pasa"buy" order.'; loadReviews(); return; }
   const list = (tab==='fancon'?FANCON:tab==='namtan'?NAMTAN:tab==='jj'?JJ:tab==='eb'?EB:tab==='bl'?BL:SHOP).slice().sort((x,y)=>(x.closed?1:0)-(y.closed?1:0)); // cut-off items go last
   document.getElementById('grid').innerHTML = list.map(itemCard).join('');
@@ -568,8 +584,28 @@ document.getElementById('grid').addEventListener('click',e=>{
 });
 /* ---------- My order tab: the order page inside this site, so buyers keep one link ---------- */
 let orderHash='';
+const ST=[['📝','Order placed'],['🛍️','Bought'],['✈️','On the way to PH'],['📦','Preparing in PH'],['🛵','PH to customer'],['🎉','Delivered']];
+async function checkStatus(code){
+  code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,''); if(code.startsWith('CSB')) code=code.slice(3);
+  const box=document.getElementById('stres'); const oid='CSB-'+code; document.getElementById('stcode').value=oid;
+  if(code.length<4){box.innerHTML='<div class="st-msg">Please type your full order code, like CSB-QY8FA.</div>';return}
+  box.innerHTML='<div class="st-msg">Checking…</div>';
+  try{ const r=await fetch('https://firestore.googleapis.com/v1/projects/casimir-pasabuy/databases/(default)/documents/status/'+oid+'?key=AIzaSyBsbruYJHNItc-CFcEqmHwLloCwIcDRHQg',{cache:'no-store'});
+    if(!r.ok){box.innerHTML='<div class="st-msg">We couldn\'t find <b>'+oid+'</b>. Check the code in your order message, or DM us (@csmrzrzr).</div>';return}
+    const d=JSON.parse((await r.json()).fields.data.stringValue);
+    if(d.cancelled){box.innerHTML='<div class="st-msg"><b>'+oid+'</b>: this order was cancelled.</div>';return}
+    const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    box.innerHTML=(d.items||[]).map(it=>{
+      if(it.step<0) return `<div class="st-item"><h3>${esc(it.name)}</h3><div class="st-now">Sold out · refunded</div></div>`;
+      const now=ST[it.step][1]+(it.flag==='preorder'&&it.step===1?' (pre-order)':'');
+      return `<div class="st-item"><h3>${it.qty>1?it.qty+'× ':''}${esc(it.name)}</h3><div class="st-now">${ST[it.step][0]} ${now}</div><ol class="st-steps">${ST.map(([e,n],i)=>`<li class="${i<it.step?'done':i===it.step?'now':''}"><i>${i<it.step?'✓':e}</i>${n}</li>`).join('')}</ol></div>`}).join('')||'<div class="st-msg">No items on this order.</div>';
+    try{history.replaceState(null,'','#'+oid)}catch(_){}
+  }catch(_){box.innerHTML='<div class="st-msg">Can\'t connect right now. Please try again.</div>'}
+}
+document.getElementById('stgo').addEventListener('click',()=>checkStatus(document.getElementById('stcode').value));
+document.getElementById('stcode').addEventListener('keydown',e=>{if(e.key==='Enter')checkStatus(e.target.value)});
 function openOrderFrame(){
-  const f=document.getElementById('orderframe'); const want='my-order/?embed=1'+(orderHash?'#'+orderHash:'');
+  const f=document.getElementById('orderframe'); f.classList.toggle('hidden',!orderHash); if(!orderHash) return; const want='my-order/?embed=1'+(orderHash?'#'+orderHash:'');
   if(!f.dataset.src||(orderHash&&f.dataset.src!==want)){ f.dataset.src=want; f.src=want; }
 }
 setInterval(()=>{ const f=document.getElementById('orderframe'); if(!f||tab!=='order') return;
@@ -579,7 +615,8 @@ function openReviewsFromHash(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(h==='reviews') return goTab('reviews');
   if(h==='order'||h==='track') return goTab('order');
-  if(/^CSB-?[A-Z0-9]{4,6}-[A-Z0-9]{4,8}$/i.test(h)){ orderHash=h; if(tab==='order') openOrderFrame(); goTab('order'); }
+  if(/^CSB-?[A-Z0-9]{4,6}-[A-Z0-9]{4,8}$/i.test(h)){ orderHash=h; if(tab==='order') openOrderFrame(); goTab('order'); return; }
+  if(/^CSB-?[A-Z0-9]{4,6}$/i.test(h)){ goTab('order'); checkStatus(h); }
 }
 /* "Open now" banner: only deadlines that haven't passed */
 (function(){
@@ -590,7 +627,7 @@ function openReviewsFromHash(){
   const el=document.getElementById('opennow');
   if(!open.length&&!hand){el.innerHTML='<b>Orders are closed for now 🧡</b> Follow us for the next drop. Already ordered? <a href="#order">Track your order here</a>.';return}
   el.innerHTML='<b>Open now 🎉</b> '+open.map(o=>`${o.t} until <b>${fmt(o.c)}</b>`).join(' · ')+(hand?`${open.length?' · ':''}<b>Last pieces</b> ready to ship`:'')+'.'
-    +'<span>Already ordered? Tap <a href="#order">📦 Track my order</a> and use the order ID + PIN from our DM.</span>';
+    +'<span>Already ordered? Tap <a href="#order">📦 Track my order</a> and type your order code (CSB-XXXXX).</span>';
 })();
 window.addEventListener('hashchange',openReviewsFromHash);
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{

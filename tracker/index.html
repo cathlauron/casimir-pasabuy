@@ -113,7 +113,7 @@ tr.open td{background:#fff5f8}
     <select id="fship"><option value="">All shipping</option></select>
     <select id="frefund"><option value="">All refunds</option></select>
     <button class="btn ghost sm" id="csv">Copy as CSV</button>
-    <button class="btn ghost sm" id="pinall" title="Gives every order without a PIN its own buyer page">🔗 Buyer pages for all orders</button>
+    <button class="btn ghost sm" id="pinall" title="Updates every order's status on the website (My order tab) and its buyer page">🔗 Update all order statuses</button>
     <span class="saving" id="saving"></span>
   </div>
   <div class="tbl"><table>
@@ -458,9 +458,27 @@ async function save(oid,patch){
   try{await store.update(oid,patch); saving('Saved ✓'); publish(oid)}
   catch(e){ if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,700+Math.random()*600)); try{await store.update(oid,patch);saving('Saved ✓');return}catch(_){}} saving('Could not save: '+(e&&e.message||e)) }
 }
+// public status by order code only: item names + step, nothing else
+const SSTEPS=['Order placed','Bought','On the way to PH','Preparing in PH','PH to customer','Delivered'];
+function statusView(o){
+  const ship=o.shipStatus==='Delivered'?5:o.shipStatus==='Shipped'?4:o.shipStatus==='Packed'?3:-1;
+  return {cancelled:o.payStatus==='Cancelled',updated:new Date().toISOString(),
+    items:(o.items||[]).map((it,idx)=>{ const st=stageOf(o,idx); let step,flag='';
+      if(st==='Sold out'){step=-1;flag='soldout'}
+      else{ step=st==='Bought'||st==='Pre-order placed'?1:st==='On the way to us'?2:st==='Arrived at our place'?3:0;
+        if(o.payStatus!=='Paid'&&step<1) step=0;
+        if(ship>=0&&step>=1) step=Math.max(step,ship);
+        if(st==='Pre-order placed'&&step===1) flag='preorder'; }
+      return {name:it.name+(it.size?' ('+it.size+')':''),qty:it.qty,step,flag}; })};
+}
+async function publish(oid){
+  const o=orders.find(x=>x.oid===oid); if(!o) return;
+  if(store.stat){ try{ await store.stat(o.oid,{data:JSON.stringify(statusView(o))}) }catch(e){ saving('Status not updated: '+((e&&e.code==='permission-denied')?'update the Firestore rules':(e&&e.message||e))) } }
+  return publishPage(oid);
+}
 // keep the buyer page in step with the order (only orders that have a PIN)
 const pubHash={};
-async function publish(oid){
+async function publishPage(oid){
   const o=orders.find(x=>x.oid===oid); if(!o||!o.pin||!store.pub) return;
   try{ const h=await sha(o.oid+'|'+o.pin);
     if(pubHash[oid]&&pubHash[oid]!==h) await store.unpub(pubHash[oid]).catch(()=>{});
@@ -557,7 +575,7 @@ document.getElementById('pinall').addEventListener('click',async e=>{
   e.target.disabled=true; saving('Making buyer pages…');
   for(const o of todo){ o.pin=newPin(); try{await store.update(o.oid,{pin:o.pin})}catch(_){} await publish(o.oid); }
   for(const o of done) await publish(o.oid);
-  e.target.disabled=false; renderRows(); saving(`Buyer pages ready ✓ (${todo.length} new, ${done.length} refreshed)`);
+  e.target.disabled=false; renderRows(); saving(`All ${orders.length} order statuses are live on the website ✓`);
 });
 document.getElementById('rate').addEventListener('change',e=>{const r=parseFloat(e.target.value); if(!(r>0)) return; RATE=r; try{localStorage.setItem('csb-rate',String(r))}catch(_){} renderStats(); renderProfit();});
 
@@ -646,6 +664,7 @@ onAuthStateChanged(auth,user=>{
       del:async r=>{ if(r.publicId) await deleteDoc(doc(fs,'reviews',r.publicId)).catch(()=>{}); await deleteDoc(doc(fs,'reviewInbox',r.id)); }
     },
     pub:(id,data)=>setDoc(doc(fs,'track',id),data),
+    stat:(id,data)=>setDoc(doc(fs,'status',id),data),
     unpub:id=>deleteDoc(doc(fs,'track',id))
   });
   let _in=[],_pub={}; const push=()=>window.setReviews&&window.setReviews(_in,_pub);
