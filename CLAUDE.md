@@ -154,3 +154,9 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
     }
   }
   ```
+
+## Reviews (added Dec 14, 2026)
+- Website: "⭐ Reviews" tab (`#reviews` link opens it). Reads public collection `reviews` via REST: average, star bars, tag counts, star filter, "✓ Verified buyer", items bought, our reply.
+- Buyers post from `my-order/` ("Rate your order", shown once shipStatus is Shipped/Delivered): 1–5 stars, tags, text ≤1000, optional first name. Writes to `reviewInbox/{trackHash}` (one review per order; create-only, rules check the track doc exists).
+- Tracker "⭐ Reviews" tab: Publish (copies to `reviews` with a random id so the track hash stays private), reply, hide, delete. Order panel has "⭐ Copy review request" once shipped.
+- Rules add: `reviewInbox` (get: public · list/update/delete: admin · create: validated, status 'pending') and `reviews` (read: public · write: admin). Full rules text in the Firebase console.

@@ -71,6 +71,19 @@ input:focus{outline:none;border-color:var(--pink-2)}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px;font-weight:700;margin-top:4px}
 .foot button{background:none;border:0;color:var(--pink-ink);font:800 13px Nunito;cursor:pointer;padding:0}
 h3{font-size:19px;margin-bottom:6px}
+.rate{background:linear-gradient(160deg,#fff 0,#fff7d6 100%)}
+.starpick{display:flex;gap:6px;justify-content:center;margin:10px 0 2px}
+.starpick button{border:0;background:none;font-size:40px;line-height:1;cursor:pointer;color:#e6dbe0;padding:0 2px;transition:transform .12s}
+.starpick button.on{color:#f2a900}.starpick button:active{transform:scale(1.25)}
+.starlab{text-align:center;font:700 16px Fredoka;color:#8a6a00;min-height:22px}
+.tagpick{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.tagpick button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font:800 13px Nunito;cursor:pointer;color:var(--ink)}
+.tagpick button.on{background:var(--pink-ink);border-color:var(--pink-ink);color:#fff}
+textarea{width:100%;min-height:96px;margin-top:10px;border:2px solid var(--line);border-radius:14px;padding:12px;font:600 15px Nunito;color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--pink-2)}
+.cnt{text-align:right;font-size:12px;color:var(--muted);font-weight:700}
+.chk{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;margin-top:8px}.chk input{width:auto}
+.thanks{text-align:center}.thanks .big{font-size:46px}
 .modal{position:fixed;inset:0;background:rgba(58,47,54,.55);display:grid;place-items:center;padding:16px;z-index:9}
 .modal .card{max-width:380px;text-align:center}
 .modal img{width:100%;max-width:300px;border-radius:14px}
@@ -108,6 +121,7 @@ h3{font-size:19px;margin-bottom:6px}
     <div class="card"><h3>Your items</h3><div id="items"></div></div>
     <div class="card money"><h3>Payments</h3><div id="money"></div></div>
     <div class="card ship" id="shipBox"></div>
+    <div class="card rate hidden" id="rateBox"></div>
     <div class="card"><h3>Questions? 💬</h3><div style="color:var(--muted);font-weight:700;font-size:14px">Tap one: we'll copy a message with your order ID so you can just paste and send.</div>
       <div class="help"><a class="btn ghost sm" data-dm="https://ig.me/m/csmrzrzr">Instagram</a><a class="btn ghost sm" data-dm="https://www.tiktok.com/@csmrzrzr">TikTok</a><a class="btn ghost sm" data-dm="https://x.com/messages/compose">X</a></div></div>
     <div class="foot"><span id="upd"></span><span><button id="refresh">↻ Refresh</button> · <button id="other">Another order</button></span></div>
@@ -150,7 +164,7 @@ async function findOrder(oidIn,pinIn,quiet){
     if(r.status===404||r.status===403) throw new Error('nf');
     if(!r.ok) throw new Error('net');
     const j=await r.json(); const d=JSON.parse(j.fields.data.stringValue);
-    cur={oid,pin}; curData=d; render(d);
+    cur={oid,pin}; curData=d; render(d); loadReview(d,h);
     const l=savedList().filter(s=>s.oid!==oid); l.unshift({oid,pin,first:d.first||''}); setSaved(l.slice(0,6));
     history.replaceState(null,'','#'+oid+'-'+pin); show('res'); window.scrollTo(0,0);
   }catch(e){ show('find'); $('oid').value=oid; $('pin').value=pin;
@@ -191,6 +205,52 @@ function render(d){
   } else s+=`<div style="font-weight:700;color:var(--muted)">${d.shipStatus==='Delivered'?'Delivered 🎉':cancelled||allOut?'Nothing to ship.':`Ships by ${esc(d.courier||'courier')} once your items are with us. Your tracking number will show up here.`}</div>`;
   $('shipBox').innerHTML=s; const c=$('cpTrk'); if(c) c.onclick=()=>copy(d.tracking,'Tracking number copied');
   $('upd').textContent=d.updated?'Updated '+ago(d.updated):'';
+}
+/* ---------- reviews ---------- */
+const TAGS=['📦 Well packed','✅ Legit','⚡ Fast replies','💸 Worth it','🚚 Fast delivery','🥰 Would order again'];
+const LABELS=['','Not happy 😞','Could be better 😕','It was okay 🙂','Really good 😊','Amazing! 🤩'];
+let rv={rating:0,tags:new Set()}, reviewId=null;
+const fsUrl=path=>`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/${path}`;
+function fval(v){if(!v)return null;if('stringValue'in v)return v.stringValue;if('integerValue'in v)return+v.integerValue;if('booleanValue'in v)return v.booleanValue;if('timestampValue'in v)return v.timestampValue;if('arrayValue'in v)return(v.arrayValue.values||[]).map(fval);return null}
+async function loadReview(d,h){
+  const box=$('rateBox'); reviewId=h; rv={rating:0,tags:new Set()};
+  const can=(d.shipStatus==='Shipped'||d.shipStatus==='Delivered')&&d.payStatus!=='Cancelled';
+  if(!can){box.className='card rate';box.innerHTML=`<h3>Rate your order ⭐</h3><div style="color:var(--muted);font-weight:700;font-size:14px">Once your parcel is on its way to you, you can rate us here. Your review helps other fans order with confidence 🧡</div>`;return}
+  try{ const r=await fetch(fsUrl('reviewInbox/'+h)+'?key='+KEY,{cache:'no-store'});
+    if(r.ok){ const j=await r.json(); const f={}; for(const k in j.fields) f[k]=fval(j.fields[k]); return thanks(f) } }catch(_){}
+  box.className='card rate';
+  box.innerHTML=`<h3>Rate your order ⭐</h3><div style="color:var(--muted);font-weight:700;font-size:14px">How was your Casimir Pasa"buy" experience?</div>
+   <div class="starpick" id="sp">${[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div><div class="starlab" id="sl">Tap a star</div>
+   <div class="tagpick" id="tp">${TAGS.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+   <textarea id="rt" maxlength="1000" placeholder="Tell other fans about your order: the items, packing, how we kept you updated…"></textarea><div class="cnt"><span id="rc">0</span>/1000</div>
+   <label class="chk"><input type="checkbox" id="rn" checked> Show my first name${d.first?' ('+esc(d.first)+')':''}</label>
+   <button class="btn full" id="rs">Post my review</button><div class="err hidden" id="re"></div>
+   <div class="lock">Only buyers with an order ID + PIN can review, so every review is from a real buyer ✓</div>`;
+  $('sp').onclick=e=>{const b=e.target.closest('button');if(!b)return;rv.rating=+b.dataset.n;[...$('sp').children].forEach((x,i)=>x.classList.toggle('on',i<rv.rating));$('sl').textContent=LABELS[rv.rating]};
+  $('tp').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;rv.tags.has(t)?rv.tags.delete(t):rv.tags.add(t);b.classList.toggle('on')};
+  $('rt').oninput=()=>$('rc').textContent=$('rt').value.length;
+  $('rs').onclick=()=>postReview(d);
+}
+async function postReview(d){
+  const err=$('re'); err.classList.add('hidden');
+  if(!rv.rating){err.textContent='Please tap 1 to 5 stars first.';err.classList.remove('hidden');return}
+  const text=$('rt').value.trim().slice(0,1000), first=$('rn').checked?(d.first||'').slice(0,30):'';
+  const items=[...new Set((d.items||[]).filter(i=>i.stage!=='Sold out'&&i.stage!=='Cancelled').map(i=>i.name))].slice(0,20), tags=[...rv.tags].slice(0,6);
+  const arr=a=>({arrayValue:a.length?{values:a.map(x=>({stringValue:x}))}:{}});
+  const body={fields:{oid:{stringValue:d.oid},first:{stringValue:first},rating:{integerValue:String(rv.rating)},text:{stringValue:text},items:arr(items),tags:arr(tags),status:{stringValue:'pending'},created:{timestampValue:new Date().toISOString()}}};
+  $('rs').disabled=true; $('rs').textContent='Posting…';
+  try{ const r=await fetch(fsUrl('reviewInbox')+'?documentId='+reviewId+'&key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(r.status===409) return loadReview(d,reviewId);
+    if(!r.ok) throw new Error(r.status);
+    thanks({rating:rv.rating,text,status:'pending'});
+  }catch(e){ $('rs').disabled=false; $('rs').textContent='Post my review'; err.textContent='Couldn\'t post your review right now. Please try again in a bit, or DM us.'; err.classList.remove('hidden'); }
+}
+function thanks(f){
+  const box=$('rateBox'); box.className='card rate thanks';
+  box.innerHTML=`<div class="big">${f.status==='approved'?'🌟':'🫶'}</div><h3>Thank you for your review!</h3><div style="color:#f2a900;font-size:26px;letter-spacing:2px">${'★'.repeat(f.rating||0)}<span style="color:#e6dbe0">${'★'.repeat(5-(f.rating||0))}</span></div>
+   ${f.text?`<p style="font-weight:700;margin:8px 0">"${esc(f.text)}"</p>`:''}
+   <p style="color:var(--muted);font-weight:700;font-size:14px;margin:6px 0 12px">${f.status==='approved'?'Your review is live on our page 🎉':'We\'ll add it to our page soon 🧡'}</p>
+   <a class="btn ghost" href="../#reviews">See all reviews</a>`;
 }
 async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copied ✓')}catch(_){prompt('Copy this:',t)}}
 document.querySelectorAll('[data-dm]').forEach(a=>a.addEventListener('click',async ev=>{ev.preventDefault();if(!curData)return;

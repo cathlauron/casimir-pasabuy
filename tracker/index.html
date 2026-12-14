@@ -62,6 +62,11 @@ tr.open td{background:#fff5f8}
 .right{text-align:right;white-space:nowrap}
 .hidden{display:none!important}
 .saving{font-size:12px;color:var(--muted)}
+.rev{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}
+.rev.pending{border-color:#f2c14e;background:#fffaf0}.rev.hidden-r{opacity:.6}
+.rev .stars{color:#f2a900;font-size:18px;letter-spacing:1px}.rev .meta{font-size:12.5px;color:var(--muted)}
+.rev textarea{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:10px;padding:8px;font:600 13.5px Nunito}
+#revbadge:not(:empty){background:#f2c14e;color:#3a2f36;border-radius:999px;padding:1px 7px;font-size:11px;margin-left:3px}
 .bp{background:var(--mint);border:1.5px solid var(--mint-2);border-radius:14px;padding:12px 14px}
 .pin{background:#fff;border:1.5px dashed var(--mint-ink);border-radius:10px;padding:6px 12px;font-size:14px}.pin b{font-family:Fredoka;letter-spacing:3px;font-size:18px;color:var(--mint-ink)}
 .blist td{font-size:14px}
@@ -77,6 +82,7 @@ tr.open td{background:#fff5f8}
     <button data-tab="buy">Buying list</button>
     <button data-tab="profit">Profit</button>
     <button data-tab="ship">Shipping list</button>
+    <button data-tab="reviews">⭐ Reviews <span id="revbadge"></span></button>
   </div>
 </header>
 
@@ -125,6 +131,13 @@ tr.open td{background:#fff5f8}
   </div>
 </div>
 
+<div id="tab-reviews" class="hidden">
+  <div class="card">
+    <h2 style="font-size:19px;margin-bottom:4px">Buyer reviews</h2>
+    <p style="margin:0;color:var(--muted);font-size:13.5px">Buyers rate their order from their order page (only verified buyers with an order ID + PIN can). New reviews wait here until you tap <b>Publish</b>; then they show on the website's ⭐ Reviews tab. You can reply, hide or delete anytime.</p>
+    <div id="revlist" style="margin-top:12px"></div>
+  </div>
+</div>
 <div id="tab-ship" class="hidden">
   <div class="card">
     <div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px">
@@ -180,6 +193,10 @@ const buyerLink=o=>o.pin?BUYER_URL+'#'+o.oid+'-'+o.pin:'';
 function buyerMsg(o){
   const first=(o.buyer||'').trim().split(/\s+/)[0]||'there';
   return `Hi ${first}! 🧡 You can now check your Casimir Pasa"buy" order anytime here:\n${buyerLink(o)}\n\nOrder ID: ${o.oid}\nPIN: ${o.pin}\n\nIt shows what's bought, where your items are, your payments and your tracking number once shipped. Please keep your PIN private 🤍`;
+}
+function reviewMsg(o){
+  const first=(o.buyer||'').trim().split(/\s+/)[0]||'there';
+  return `Hi ${first}! 🧡 We hope you love your items! If you have 30 seconds, could you rate your order? It really helps our small pasabuy 🥹\n\n⭐ ${buyerLink(o)}\n(scroll down to "Rate your order")\n\nThank you so much! 🐾`;
 }
 // what buyers see: no address, phone, GCash name/ref, notes or profit
 function publicView(o){
@@ -358,6 +375,7 @@ function detailHTML(o){
       ${o.pin?`<div class="row" style="gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap"><span class="pin">PIN <b>${esc(o.pin)}</b></span>
         <button class="btn sm" data-copy="msg" data-id="${esc(o.oid)}">Copy message for buyer</button>
         <button class="btn ghost sm" data-copy="link" data-id="${esc(o.oid)}">Copy link</button>
+        ${(o.shipStatus==='Shipped'||o.shipStatus==='Delivered')?`<button class="btn ghost sm" data-copy="review" data-id="${esc(o.oid)}">⭐ Copy review request</button>`:''}
         <a class="btn ghost sm" href="${esc(buyerLink(o))}" target="_blank" rel="noopener">Preview</a>
         <button class="btn ghost sm" data-newpin="${esc(o.oid)}">New PIN</button></div>`
       :`<div class="row" style="margin:8px 0"><button class="btn sm" data-newpin="${esc(o.oid)}">Create buyer page + PIN</button></div>`}
@@ -461,7 +479,7 @@ document.getElementById('rows').addEventListener('click',e=>{
   if(del){ if(del.dataset.armed){ db&&store.del(del.dataset.del).catch(err=>saving('Could not delete: '+err.message)); openId=null; }
     else { del.dataset.armed='1'; del.textContent='Click again to delete'; del.style.background='#c0392b';del.style.color='#fff'; } return; }
   const np=e.target.closest('[data-newpin]'); if(np){ if(np.textContent==='New PIN'&&!np.dataset.armed){np.dataset.armed='1';np.textContent='Old link stops working. Click again';return} makePin(np.dataset.newpin); return; }
-  const cp=e.target.closest('[data-copy]'); if(cp){ const o=orders.find(x=>x.oid===cp.dataset.id); if(o) copyText(cp.dataset.copy==='msg'?buyerMsg(o):buyerLink(o)); return; }
+  const cp=e.target.closest('[data-copy]'); if(cp){ const o=orders.find(x=>x.oid===cp.dataset.id); if(o) copyText(cp.dataset.copy==='msg'?buyerMsg(o):cp.dataset.copy==='review'?reviewMsg(o):buyerLink(o)); return; }
   const tr=e.target.closest('tr.main'); if(!tr) return;
   openId=openId===tr.dataset.open?null:tr.dataset.open; renderRows();
 });
@@ -524,7 +542,7 @@ document.getElementById('addblank').addEventListener('click',()=>{
 for(const id of ['q','fpay','fship','frefund']) document.getElementById(id).addEventListener('input',renderRows);
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  for(const t of ['orders','buy','profit','ship']) document.getElementById('tab-'+t).classList.toggle('hidden',tab!==t);
+  for(const t of ['orders','buy','profit','ship','reviews']) document.getElementById('tab-'+t).classList.toggle('hidden',tab!==t);
 }));
 document.getElementById('csv').addEventListener('click',async()=>{
   const cols=['oid','created','buyer','handle','mobile','email','address','courier','items','itemTotal','prefs','payStatus','amountPaid','gname','gcashRef','buyStatus','swapNotes','profitAdj','refundStatus','refundDue','refundRef','shipStatus','shipFee','shipFeePaid','tracking','notes'];
@@ -542,6 +560,38 @@ document.getElementById('pinall').addEventListener('click',async e=>{
   e.target.disabled=false; renderRows(); saving(`Buyer pages ready ✓ (${todo.length} new, ${done.length} refreshed)`);
 });
 document.getElementById('rate').addEventListener('change',e=>{const r=parseFloat(e.target.value); if(!(r>0)) return; RATE=r; try{localStorage.setItem('csb-rate',String(r))}catch(_){} renderStats(); renderProfit();});
+
+/* ---------- reviews ---------- */
+let inbox=[], pubRev={};
+const stars=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
+function renderReviews(){
+  const pend=inbox.filter(r=>r.status==='pending').length; document.getElementById('revbadge').textContent=pend||'';
+  const box=document.getElementById('revlist'); if(!box) return;
+  if(!inbox.length){box.innerHTML='<div class="empty" style="padding:18px;color:var(--muted)">No reviews yet. When an order is shipped or delivered, open it and tap ⭐ Copy review request to ask the buyer.</div>';return}
+  const order={pending:0,approved:1,hidden:2};
+  box.innerHTML=inbox.slice().sort((a,b)=>(order[a.status]-order[b.status])||((b.created&&b.created.seconds)||0)-((a.created&&a.created.seconds)||0)).map(r=>{
+    const pr=r.publicId&&pubRev[r.publicId]; const when=r.created?new Date(r.created.toDate?r.created.toDate():r.created).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'}):'';
+    return `<div class="rev ${r.status==='pending'?'pending':r.status==='hidden'?'hidden-r':''}" data-rid="${esc(r.id)}">
+      <div class="row" style="justify-content:space-between"><span class="stars">${stars(r.rating||0)}</span><span class="meta">${esc(r.oid)} · ${esc(r.first||'(anonymous)')} · ${when} · <b>${r.status==='pending'?'⏳ Waiting for you':r.status==='approved'?'✅ Live on website':'🙈 Hidden'}</b></span></div>
+      ${r.text?`<div style="margin:6px 0;font-weight:700">${esc(r.text)}</div>`:''}
+      ${(r.tags||[]).length?`<div class="meta">${(r.tags||[]).map(esc).join(' · ')}</div>`:''}
+      <div class="meta">Bought: ${(r.items||[]).map(esc).join(', ')||'—'}</div>
+      <label style="margin-top:8px">Your reply (shown under the review)</label><textarea data-reply placeholder="e.g. Thank you so much! Enjoy your MuvMuv 🧡">${esc((pr&&pr.reply)||r.reply||'')}</textarea>
+      <div class="row" style="margin-top:8px;gap:6px">
+        ${r.status!=='approved'?'<button class="btn sm" data-rev="publish">✅ Publish</button>':'<button class="btn sm" data-rev="reply">Save reply</button><button class="btn ghost sm" data-rev="hide">🙈 Hide</button>'}
+        <button class="btn ghost sm" data-rev="del">Delete</button></div></div>`}).join('');
+}
+document.getElementById('revlist').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-rev]'); if(!b||!store.rev) return; const card=b.closest('[data-rid]'); const r=inbox.find(x=>x.id===card.dataset.rid); if(!r) return;
+  const reply=card.querySelector('[data-reply]').value.trim(); const a=b.dataset.rev;
+  try{
+    if(a==='del'){ if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Click again to delete';return} await store.rev.del(r); saving('Review deleted'); }
+    else if(a==='publish'){ await store.rev.publish(r,reply); saving('Review is live on the website ✓'); }
+    else if(a==='reply'){ await store.rev.reply(r,reply); saving('Reply saved ✓'); }
+    else if(a==='hide'){ await store.rev.hide(r); saving('Review hidden'); }
+  }catch(err){ saving('Could not update review: '+((err&&err.code==='permission-denied')?'update the Firestore rules':(err&&err.message||err))) }
+});
+window.setReviews=(list,pub)=>{inbox=list;pubRev=pub;renderReviews()};
 
 /* ---------- connect ---------- */
 renderAll();
@@ -576,7 +626,7 @@ $('signin').addEventListener('click',async()=>{const p=new GoogleAuthProvider();
 $('signout').addEventListener('click',()=>signOut(auth));
 let unsub=null;
 onAuthStateChanged(auth,user=>{
-  if(unsub){unsub();unsub=null}
+  if(unsub){unsub();unsub=null} if(window._revUnsub){window._revUnsub.forEach(f=>f());window._revUnsub=null}
   if(!user){gate('Only Casimir Pasa"buy" admins can see orders.');return}
   if(!ADMINS.includes((user.email||'').toLowerCase())){gate(user.email+' isn\'t an admin. Sign out and use your admin Google account.');$('signout').classList.remove('hidden');return}
   $('gate').classList.add('hidden');$('app').classList.remove('hidden');$('signout').classList.remove('hidden');$('who').textContent='signed in as '+user.email;
@@ -587,9 +637,22 @@ onAuthStateChanged(auth,user=>{
     set:(id,data)=>setDoc(doc(col,id),data),
     update:(id,patch)=>updateDoc(doc(col,id),patch),
     del:id=>deleteDoc(doc(col,id)),
+    rev:{
+      publish:async(r,reply)=>{ const id=r.publicId||doc(collection(fs,'reviews')).id;
+        await setDoc(doc(fs,'reviews',id),{first:r.first||'',rating:r.rating,text:r.text||'',items:r.items||[],tags:r.tags||[],created:r.created,reply:reply||''});
+        await updateDoc(doc(fs,'reviewInbox',r.id),{status:'approved',publicId:id,reply:reply||''}); },
+      reply:async(r,reply)=>{ if(r.publicId) await updateDoc(doc(fs,'reviews',r.publicId),{reply}); await updateDoc(doc(fs,'reviewInbox',r.id),{reply}); },
+      hide:async r=>{ if(r.publicId) await deleteDoc(doc(fs,'reviews',r.publicId)); await updateDoc(doc(fs,'reviewInbox',r.id),{status:'hidden',publicId:''}); },
+      del:async r=>{ if(r.publicId) await deleteDoc(doc(fs,'reviews',r.publicId)).catch(()=>{}); await deleteDoc(doc(fs,'reviewInbox',r.id)); }
+    },
     pub:(id,data)=>setDoc(doc(fs,'track',id),data),
     unpub:id=>deleteDoc(doc(fs,'track',id))
   });
+  let _in=[],_pub={}; const push=()=>window.setReviews&&window.setReviews(_in,_pub);
+  window._revUnsub=[
+    onSnapshot(collection(fs,'reviewInbox'),s=>{_in=s.docs.map(d=>({...d.data(),id:d.id}));push()},()=>{}),
+    onSnapshot(collection(fs,'reviews'),s=>{_pub={};s.docs.forEach(d=>_pub[d.id]=d.data());push()},()=>{})
+  ];
 });
 </script>
 </body>
