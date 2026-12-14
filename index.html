@@ -39,14 +39,22 @@ header.hero{padding-top:34px;padding-bottom:18px}
 .st-find{display:flex;gap:8px;max-width:520px}.st-find input{flex:1;font:700 20px Fredoka,Nunito,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;min-width:0}
 .st-find input:focus{outline:none;border-color:var(--pink-2)}
 #stres{margin-top:14px;max-width:620px}
-.st-item{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
-.st-item h3{font-size:17px;margin-bottom:4px}.st-now{font-weight:800;color:var(--pink-ink);margin-bottom:10px}
+.st-head{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 10px;font-weight:800;color:var(--muted);font-size:14px}.st-head b{font:700 20px Fredoka,Nunito,sans-serif;color:var(--ink);letter-spacing:1px}
+.st-item{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;max-width:640px;box-shadow:0 4px 14px rgba(120,40,70,.06)}
+.st-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.st-item h3{font-size:18px;line-height:1.25}
+.st-pill{flex:none;background:var(--pink-ink);color:#fff;border-radius:999px;padding:5px 11px;font-weight:900;font-size:13px;white-space:nowrap}
+.st-pill.ok{background:var(--mint-ink)}.st-pill.out{background:#8a7a82}
+.st-say{margin:10px 0 14px;font-weight:700;color:var(--ink);background:#fff6d6;border-radius:12px;padding:10px 12px;font-size:14.5px}
+.st-bar{height:8px;background:#f4eef1;border-radius:999px;overflow:hidden;margin-bottom:14px}.st-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint-ink),var(--pink-ink));border-radius:999px}
 .st-steps{list-style:none;margin:0;padding:0}
-.st-steps li{display:flex;align-items:center;gap:10px;padding:5px 0;font-weight:700;color:var(--muted);position:relative}
-.st-steps li i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;background:#f4eef1;filter:grayscale(1);opacity:.6}
-.st-steps li.done{color:var(--mint-ink)}.st-steps li.done i{background:var(--mint);filter:none;opacity:1}
-.st-steps li.now{color:var(--ink);font-weight:900}.st-steps li.now i{background:#ffe14d;filter:none;opacity:1;box-shadow:0 0 0 4px rgba(255,225,77,.35)}
-.st-steps li.now:after{content:"You are here";margin-left:auto;background:var(--pink-ink);color:#fff;border-radius:999px;padding:2px 9px;font-size:11.5px}
+.st-steps li{display:flex;align-items:center;gap:12px;padding:6px 0;font-weight:700;color:#b3a6ad;position:relative;font-size:15px}
+.st-steps li:not(:last-child):before{content:"";position:absolute;left:14px;top:36px;bottom:-6px;width:2px;background:#eee4e8}
+.st-steps li.done:not(:last-child):before{background:var(--mint-ink)}
+.st-steps li i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;background:#f6f1f3;filter:grayscale(1);opacity:.55;position:relative;z-index:1}
+.st-steps li.done{color:var(--mint-ink);background:none;border:0;box-shadow:none;border-radius:0;margin:0;padding:6px 0;font-size:15px}.st-steps li.done i{background:var(--mint-ink);color:#fff;filter:none;opacity:1;font-weight:900}
+.st-steps li.now{color:var(--ink);font-weight:900}.st-steps li.now i{background:#ffe14d;filter:none;opacity:1;box-shadow:0 0 0 5px rgba(255,225,77,.35)}
+.st-steps li.now:after{content:"Now";margin-left:auto;background:var(--pink-ink);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px}
 .st-msg{background:#fff;border:1.5px dashed var(--pink-2);border-radius:var(--radius);padding:16px;font-weight:700;color:var(--muted)}
 #orderbox iframe{width:100%;border:0;min-height:640px;display:block;background:transparent}
 .closed-note span{display:block;margin-top:6px;color:#f1dce4;font-size:14px}
@@ -357,7 +365,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-15 Extras on the way';
+const PAGE_VERSION = '2026-12-15 Status card refresh';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -662,10 +670,16 @@ async function checkStatus(code){
     const d=JSON.parse((await r.json()).fields.data.stringValue);
     if(d.cancelled){box.innerHTML='<div class="st-msg"><b>'+oid+'</b>: this order was cancelled.</div>';return}
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    box.innerHTML=(d.items||[]).map(it=>{
-      if(it.step<0) return `<div class="st-item"><h3>${esc(it.name)}</h3><div class="st-now">Sold out · refunded</div></div>`;
-      const now=ST[it.step][1]+(it.flag==='preorder'&&it.step===1?' (pre-order)':'');
-      return `<div class="st-item"><h3>${it.qty>1?it.qty+'× ':''}${esc(it.name)}</h3><div class="st-now">${ST[it.step][0]} ${now}</div><ol class="st-steps">${ST.map(([e,n],i)=>`<li class="${i<it.step?'done':i===it.step?'now':''}"><i>${i<it.step?'✓':e}</i>${n}</li>`).join('')}</ol></div>`}).join('')||'<div class="st-msg">No items on this order.</div>';
+    const SAY=['We got your order. We\'ll buy your item soon.','We\'ve bought your item! Next, it flies to the Philippines.','Your item is on its way to the Philippines ✈️','Your item is with us in PH. We\'re packing it for you.','Your parcel is on its way to you! 🛵','Delivered! Enjoy 🧡 We\'d love a review in the ⭐ Reviews tab.'];
+    const its=d.items||[];
+    box.innerHTML=(its.length?`<div class="st-head"><b>${oid}</b><span>${its.length} item${its.length>1?'s':''}</span></div>`:'')+its.map(it=>{
+      const nm=(it.qty>1?it.qty+'× ':'')+esc(it.name);
+      if(it.step<0) return `<div class="st-item"><div class="st-top"><h3>${nm}</h3><span class="st-pill out">Sold out</span></div><div class="st-say">Sorry, this item sold out. We refund you in full.</div></div>`;
+      const pre=it.flag==='preorder'&&it.step===1, last=it.step===5;
+      const say=pre?'Pre-order placed! It ships once it\'s released.':SAY[it.step];
+      return `<div class="st-item"><div class="st-top"><h3>${nm}</h3><span class="st-pill ${last?'ok':''}">${ST[it.step][0]} ${pre?'Pre-ordered':ST[it.step][1]}</span></div>
+        <div class="st-say">${say}</div><div class="st-bar"><i style="width:${Math.round((it.step+1)/6*100)}%"></i></div>
+        <ol class="st-steps">${ST.map(([e,n],i)=>`<li class="${i<it.step?'done':i===it.step?'now':''}"><i>${i<it.step?'✓':e}</i>${n}</li>`).join('')}</ol></div>`}).join('')||'<div class="st-msg">No items on this order.</div>';
     try{history.replaceState(null,'','#'+oid)}catch(_){}
   }catch(_){box.innerHTML='<div class="st-msg">Can\'t connect right now. Please try again.</div>'}
 }
