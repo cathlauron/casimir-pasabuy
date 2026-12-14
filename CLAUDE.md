@@ -177,3 +177,8 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - Step mapping: item stage Waiting to buy → 0, Bought/Pre-order placed → 1, On the way to us → 2, Arrived at our place → 3; order shipStatus Packed → 3, Shipped → 4, Delivered → 5.
 - PIN pages (`my-order/`, `#CSB-XXXXX-PIN`) still exist for the review form.
 - Rules add: `match /status/{id} { allow get: if true; allow list: if false; allow write: if isAdmin(); }`
+
+## Review box with photos (Dec 15, 2026)
+- Website ⭐ Reviews tab has "✍️ Write a review": order code + stars + tags + text + up to 3 photos (shrunk in the browser to ≤900 px JPEG, ~≤240 KB each, stored as data URLs in the doc — free, no Firebase Storage) + optional name.
+- Writes `reviewInbox/{OID}` (one per order code; rules check `status/{OID}` exists). Tracker ⭐ Reviews shows photos; Publish copies them to `reviews`.
+- Tracker publishes every order's `status` automatically once each time it's opened (no button needed).

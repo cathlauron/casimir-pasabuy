@@ -77,6 +77,20 @@ section{margin:26px 0}
 .rv .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rv .tg span{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}
 .rv .rp{margin-top:10px;background:var(--pink);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}.rv .rp b{display:block;font-size:12.5px;color:var(--pink-ink);margin-bottom:2px}
 .rv-empty{text-align:center;background:#fff;border:1.5px dashed var(--pink-2);border-radius:var(--radius);padding:26px 18px;font-weight:700;color:var(--muted)}
+.rv-write{margin-bottom:14px}
+.rv-form{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;max-width:620px}
+.rv-form h3{font-size:20px}.rv-form label{display:block;font-weight:800;font-size:13px;color:var(--muted);margin:12px 0 5px}
+.rv-form input:not([type=file]),.rv-form textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:600 15px Nunito;color:var(--ink);background:#fffdfb}
+.rv-form textarea{min-height:90px;resize:vertical}
+.rv-starpick button{border:0;background:none;font-size:36px;line-height:1;color:#e6dbe0;cursor:pointer;padding:0 2px}.rv-starpick button.on{color:#f2a900}
+.rv-lab{font-weight:800;color:#8a6a00;font-size:14px}
+.rv-tagpick{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.rv-tagpick button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:800 13px Nunito;cursor:pointer;color:var(--ink)}.rv-tagpick button.on{background:var(--pink-ink);border-color:var(--pink-ink);color:#fff}
+.rv-photos{display:flex;gap:8px;flex-wrap:wrap}.rv-photos span{position:relative}.rv-photos img{width:84px;height:84px;object-fit:cover;border-radius:12px;display:block}
+.rv-photos span button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-weight:900;cursor:pointer}
+.rv-add{width:84px;height:84px;border:2px dashed var(--pink-2);border-radius:12px;display:grid!important;place-items:center;font-size:28px;cursor:pointer;margin:0!important}
+.rv-err{color:#c0392b;font-weight:800;font-size:14px;margin-top:8px}.rv-note{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:10px;text-align:center}
+.rv-thanks{text-align:center;font-weight:700;color:var(--muted)}.rv-thanks b{display:block;font:700 20px Fredoka;color:var(--ink)}
+.rv .ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.rv .ph img{width:96px;height:96px;object-fit:cover;border-radius:12px}
 .rv-how{margin-top:12px;font-size:13.5px;color:var(--muted);font-weight:700;text-align:center}
 @media(max-width:480px){.rv-sum{grid-template-columns:1fr}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;align-items:start}
@@ -343,7 +357,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-15 Order status by code';
+const PAGE_VERSION = '2026-12-15 Review box with photos';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -499,12 +513,12 @@ async function loadReviews(){
 }
 function drawReviews(){
   const box=document.getElementById('reviews'), n=REV.length;
-  const how='<div class="rv-how">Got your order? Open your order page (link in our DM) and tap <b>Rate your order</b>. Only real buyers can review ✓</div>';
-  if(!n){box.innerHTML='<div class="rv-empty">🐾 No reviews yet. Our first buyers are rating their orders now. Check back soon!</div>'+how;return}
+  const how='';
+  if(!n){box.innerHTML=RV_FORM()+'<div class="rv-empty">🐾 No reviews yet. Be the first to share your haul!</div>';wireForm();return}
   const avg=REV.reduce((a,r)=>a+r.rating,0)/n, cnt=[0,0,0,0,0,0]; REV.forEach(r=>cnt[r.rating]++);
   const tags={}; REV.forEach(r=>(r.tags||[]).forEach(t=>tags[t]=(tags[t]||0)+1));
   const list=revFilter?REV.filter(r=>r.rating===revFilter):REV;
-  box.innerHTML=`<div class="rv-sum"><div class="rv-avg"><b>${avg.toFixed(1)}</b><div class="st">${rvStars(Math.round(avg))}</div><span>${n} review${n>1?'s':''} · verified buyers</span></div>
+  box.innerHTML=RV_FORM()+`<div class="rv-sum"><div class="rv-avg"><b>${avg.toFixed(1)}</b><div class="st">${rvStars(Math.round(avg))}</div><span>${n} review${n>1?'s':''} · verified buyers</span></div>
     <div class="rv-bars">${[5,4,3,2,1].map(k=>`<button data-rf="${k}">${k}★<i><em style="width:${n?cnt[k]/n*100:0}%"></em></i>${cnt[k]}</button>`).join('')}</div></div>
     ${Object.keys(tags).length?`<div class="rv-tags">${Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`<span>${rvEsc(t)} · ${c}</span>`).join('')}</div>`:''}
     <div class="rv-filter">${[0,5,4,3,2,1].map(k=>`<button data-rf="${k}" class="${revFilter===k?'on':''}">${k?k+'★':'All'}</button>`).join('')}</div>
@@ -513,7 +527,60 @@ function drawReviews(){
       <div class="st" style="margin-top:8px">${rvStars(r.rating)}</div>${r.text?`<p>${rvEsc(r.text)}</p>`:''}
       ${(r.tags||[]).length?`<div class="tg">${r.tags.map(t=>`<span>${rvEsc(t)}</span>`).join('')}</div>`:''}
       ${(r.items||[]).length?`<div class="it" style="margin-top:8px">Bought: ${r.items.map(rvEsc).join(', ')}</div>`:''}
+      ${(r.photos||[]).length?`<div class="ph">${r.photos.filter(u=>/^data:image\/(jpeg|png|webp);base64,/.test(u)).map(u=>`<img src="${u}" alt="Buyer photo" loading="lazy">`).join('')}</div>`:''}
       ${r.reply?`<div class="rp"><b>💬 Casimir Pasa"buy" replied</b>${rvEsc(r.reply)}</div>`:''}</article>`}).join('')||'<div class="rv-empty">No reviews with this rating yet.</div>'}${how}`;
+  wireForm();
+}
+/* ---------- write a review: order code + stars + text + up to 3 photos (we approve before it shows) ---------- */
+const RV_TAGS=['📦 Well packed','✅ Legit','⚡ Fast replies','💸 Worth it','🚚 Fast delivery','🥰 Would order again'];
+const RV_LAB=['','Not happy 😞','Could be better 😕','It was okay 🙂','Really good 😊','Amazing! 🤩'];
+let rvState={open:false,rating:0,tags:new Set(),photos:[],done:''};
+function RV_FORM(){
+  if(rvState.done) return `<div class="rv-form rv-thanks"><div style="font-size:42px">🫶</div><b>Thank you for your review!</b><div>${rvState.done}</div></div>`;
+  if(!rvState.open) return `<button class="btn rv-write" id="rvOpen" type="button">✍️ Write a review</button>`;
+  return `<div class="rv-form"><h3>Write a review</h3>
+   <label>Your order code</label><input id="rvCode" placeholder="CSB-XXXXX" maxlength="12" autocapitalize="characters" autocomplete="off">
+   <label>Your rating</label><div class="rv-starpick" id="rvStars">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${n<=rvState.rating?'on':''}">★</button>`).join('')}</div><div class="rv-lab" id="rvLab">${RV_LAB[rvState.rating]||'Tap a star'}</div>
+   <div class="rv-tagpick" id="rvTags">${RV_TAGS.map(t=>`<button type="button" data-t="${rvEsc(t)}" class="${rvState.tags.has(t)?'on':''}">${rvEsc(t)}</button>`).join('')}</div>
+   <label>Your review</label><textarea id="rvText" maxlength="1000" placeholder="How was your order? The items, packing, updates…"></textarea>
+   <label>Photos (up to 3)</label><div class="rv-photos" id="rvPh">${rvState.photos.map((u,i)=>`<span><img src="${u}" alt=""><button type="button" data-rm="${i}">×</button></span>`).join('')}${rvState.photos.length<3?'<label class="rv-add">📷<input type="file" accept="image/*" id="rvFile" multiple hidden></label>':''}</div>
+   <label>Name to show</label><input id="rvName" placeholder="First name (optional)" maxlength="30">
+   <button class="btn" id="rvSend" type="button" style="width:100%;margin-top:14px">Post my review</button><div class="rv-err" id="rvErr"></div>
+   <div class="rv-note">Only buyers with a real order code can review. We check each review before it shows here.</div></div>`;
+}
+function shrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{let w=im.width,h=im.height,m=900;if(w>m||h>m){const k=m/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let q=.72,u=c.toDataURL('image/jpeg',q);while(u.length>240000&&q>.35){q-=.1;u=c.toDataURL('image/jpeg',q)}res(u)};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+function wireForm(){
+  const o=document.getElementById('rvOpen'); if(o) o.onclick=()=>{rvState.open=true;drawReviews()};
+  const f=document.querySelector('.rv-form'); if(!f||rvState.done) return;
+  const keep=()=>{rvState.code=document.getElementById('rvCode').value;rvState.text=document.getElementById('rvText').value;rvState.name=document.getElementById('rvName').value};
+  const restore=()=>{document.getElementById('rvCode').value=rvState.code||'';document.getElementById('rvText').value=rvState.text||'';document.getElementById('rvName').value=rvState.name||''};
+  restore();
+  document.getElementById('rvStars').onclick=e=>{const b=e.target.closest('button');if(!b)return;rvState.rating=+b.dataset.n;[...e.currentTarget.children].forEach((x,i)=>x.classList.toggle('on',i<rvState.rating));document.getElementById('rvLab').textContent=RV_LAB[rvState.rating]};
+  document.getElementById('rvTags').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;rvState.tags.has(t)?rvState.tags.delete(t):rvState.tags.add(t);b.classList.toggle('on')};
+  document.getElementById('rvPh').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;keep();rvState.photos.splice(+b.dataset.rm,1);drawReviews()};
+  const fi=document.getElementById('rvFile'); if(fi) fi.onchange=async()=>{keep();for(const file of [...fi.files].slice(0,3-rvState.photos.length)){try{rvState.photos.push(await shrink(file))}catch(_){}}drawReviews()};
+  document.getElementById('rvSend').onclick=()=>{keep();postReview()};
+}
+async function postReview(){
+  const err=document.getElementById('rvErr'), btn=document.getElementById('rvSend'); err.textContent='';
+  let code=String(rvState.code||'').toUpperCase().replace(/[^A-Z0-9]/g,''); if(code.startsWith('CSB'))code=code.slice(3); const oid='CSB-'+code;
+  if(code.length<4){err.textContent='Please type your order code, like CSB-QY8FA.';return}
+  if(!rvState.rating){err.textContent='Please tap 1 to 5 stars.';return}
+  btn.disabled=true; btn.textContent='Posting…';
+  const B='https://firestore.googleapis.com/v1/projects/casimir-pasabuy/databases/(default)/documents/', K='?key=AIzaSyBsbruYJHNItc-CFcEqmHwLloCwIcDRHQg';
+  try{
+    const sr=await fetch(B+'status/'+oid+K,{cache:'no-store'});
+    if(!sr.ok){err.textContent='We couldn\'t find order '+oid+'. Please check your order code.';btn.disabled=false;btn.textContent='Post my review';return}
+    const sd=JSON.parse((await sr.json()).fields.data.stringValue);
+    const items=[...new Set((sd.items||[]).filter(i=>i.step>=0).map(i=>i.name))].slice(0,20);
+    const arr=a=>({arrayValue:a.length?{values:a.map(x=>({stringValue:x}))}:{}});
+    const body={fields:{oid:{stringValue:oid},first:{stringValue:String(rvState.name||'').trim().slice(0,30)},rating:{integerValue:String(rvState.rating)},text:{stringValue:String(rvState.text||'').trim().slice(0,1000)},items:arr(items),tags:arr([...rvState.tags].slice(0,6)),photos:arr(rvState.photos.slice(0,3)),status:{stringValue:'pending'},created:{timestampValue:new Date().toISOString()}}};
+    const r=await fetch(B+'reviewInbox'+K+'&documentId='+oid,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(r.status===409){err.textContent='A review for '+oid+' was already sent. Thank you! 🧡';btn.disabled=false;btn.textContent='Post my review';return}
+    if(!r.ok) throw new Error(r.status);
+    rvState={open:false,rating:0,tags:new Set(),photos:[],done:'We\'ll add it to this page soon 🧡'}; drawReviews();
+  }catch(_){err.textContent='Couldn\'t send your review right now. Please try again.';btn.disabled=false;btn.textContent='Post my review'}
 }
 document.getElementById('reviews').addEventListener('click',e=>{const b=e.target.closest('[data-rf]');if(!b)return;revFilter=+b.dataset.rf;drawReviews()});
 
@@ -591,7 +658,7 @@ async function checkStatus(code){
   if(code.length<4){box.innerHTML='<div class="st-msg">Please type your full order code, like CSB-QY8FA.</div>';return}
   box.innerHTML='<div class="st-msg">Checking…</div>';
   try{ const r=await fetch('https://firestore.googleapis.com/v1/projects/casimir-pasabuy/databases/(default)/documents/status/'+oid+'?key=AIzaSyBsbruYJHNItc-CFcEqmHwLloCwIcDRHQg',{cache:'no-store'});
-    if(!r.ok){box.innerHTML='<div class="st-msg">We couldn\'t find <b>'+oid+'</b>. Check the code in your order message, or DM us (@csmrzrzr).</div>';return}
+    if(!r.ok){box.innerHTML='<div class="st-msg">We couldn\'t find <b>'+oid+'</b>. Please check the code in your order message.</div>';return}
     const d=JSON.parse((await r.json()).fields.data.stringValue);
     if(d.cancelled){box.innerHTML='<div class="st-msg"><b>'+oid+'</b>: this order was cancelled.</div>';return}
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
