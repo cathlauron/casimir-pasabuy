@@ -184,5 +184,6 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - Tracker publishes every order's `status` automatically once each time it's opened (no button needed).
 
 ## GMMTV order #3431997 (Nov 30, shipped; on the way to PH as of Dec 15)
-- MuvMuv Random Doll ×3 (CSB-8VGWA, CSB-E57GT + **1 extra stock**), Jewel Journey Bag (CSB-8J4FS), Baby MuvMuv Rubber Bag Tag (CSB-5PUWF), Moonshadow: The Afterglow ×1 (no buyer in tracker; owner not confirmed yet). Subtotal ฿3,420 + shipping ฿880.
+- MuvMuv Random Doll ×3 (CSB-8VGWA, CSB-E57GT + **1 extra stock**), Jewel Journey Bag (CSB-8J4FS), Baby MuvMuv Rubber Bag Tag (CSB-5PUWF), Moonshadow: The Afterglow Collectible Card Set ×1 (extra stock). Subtotal ฿3,420 + shipping ฿880.
 - Tracker item stages for those buyers set to "On the way to us" Dec 15.
+- Extras to sell (Bebi, Dec 15): MuvMuv Random Doll (`randoll_oh`, MilkLove tab), Jewel Random Doll (`jj_randoll_oh`, JanJingJing tab, now 'On the way'), Moonshadow card set (`moonshadow`, moved to the EmiBonnie tab). 1 slot each, all show "On the way to us".
