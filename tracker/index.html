@@ -177,7 +177,7 @@ const SHIPC={'Not shipped':'s-no','Packed':'s-pack','Shipped':'s-ship','Delivere
 for(const [id,list] of [['fpay',PAY],['fship',SHIP],['frefund',REF]]) document.getElementById(id).insertAdjacentHTML('beforeend',list.map(v=>`<option>${v}</option>`).join(''));
 
 const STAGE=['Waiting to buy','Pre-order placed','Bought','On the way to us','Arrived at our place','Sold out'];
-const BUYER_URL='https://cathlauron.github.io/casimir-pasabuy/my-order/';
+const BUYER_URL='https://cathlauron.github.io/casimir-pasabuy/';
 const PINCH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 function newPin(){let s='';const a=new Uint32Array(6);crypto.getRandomValues(a);a.forEach(x=>s+=PINCH[x%PINCH.length]);return s}
 // stage of each item for the buyer page (your own pick, or worked out from the purchase status)

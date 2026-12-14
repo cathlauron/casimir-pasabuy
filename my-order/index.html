@@ -90,6 +90,10 @@ textarea:focus{outline:none;border-color:var(--pink-2)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px;z-index:10}
 .skel{height:14px;border-radius:8px;background:linear-gradient(90deg,#f6eef2,#fff,#f6eef2);background-size:200% 100%;animation:sk 1.2s infinite;margin:10px 0}
 @keyframes sk{to{background-position:-200% 0}}
+body.embed{background:transparent;min-height:0}
+body.embed .wrap{padding:0 0 10px;max-width:none}
+body.embed .brand,body.embed .hello h1{display:none}
+body.embed .hello p{margin-top:2px}
 </style>
 </head>
 <body>
@@ -130,6 +134,8 @@ textarea:focus{outline:none;border-color:var(--pink-2)}
 <div class="modal hidden" id="qr"><div class="card"><h3>Pay shipping fee</h3><p style="margin:4px 0 10px;font-weight:700" id="qrAmt"></p><img src="../img/gcash-qr.png" alt="GCash InstaPay QR"><p style="font-size:13.5px;color:var(--muted);font-weight:700">Scan with GCash, then DM us your receipt with your order ID.</p><button class="btn full" id="qrClose">Done</button></div></div>
 
 <script>
+const EMBED=/[?&]embed=1/.test(location.search)||window.top!==window;
+if(EMBED){document.body.classList.add('embed');document.querySelectorAll('a[href^="http"]').forEach(a=>a.target='_top');}
 const PROJECT='casimir-pasabuy', KEY='AIzaSyBsbruYJHNItc-CFcEqmHwLloCwIcDRHQg';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -166,7 +172,8 @@ async function findOrder(oidIn,pinIn,quiet){
     const j=await r.json(); const d=JSON.parse(j.fields.data.stringValue);
     cur={oid,pin}; curData=d; render(d); loadReview(d,h);
     const l=savedList().filter(s=>s.oid!==oid); l.unshift({oid,pin,first:d.first||''}); setSaved(l.slice(0,6));
-    history.replaceState(null,'','#'+oid+'-'+pin); show('res'); window.scrollTo(0,0);
+    history.replaceState(null,'','#'+oid+'-'+pin); show('res');
+    if(EMBED){ try{ window.top.history.replaceState(null,'','#'+oid+'-'+pin); window.top.document.getElementById('shop').scrollIntoView(); }catch(_){} } else window.scrollTo(0,0);
   }catch(e){ show('find'); $('oid').value=oid; $('pin').value=pin;
     $('err').textContent=e.message==='nf'?'We couldn\'t find that order. Check the order ID and PIN in our message (letters and numbers only), or DM us.':'Can\'t connect right now. Check your internet and try again.';
     $('err').classList.remove('hidden'); renderSaved(); }
@@ -250,16 +257,16 @@ function thanks(f){
   box.innerHTML=`<div class="big">${f.status==='approved'?'🌟':'🫶'}</div><h3>Thank you for your review!</h3><div style="color:#f2a900;font-size:26px;letter-spacing:2px">${'★'.repeat(f.rating||0)}<span style="color:#e6dbe0">${'★'.repeat(5-(f.rating||0))}</span></div>
    ${f.text?`<p style="font-weight:700;margin:8px 0">"${esc(f.text)}"</p>`:''}
    <p style="color:var(--muted);font-weight:700;font-size:14px;margin:6px 0 12px">${f.status==='approved'?'Your review is live on our page 🎉':'We\'ll add it to our page soon 🧡'}</p>
-   <a class="btn ghost" href="../#reviews">See all reviews</a>`;
+   <a class="btn ghost" href="../#reviews" target="_top">See all reviews</a>`;
 }
 async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copied ✓')}catch(_){prompt('Copy this:',t)}}
 document.querySelectorAll('[data-dm]').forEach(a=>a.addEventListener('click',async ev=>{ev.preventDefault();if(!curData)return;
   await copy(`Hi Casimir Pasa"buy"! I have a question about my order ${curData.oid}: `,'Message copied, paste it in the chat');
-  setTimeout(()=>location.href=a.dataset.dm,500)}));
+  setTimeout(()=>{ try{ (EMBED?window.top:window).location.href=a.dataset.dm }catch(_){ location.href=a.dataset.dm } },500)}));
 $('go').addEventListener('click',()=>findOrder($('oid').value,$('pin').value));
 $('pin').addEventListener('keydown',e=>{if(e.key==='Enter')findOrder($('oid').value,$('pin').value)});
 $('refresh').addEventListener('click',()=>cur&&findOrder(cur.oid,cur.pin,true).then(()=>toast('Up to date ✓')));
-$('other').addEventListener('click',()=>{cur=null;history.replaceState(null,'','#');$('oid').value='';$('pin').value='';renderSaved();show('find')});
+$('other').addEventListener('click',()=>{cur=null;history.replaceState(null,'','#'); if(EMBED){try{window.top.history.replaceState(null,'','#order')}catch(_){}}$('oid').value='';$('pin').value='';renderSaved();show('find')});
 $('qrClose').addEventListener('click',()=>$('qr').classList.add('hidden'));
 // magic link: my-order/#CSB-XXXXX-PIN (the part after # never leaves the phone)
 function fromHash(){const h=decodeURIComponent(location.hash.slice(1)); const m=h.match(/^(CSB-?[A-Z0-9]{4,6})-([A-Z0-9]{4,8})$/i); if(m){findOrder(m[1],m[2]);return true} return false}

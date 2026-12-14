@@ -160,3 +160,9 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - Buyers post from `my-order/` ("Rate your order", shown once shipStatus is Shipped/Delivered): 1–5 stars, tags, text ≤1000, optional first name. Writes to `reviewInbox/{trackHash}` (one review per order; create-only, rules check the track doc exists).
 - Tracker "⭐ Reviews" tab: Publish (copies to `reviews` with a random id so the track hash stays private), reply, hide, delete. Order panel has "⭐ Copy review request" once shipped.
 - Rules add: `reviewInbox` (get: public · list/update/delete: admin · create: validated, status 'pending') and `reviews` (read: public · write: admin). Full rules text in the Firebase console.
+
+## Hero + one link for everything (Dec 14, 2026)
+- Hero: "Your faves' official merch, delivered to you in PH" (no single fancon names in the headline). Chips: 📦 Track my order (#order), ⭐ Buyer reviews (#reviews).
+- "Open now" banner (`#opennow`) is built from item cutoffs and hides groups whose cutoff has passed (groups list `G` near `openReviewsFromHash`). Add new groups there when adding items with a cutoff.
+- "📦 My order" tab embeds `my-order/?embed=1` in an iframe (auto-height). Buyer links are now `https://cathlauron.github.io/casimir-pasabuy/#CSB-XXXXX-PIN` (tracker `BUYER_URL`); old `my-order/#…` links still work.
+- Transit text no longer promises dates; `jj_randoll_oh` shows "Already bought" (not "On the way") until Dragon ships it.

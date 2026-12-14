@@ -35,6 +35,8 @@ header.hero{padding-top:34px;padding-bottom:18px}
 .chip.mint{background:var(--mint);border-color:var(--mint-2)}
 .closed-note{margin-top:16px;background:var(--pink-ink);color:#fff;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.5}
 .closed-note b{color:#fff}
+.closed-note a{color:#fff;font-weight:800}
+#orderbox iframe{width:100%;border:0;min-height:640px;display:block;background:transparent}
 .closed-note span{display:block;margin-top:6px;color:#f1dce4;font-size:14px}
 section{margin:26px 0}
 .card-box{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
@@ -156,16 +158,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 
 <header class="hero wrap">
   <div class="brand"><img class="dot" src="img/avatar.png" alt="Casimir">Casimir Pasa"buy"</div>
-  <h1>MilkLove, NamtanFilm &amp; JanJingJing <span>fancon merch</span>, delivered to you in PH</h1>
-  <p class="lead">Missed the <b>MilkLove</b>, <b>NamtanFilm</b> or <b>JanJingJing</b> fancon? We'll get the official merch for you and deliver it in the Philippines. Pick what you want, prices are already in pesos.</p>
-  <div class="chips">
-    <span class="chip">🗓 Cut-off: <b>NamtanFilm Nov 29 · MilkLove Nov 30 · JanJingJing Dec 7 (8 PM) · MuvMuv Bubble Puff &amp; Bag Tag Dec 13 · DVD Boxsets Dec 27</b>, 11:59 PM</span>
-    <span class="chip">🚚 Pre-order items: <b>ship Dec to Apr</b></span>
+  <h1>Your faves' official merch, <span>delivered to you in PH</span></h1>
+  <p class="lead"><b>MilkLove</b>, <b>NamtanFilm</b>, <b>JanJingJing</b>, <b>EmiBonnie</b> and more. We get the official merch for you and deliver it anywhere in the Philippines. Prices are already in pesos, no hidden fees.</p>
+  <div class="chips" id="herochips">
+    <a class="chip mint" href="#order" style="text-decoration:none;color:inherit">📦 <b>Track my order</b></a>
+    <a class="chip" href="#reviews" style="text-decoration:none;color:inherit">⭐ <b>Buyer reviews</b></a>
   </div>
-  <div class="closed-note" role="status">
-    <b>Round 2 is open! 🎉</b> Missed the fancon? Order the official <b>MilkLove</b> fancon merch until <b>Nov 30</b> , <b>NamtanFilm</b> fancon merch until <b>Nov 29</b> and <b>JanJingJing</b> fancon merch until <b>Dec 7, 8 PM</b>. Yoonighty YO★ caps are also on hand at ₱1,100.
-    <span>Already ordered in round 1? Nothing changes for you: parcels ship from Nov 21, and we'll update you in your DMs (<b>@csmrzrzr</b>).</span>
-  </div>
+  <div class="closed-note" role="status" id="opennow"></div>
 </header>
 
 <script type="application/json" id="slots-state">/*SLOTS*/{}/*/SLOTS*/</script>
@@ -193,6 +192,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
       <button data-tab="eb" role="tab">EmiBonnie</button>
       <button data-tab="bl" role="tab">BL</button>
       <button data-tab="reviews" role="tab">⭐ Reviews</button>
+      <button data-tab="order" role="tab">📦 My order</button>
       <button data-tab="shop" role="tab" class="hidden">GMMTV Shop MuvMuv</button>
     </div>
   </div>
@@ -209,6 +209,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
   </div>
   <div id="grid" class="grid"></div>
   <div id="reviews" class="hidden"></div>
+  <div id="orderbox" class="hidden"><iframe id="orderframe" title="My order" loading="lazy"></iframe></div>
   <p id="shopnote" class="note mint hidden" style="margin-top:14px">These were <b>in stock on the GMMTV Shop website as of Oct 30, 2026</b>. We'll buy them at the GMMTV Shop while we're in Bangkok (Nov 13–20). Stock can change before then, so the same refund-or-swap choice applies.</p>
 </section>
 
@@ -325,7 +326,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-14 Reviews tab';
+const PAGE_VERSION = '2026-12-14 New hero + My order tab';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -350,7 +351,7 @@ const FANCON = [
   {id:'gasha', name:'GMMTV Gasha Flip Acrylic Keychain', thb:200, fixed:475, closed:true, max:10, taken:0, meta:'≈ 4.7 cm · 1 random gasha capsule · 7 designs (1 secret)', tag:'Random'}
 ];
 const JJ = [
-  {id:'jj_randoll_oh', ship:'transit2', shipg:110, shipRate:0.5, name:'Jewel Random Doll Keychain (single box)', thb:450, max:1, taken:0, onhand:true, meta:'1 sealed blind box · 7 designs (1 secret) · only 1 left', tag:'On the way'},
+  {id:'jj_randoll_oh', ship:'transit2', shipg:110, shipRate:0.5, name:'Jewel Random Doll Keychain (single box)', thb:450, max:1, taken:0, onhand:true, meta:'1 sealed blind box · 7 designs (1 secret) · only 1 left', tag:'Bought'},
   {id:'jj_dvd', ship:'H', shipg:1000, shipRate:0.5, fixed:5600, cutoff:'2027-01-03T23:59:59+08:00', name:'JanJingJing Bewitch You Fancon DVD Boxset', thb:2190, max:5, taken:0, meta:'2 DVDs · 100-page photobook · 4 signed photocards · 13 postcards · 6 special photocards (1 random of 2) · 2 thank you cards · lenticular charm · order until Jan 3', tag:'Pre-order'},
   {id:'jj_doll', ship:'E', shipg:300, shipRate:0.5, name:'JanJingJing Jewel Vixen Rouge Doll Keychain', thb:890, max:5, taken:0, meta:'17 cm', tag:'Pre-order'},
   {id:'jj_acrylic', ship:'D', shipg:400, shipRate:0.5, name:'JanJingJing Acrylic Photo Display Set', thb:650, max:5, taken:0, meta:'19 × 13.4 cm · with photocard 5.5 × 8.5 cm', tag:'Pre-order'},
@@ -419,8 +420,8 @@ const SHIP = {
   G:{cls:'s-g', txt:'🩵 <b>G · Pre-order</b> · ships early April 2027'},
   H:{cls:'s-h', txt:'🍒 <b>H · Pre-order</b> · ships mid March 2027'},
   onhand:{cls:'s-a', txt:'🟢 <b>On hand</b> · ready to ship'},
-  transit:{cls:'s-b', txt:'🚚 <b>On the way to us</b> · arriving around 2nd week of December'},
-  transit2:{cls:'s-b', txt:'🚚 <b>On the way to us</b> · arriving around 3rd week of December'}
+  transit:{cls:'s-b', txt:'🚚 <b>On the way to us</b> · ships to you as soon as it arrives'},
+  transit2:{cls:'s-b', txt:'✅ <b>Already bought</b> · ships to you as soon as it reaches us'}
 };
 // price = (baht + 12% markup in baht + est. GMMTV shipping to PH in baht) × ₱1.92, rounded up to the peso
 // shipping estimate: item weight (shipg, grams) × SHIP_PER_G. Cart check: 2,250 g = ฿1,060 (≈฿0.47/g) → ฿0.50/g with buffer.
@@ -500,9 +501,11 @@ function drawReviews(){
 document.getElementById('reviews').addEventListener('click',e=>{const b=e.target.closest('[data-rf]');if(!b)return;revFilter=+b.dataset.rf;drawReviews()});
 
 function renderGrid(){
-  const isRev=tab==='reviews';
-  document.getElementById('grid').classList.toggle('hidden',isRev); document.getElementById('reviews').classList.toggle('hidden',!isRev);
-  document.querySelector('#shop .legend').classList.toggle('hidden',isRev);
+  const isRev=tab==='reviews', isOrd=tab==='order';
+  document.getElementById('grid').classList.toggle('hidden',isRev||isOrd); document.getElementById('reviews').classList.toggle('hidden',!isRev);
+  document.getElementById('orderbox').classList.toggle('hidden',!isOrd);
+  document.querySelector('#shop .legend').classList.toggle('hidden',isRev||isOrd);
+  if(isOrd){ document.getElementById('shopnote').classList.add('hidden'); document.getElementById('tabnote').textContent='Check your order anytime: what\'s bought, where your items are, payments and tracking. Use the order ID and PIN from our DM.'; openOrderFrame(); return; }
   if(isRev){ document.getElementById('shopnote').classList.add('hidden'); document.getElementById('tabnote').textContent='What our buyers say. Every review is from a real Casimir Pasa"buy" order.'; loadReviews(); return; }
   const list = (tab==='fancon'?FANCON:tab==='namtan'?NAMTAN:tab==='jj'?JJ:tab==='eb'?EB:tab==='bl'?BL:SHOP).slice().sort((x,y)=>(x.closed?1:0)-(y.closed?1:0)); // cut-off items go last
   document.getElementById('grid').innerHTML = list.map(itemCard).join('');
@@ -562,7 +565,32 @@ document.getElementById('grid').addEventListener('click',e=>{
   bag[k]=Math.max(0,(bag[k]||0)+d); if(!bag[k]) delete bag[k];
   renderAll();
 });
-function openReviewsFromHash(){ if(location.hash==='#reviews'){ const b=document.querySelector('.tabs [data-tab="reviews"]'); if(b){ b.click(); setTimeout(()=>document.getElementById('shop').scrollIntoView(),50);} } }
+/* ---------- My order tab: the order page inside this site, so buyers keep one link ---------- */
+let orderHash='';
+function openOrderFrame(){
+  const f=document.getElementById('orderframe'); const want='my-order/?embed=1'+(orderHash?'#'+orderHash:'');
+  if(!f.dataset.src||(orderHash&&f.dataset.src!==want)){ f.dataset.src=want; f.src=want; }
+}
+setInterval(()=>{ const f=document.getElementById('orderframe'); if(!f||tab!=='order') return;
+  try{ const h=f.contentDocument.documentElement.scrollHeight; if(h&&Math.abs(h-f.offsetHeight)>4) f.style.height=h+'px'; }catch(_){} },400);
+function goTab(t){ const b=document.querySelector('.tabs [data-tab="'+t+'"]'); if(b){ b.click(); setTimeout(()=>document.getElementById('shop').scrollIntoView(),60);} }
+function openReviewsFromHash(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h==='reviews') return goTab('reviews');
+  if(h==='order'||h==='track') return goTab('order');
+  if(/^CSB-?[A-Z0-9]{4,6}-[A-Z0-9]{4,8}$/i.test(h)){ orderHash=h; if(tab==='order') openOrderFrame(); goTab('order'); }
+}
+/* "Open now" banner: only deadlines that haven't passed */
+(function(){
+  const G=[{ids:['eb_tee','eb_earhat','nf_randoll_set','nf_earhat'],t:'<b>Lunar &amp; ANY</b> in-stock items'},{ids:['dvd','nf_dvd'],t:'<b>MilkLove &amp; NamtanFilm DVD Boxsets</b>'},{ids:['jj_dvd'],t:'<b>JanJingJing DVD Boxset</b>'},{ids:['bubble','bagtag'],t:'<b>MuvMuv Bubble Puff &amp; Bag Tag</b>'}];
+  const fmt=c=>new Date(c).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'Asia/Manila'});
+  const open=G.map(g=>{const it=g.ids.map(id=>ALL[id]).filter(i=>i&&!i.closed&&i.cutoff); return it.length?{t:g.t,c:it[0].cutoff}:null}).filter(Boolean).sort((a,b)=>a.c.localeCompare(b.c));
+  const hand=Object.values(ALL).filter(i=>i.onhand&&!i.closed&&(i.max-(i.taken||0))>0).length;
+  const el=document.getElementById('opennow');
+  if(!open.length&&!hand){el.innerHTML='<b>Orders are closed for now 🧡</b> Follow us for the next drop. Already ordered? <a href="#order">Track your order here</a>.';return}
+  el.innerHTML='<b>Open now 🎉</b> '+open.map(o=>`${o.t} until <b>${fmt(o.c)}</b>`).join(' · ')+(hand?`${open.length?' · ':''}<b>Last pieces</b> ready to ship`:'')+'.'
+    +'<span>Already ordered? Tap <a href="#order">📦 Track my order</a> and use the order ID + PIN from our DM.</span>';
+})();
 window.addEventListener('hashchange',openReviewsFromHash);
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   tab=b.dataset.tab; document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); renderGrid();
