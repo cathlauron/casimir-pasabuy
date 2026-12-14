@@ -182,3 +182,7 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - Website ⭐ Reviews tab has "✍️ Write a review": order code + stars + tags + text + up to 3 photos (shrunk in the browser to ≤900 px JPEG, ~≤240 KB each, stored as data URLs in the doc — free, no Firebase Storage) + optional name.
 - Writes `reviewInbox/{OID}` (one per order code; rules check `status/{OID}` exists). Tracker ⭐ Reviews shows photos; Publish copies them to `reviews`.
 - Tracker publishes every order's `status` automatically once each time it's opened (no button needed).
+
+## GMMTV order #3431997 (Nov 30, shipped; on the way to PH as of Dec 15)
+- MuvMuv Random Doll ×3 (CSB-8VGWA, CSB-E57GT + **1 extra stock**), Jewel Journey Bag (CSB-8J4FS), Baby MuvMuv Rubber Bag Tag (CSB-5PUWF), Moonshadow: The Afterglow ×1 (no buyer in tracker; owner not confirmed yet). Subtotal ฿3,420 + shipping ฿880.
+- Tracker item stages for those buyers set to "On the way to us" Dec 15.
