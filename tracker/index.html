@@ -62,6 +62,8 @@ tr.open td{background:#fff5f8}
 .right{text-align:right;white-space:nowrap}
 .hidden{display:none!important}
 .saving{font-size:12px;color:var(--muted)}
+.bp{background:var(--mint);border:1.5px solid var(--mint-2);border-radius:14px;padding:12px 14px}
+.pin{background:#fff;border:1.5px dashed var(--mint-ink);border-radius:10px;padding:6px 12px;font-size:14px}.pin b{font-family:Fredoka;letter-spacing:3px;font-size:18px;color:var(--mint-ink)}
 .blist td{font-size:14px}
 .notice{background:var(--pink);border:1.5px dashed var(--pink-2);border-radius:14px;padding:14px;font-size:14px}
 </style>
@@ -105,6 +107,7 @@ tr.open td{background:#fff5f8}
     <select id="fship"><option value="">All shipping</option></select>
     <select id="frefund"><option value="">All refunds</option></select>
     <button class="btn ghost sm" id="csv">Copy as CSV</button>
+    <button class="btn ghost sm" id="pinall" title="Gives every order without a PIN its own buyer page">🔗 Buyer pages for all orders</button>
     <span class="saving" id="saving"></span>
   </div>
   <div class="tbl"><table>
@@ -160,6 +163,34 @@ const SHIP=['Not shipped','Packed','Shipped','Delivered'];
 const SHIPC={'Not shipped':'s-no','Packed':'s-pack','Shipped':'s-ship','Delivered':'s-del'};
 for(const [id,list] of [['fpay',PAY],['fship',SHIP],['frefund',REF]]) document.getElementById(id).insertAdjacentHTML('beforeend',list.map(v=>`<option>${v}</option>`).join(''));
 
+const STAGE=['Waiting to buy','Pre-order placed','Bought','On the way to us','Arrived at our place','Sold out'];
+const BUYER_URL='https://cathlauron.github.io/casimir-pasabuy/my-order/';
+const PINCH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function newPin(){let s='';const a=new Uint32Array(6);crypto.getRandomValues(a);a.forEach(x=>s+=PINCH[x%PINCH.length]);return s}
+// stage of each item for the buyer page (your own pick, or worked out from the purchase status)
+function stageOf(o,idx){
+  const st=(o.itemStage||[])[idx]; if(st&&STAGE.includes(st)) return st;
+  if(o.buyStatus==='Sold out') return 'Sold out';
+  if(o.buyStatus==='Bought') return 'Bought';
+  if(o.buyStatus==='Partially bought') return boughtOf(o,idx)>0?'Bought':'Waiting to buy';
+  return 'Waiting to buy';
+}
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const buyerLink=o=>o.pin?BUYER_URL+'#'+o.oid+'-'+o.pin:'';
+function buyerMsg(o){
+  const first=(o.buyer||'').trim().split(/\s+/)[0]||'there';
+  return `Hi ${first}! 🧡 You can now check your Casimir Pasa"buy" order anytime here:\n${buyerLink(o)}\n\nOrder ID: ${o.oid}\nPIN: ${o.pin}\n\nIt shows what's bought, where your items are, your payments and your tracking number once shipped. Please keep your PIN private 🤍`;
+}
+// what buyers see: no address, phone, GCash name/ref, notes or profit
+function publicView(o){
+  const first=(o.buyer||'').trim().split(/\s+/)[0]||'';
+  return {oid:o.oid,first,created:o.created||'',
+    items:(o.items||[]).map((i,idx)=>({name:i.name,size:i.size||'',qty:i.qty,unit:i.unit,total:i.total,stage:o.payStatus==='Cancelled'?'Cancelled':stageOf(o,idx)})),
+    itemTotal:Number(o.itemTotal)||0,payStatus:o.payStatus,amountPaid:Number(o.amountPaid)||0,
+    refundStatus:o.refundStatus,refundDue:Number(o.refundDue)||0,
+    shipStatus:o.shipStatus,courier:o.courier||'',tracking:o.tracking||'',shipFee:Number(o.shipFee)||0,shipFeePaid:!!o.shipFeePaid,
+    note:o.buyerNote||'',updated:new Date().toISOString()};
+}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const peso=n=>'₱'+(Number(n)||0).toLocaleString('en-PH');
 const num=s=>Number(String(s||'').replace(/[^\d.]/g,''))||0;
@@ -257,7 +288,7 @@ function parseOrder(text){
 }
 function blank(o){return Object.assign({oid:'',created:new Date().toISOString(),buyer:'',handle:'',mobile:'',email:'',address:'',courier:'',items:[],itemTotal:0,prefs:[],request:'',gname:'',
   payStatus:'Awaiting confirmation',amountPaid:0,gcashRef:'',buyStatus:'Not bought yet',refundDue:0,refundStatus:'None',refundRef:'',swapNotes:'',
-  shipFee:0,shipFeePaid:false,shipStatus:'Not shipped',tracking:'',notes:'',raw:'',boughtQty:[],profitAdj:0},o)}
+  shipFee:0,shipFeePaid:false,shipStatus:'Not shipped',tracking:'',notes:'',raw:'',boughtQty:[],profitAdj:0,pin:'',itemStage:[],buyerNote:''},o)}
 
 /* ---------- rendering ---------- */
 function renderStats(){
@@ -323,7 +354,17 @@ function detailHTML(o){
       <label>Parcel no. (same no. = packed together; "none" = nothing to ship)</label>${inp('parcel',o.parcel,'text','e.g. P3')}
       <label>Region</label>${inp('region',o.region,'text','e.g. Central Luzon')}
       <label>Items to ship</label>${inp('shipItems',o.shipItems,'text','what goes in the box')}</div>
-    <div style="grid-column:1/-1"><label>Notes</label>${inp('notes',o.notes,'text','Anything to remember')}
+    <div style="grid-column:1/-1" class="bp"><h3>🔗 Buyer page <span class="saving" style="font-family:Nunito;font-weight:700">· what the buyer sees at /my-order/</span></h3>
+      ${o.pin?`<div class="row" style="gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap"><span class="pin">PIN <b>${esc(o.pin)}</b></span>
+        <button class="btn sm" data-copy="msg" data-id="${esc(o.oid)}">Copy message for buyer</button>
+        <button class="btn ghost sm" data-copy="link" data-id="${esc(o.oid)}">Copy link</button>
+        <a class="btn ghost sm" href="${esc(buyerLink(o))}" target="_blank" rel="noopener">Preview</a>
+        <button class="btn ghost sm" data-newpin="${esc(o.oid)}">New PIN</button></div>`
+      :`<div class="row" style="margin:8px 0"><button class="btn sm" data-newpin="${esc(o.oid)}">Create buyer page + PIN</button></div>`}
+      <label>Where is each item? (buyers see this)</label>
+      ${(o.items||[]).map((i,idx)=>`<div class="row" style="align-items:center;gap:8px;margin:3px 0;font-size:13px"><select data-f="itemStage" data-i="${idx}" style="width:190px">${STAGE.map(x=>`<option ${x===stageOf(o,idx)?'selected':''}>${x}</option>`).join('')}</select> ${i.qty}× ${esc(i.name)}${i.size?' ('+esc(i.size)+')':''}</div>`).join('')||'<div class="ro">No items</div>'}
+      <label>Note to buyer (optional, shown on their page)</label>${inp('buyerNote',o.buyerNote,'text','e.g. Your Bag Tag is with us! We\'ll ship it with your Bubble Puff.')}</div>
+    <div style="grid-column:1/-1"><label>Notes (private)</label>${inp('notes',o.notes,'text','Anything to remember')}
       <div class="row" style="margin-top:10px;justify-content:space-between">
         <span class="saving">Added ${o.created?new Date(o.created).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'}):''}</span>
         <button class="btn ghost sm" data-del="${esc(o.oid)}">Delete order</button></div></div>
@@ -396,14 +437,31 @@ function renderAll(){renderStats();renderRows();renderBuy();renderProfit();rende
 const saving=s=>document.getElementById('saving').textContent=s;
 async function save(oid,patch){
   if(!db) return; saving('Saving…');
-  try{await store.update(oid,patch); saving('Saved ✓')}
+  try{await store.update(oid,patch); saving('Saved ✓'); publish(oid)}
   catch(e){ if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,700+Math.random()*600)); try{await store.update(oid,patch);saving('Saved ✓');return}catch(_){}} saving('Could not save: '+(e&&e.message||e)) }
 }
+// keep the buyer page in step with the order (only orders that have a PIN)
+const pubHash={};
+async function publish(oid){
+  const o=orders.find(x=>x.oid===oid); if(!o||!o.pin||!store.pub) return;
+  try{ const h=await sha(o.oid+'|'+o.pin);
+    if(pubHash[oid]&&pubHash[oid]!==h) await store.unpub(pubHash[oid]).catch(()=>{});
+    await store.pub(h,{data:JSON.stringify(publicView(o))}); pubHash[oid]=h;
+  }catch(e){ saving('Buyer page not updated: '+((e&&e.code==='permission-denied')?'update the Firestore rules (see setup note)':(e&&e.message||e))) }
+}
+async function makePin(oid){
+  const o=orders.find(x=>x.oid===oid); if(!o) return;
+  if(o.pin){ try{ const old=await sha(o.oid+'|'+o.pin); await store.unpub(old).catch(()=>{}); }catch(_){} }
+  o.pin=newPin(); await store.update(oid,{pin:o.pin}); delete pubHash[oid]; await publish(oid); renderRows(); saving('Buyer page ready ✓ PIN '+o.pin);
+}
+async function copyText(t){try{await navigator.clipboard.writeText(t);saving('Copied ✓')}catch(_){prompt('Copy this:',t)}}
 const NUMF=['itemTotal','amountPaid','refundDue','shipFee','profitAdj'];
 document.getElementById('rows').addEventListener('click',e=>{
   const del=e.target.closest('[data-del]');
   if(del){ if(del.dataset.armed){ db&&store.del(del.dataset.del).catch(err=>saving('Could not delete: '+err.message)); openId=null; }
     else { del.dataset.armed='1'; del.textContent='Click again to delete'; del.style.background='#c0392b';del.style.color='#fff'; } return; }
+  const np=e.target.closest('[data-newpin]'); if(np){ if(np.textContent==='New PIN'&&!np.dataset.armed){np.dataset.armed='1';np.textContent='Old link stops working. Click again';return} makePin(np.dataset.newpin); return; }
+  const cp=e.target.closest('[data-copy]'); if(cp){ const o=orders.find(x=>x.oid===cp.dataset.id); if(o) copyText(cp.dataset.copy==='msg'?buyerMsg(o):buyerLink(o)); return; }
   const tr=e.target.closest('tr.main'); if(!tr) return;
   openId=openId===tr.dataset.open?null:tr.dataset.open; renderRows();
 });
@@ -412,6 +470,7 @@ document.getElementById('rows').addEventListener('change',e=>{
   let v=el.type==='checkbox'?el.checked:el.value; if(NUMF.includes(f)) v=num(v);
   const o=orders.find(x=>x.oid===oid); if(!o) return;
   if(f==='boughtQty'){ const q=(o.items||[]).map((_,i)=>boughtOf(o,i)); q[+el.dataset.i]=Math.max(0,Math.min(num(v),(o.items[+el.dataset.i]||{}).qty||0)); el.value=q[+el.dataset.i]; o.boughtQty=q; renderStats(); renderProfit(); save(oid,{boughtQty:q}); return; }
+  if(f==='itemStage'){ const q=(o.items||[]).map((_,i)=>stageOf(o,i)); q[+el.dataset.i]=v; o.itemStage=q; save(oid,{itemStage:q}); return; }
   if(o[f]===v) return;
   const patch={[f]:v};
   // helpful automation
@@ -475,6 +534,13 @@ document.getElementById('csv').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(csv);saving('CSV copied ✓ — paste into Google Sheets or Excel')}catch(_){out.select();saving('Select the text below and copy it')}
 });
 
+document.getElementById('pinall').addEventListener('click',async e=>{
+  const todo=orders.filter(o=>!o.pin); const done=orders.filter(o=>o.pin);
+  e.target.disabled=true; saving('Making buyer pages…');
+  for(const o of todo){ o.pin=newPin(); try{await store.update(o.oid,{pin:o.pin})}catch(_){} await publish(o.oid); }
+  for(const o of done) await publish(o.oid);
+  e.target.disabled=false; renderRows(); saving(`Buyer pages ready ✓ (${todo.length} new, ${done.length} refreshed)`);
+});
 document.getElementById('rate').addEventListener('change',e=>{const r=parseFloat(e.target.value); if(!(r>0)) return; RATE=r; try{localStorage.setItem('csb-rate',String(r))}catch(_){} renderStats(); renderProfit();});
 
 /* ---------- connect ---------- */
@@ -520,7 +586,9 @@ onAuthStateChanged(auth,user=>{
     exists:async id=>(await getDoc(doc(col,id))).exists(),
     set:(id,data)=>setDoc(doc(col,id),data),
     update:(id,patch)=>updateDoc(doc(col,id),patch),
-    del:id=>deleteDoc(doc(col,id))
+    del:id=>deleteDoc(doc(col,id)),
+    pub:(id,data)=>setDoc(doc(fs,'track',id),data),
+    unpub:id=>deleteDoc(doc(fs,'track',id))
   });
 });
 </script>

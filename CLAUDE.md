@@ -136,3 +136,21 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 6. **Time:** fixed pasabuy days (e.g. weekly checkouts, set update days) because of her night shift.
 7. **Price floor:** never below cost + shipping (e.g. DVD Boxset ≈ ₱5,050 via GMMTV direct).
 8. **When it's regular income:** look into DTI business name + BIR registration (not legal advice; she should check requirements).
+
+## Buyer order page — `my-order/` (added Dec 14, 2026)
+- Public page `https://cathlauron.github.io/casimir-pasabuy/my-order/` (noindex). Buyer enters order ID + 6-char PIN, or opens the magic link `my-order/#CSB-XXXXX-PIN` (the part after # never leaves the phone). Remembers up to 6 orders on the device (localStorage `csb-my`).
+- Shows: status hero, 8-step journey (Order received → Paid → Bought → On the way to us → Arrived at our place → Packed → Shipped → Delivered), per-item stage chips, payments/refund/shipping fee (GCash QR modal), courier + tracking (copy), note from us, DM buttons that copy a message with the order ID. No address, phone, GCash name/ref, private notes or profit.
+- Data: Firestore collection `track`, doc id = SHA-256 of `OID|PIN`, one field `data` = JSON string from `publicView()` in the tracker. Read with the Firestore REST API (no SDK).
+- Tracker: each order has `pin`, `itemStage[]` (Waiting to buy / Pre-order placed / Bought / On the way to us / Arrived at our place / Sold out) and `buyerNote`. Every save re-publishes the buyer page. Buttons: Create buyer page + PIN, Copy message for buyer, Copy link, Preview, New PIN (old link stops working), and "🔗 Buyer pages for all orders" (top).
+- Firestore Rules needed (Cath/Bebi paste in the Firebase console):
+  ```
+  rules_version = '2';
+  service cloud.firestore {
+    match /databases/{database}/documents {
+      function isAdmin() { return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email in ['catherine.lauron26@gmail.com','angelitapunzalan1999@gmail.com']; }
+      match /orders/{id} { allow read, write: if isAdmin(); }
+      match /track/{id} { allow get: if true; allow list: if false; allow write: if isAdmin(); }
+    }
+  }
+  ```
