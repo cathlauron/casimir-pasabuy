@@ -36,6 +36,7 @@ header.hero{padding-top:34px;padding-bottom:18px}
 .closed-note{margin-top:16px;background:var(--pink-ink);color:#fff;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.5}
 .closed-note b{color:#fff}
 .closed-note a{color:#fff;font-weight:800}
+#orderbox iframe{width:100%;border:0;min-height:640px;display:block;background:transparent}
 .closed-note span{display:block;margin-top:6px;color:#f1dce4;font-size:14px}
 section{margin:26px 0}
 .card-box{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
@@ -51,6 +52,21 @@ section{margin:26px 0}
 .tabs{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tabs button{white-space:nowrap;flex:none}
 .tabs button{border:0;background:none;font:700 14px Nunito;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--muted)}
 .tabs button.on{background:var(--pink-ink);color:#fff}
+.rv-sum{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:18px}
+.rv-avg{text-align:center}.rv-avg b{display:block;font:700 46px/1 Fredoka;color:var(--ink)}.rv-avg .st{color:#f2a900;font-size:20px;letter-spacing:1px}.rv-avg span{font-size:13px;color:var(--muted);font-weight:700}
+.rv-bars button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:2px 0;font:800 13px Nunito;color:var(--muted);cursor:pointer}
+.rv-bars i{flex:1;height:9px;border-radius:9px;background:#f4eef1;overflow:hidden}.rv-bars i em{display:block;height:100%;background:#f2a900;border-radius:9px}
+.rv-tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.rv-tags span{background:var(--mint);color:var(--mint-ink);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:800}
+.rv-filter{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.rv-filter button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:800 13px Nunito;cursor:pointer;color:var(--muted)}.rv-filter button.on{background:var(--pink-ink);border-color:var(--pink-ink);color:#fff}
+.rv{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.rv .hd{display:flex;align-items:center;gap:10px}.rv .av{width:38px;height:38px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font:700 17px Fredoka;color:var(--pink-ink)}
+.rv .who{font-weight:800}.rv .vb{color:var(--mint-ink);font-size:12px;font-weight:800}.rv .st{color:#f2a900;letter-spacing:1px}.rv .dt{margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:700}
+.rv p{margin:10px 0 6px;line-height:1.5;font-weight:600}.rv .it{font-size:12.5px;color:var(--muted);font-weight:700}
+.rv .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rv .tg span{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}
+.rv .rp{margin-top:10px;background:var(--pink);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}.rv .rp b{display:block;font-size:12.5px;color:var(--pink-ink);margin-bottom:2px}
+.rv-empty{text-align:center;background:#fff;border:1.5px dashed var(--pink-2);border-radius:var(--radius);padding:26px 18px;font-weight:700;color:var(--muted)}
+.rv-how{margin-top:12px;font-size:13.5px;color:var(--muted);font-weight:700;text-align:center}
+@media(max-width:480px){.rv-sum{grid-template-columns:1fr}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;align-items:start}
 .item{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
 .item.inbag{border-color:var(--pink-2);box-shadow:0 0 0 3px var(--pink)}
@@ -145,6 +161,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
   <div class="brand"><img class="dot" src="img/avatar.png" alt="Casimir">Casimir Pasa"buy"</div>
   <h1>Official GL merch, <span>from your faves to your doorstep</span></h1>
   <p class="lead"><b>MilkLove</b>, <b>NamtanFilm</b>, <b>JanJingJing</b>, <b>EmiBonnie</b> and more. We get the official merch for you and deliver it anywhere in the Philippines. Prices are already in pesos, no hidden fees.</p>
+  <div class="chips" id="herochips">
+    <a class="chip mint" href="#order" style="text-decoration:none;color:inherit">📦 <b>Track my order</b></a>
+    <a class="chip" href="#reviews" style="text-decoration:none;color:inherit">⭐ <b>Buyer reviews</b></a>
+  </div>
   <div class="closed-note" role="status" id="opennow"></div>
 </header>
 
@@ -171,6 +191,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
       <button data-tab="jj" role="tab">JanJingJing</button>
       <button data-tab="eb" role="tab">EmiBonnie</button>
       <button data-tab="bl" role="tab">BL</button>
+      <button data-tab="reviews" role="tab">⭐ Reviews</button>
+      <button data-tab="order" role="tab">📦 My order</button>
       <button data-tab="shop" role="tab" class="hidden">GMMTV Shop MuvMuv</button>
     </div>
     <p id="tabnote">Official Milk Love Whimsical House Fancon merchandise. DVD Boxset orders close Dec 27, 11:59 PM.</p>
@@ -187,6 +209,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
     <div class="meta" style="font-size:12.5px;color:var(--muted)">We order each group separately so in-stock items aren't held back by pre-orders. Each group is sent to you as soon as it arrives.</div>
   </div>
   <div id="grid" class="grid"></div>
+  <div id="reviews" class="hidden"></div>
+  <div id="orderbox" class="hidden"><iframe id="orderframe" title="My order" loading="lazy"></iframe></div>
   <p id="shopnote" class="note mint hidden" style="margin-top:14px">These were <b>in stock on the GMMTV Shop website as of Oct 30, 2026</b>. We'll buy them at the GMMTV Shop while we're in Bangkok (Nov 13–20). Stock can change before then, so the same refund-or-swap choice applies.</p>
 </section>
 
@@ -303,7 +327,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-15 Tabs stay in place';
+const PAGE_VERSION = '2026-12-15 Reviews + My order back';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -442,8 +466,48 @@ function itemCard(i){
     <div class="slots ${slotCls}">${slotTxt}</div>${controls}</div></article>`;
 }
 
+/* ---------- reviews tab (verified buyers only; posted from their order page, published by us) ---------- */
+let REV=null, revFilter=0;
+const RV_URL='https://firestore.googleapis.com/v1/projects/casimir-pasabuy/databases/(default)/documents/reviews?pageSize=300&key=AIzaSyBsbruYJHNItc-CFcEqmHwLloCwIcDRHQg';
+function rvVal(v){if(!v)return null;if('stringValue'in v)return v.stringValue;if('integerValue'in v)return+v.integerValue;if('timestampValue'in v)return v.timestampValue;if('arrayValue'in v)return(v.arrayValue.values||[]).map(rvVal);return null}
+const rvEsc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rvStars=n=>'★'.repeat(n)+'<span style="color:#e6dbe0">'+'★'.repeat(5-n)+'</span>';
+async function loadReviews(){
+  const box=document.getElementById('reviews'); if(REV){drawReviews();return}
+  box.innerHTML='<div class="rv-empty">Loading reviews…</div>';
+  try{ const r=await fetch(RV_URL,{cache:'no-store'}); const j=r.ok?await r.json():{};
+    REV=(j.documents||[]).map(d=>{const f={};for(const k in d.fields)f[k]=rvVal(d.fields[k]);return f}).filter(f=>f.rating>=1)
+      .sort((a,b)=>String(b.created).localeCompare(String(a.created)));
+  }catch(_){REV=[]}
+  drawReviews();
+}
+function drawReviews(){
+  const box=document.getElementById('reviews'), n=REV.length;
+  const how='<div class="rv-how">Got your order? Open your order page (link in our DM) and tap <b>Rate your order</b>. Only real buyers can review ✓</div>';
+  if(!n){box.innerHTML='<div class="rv-empty">🐾 No reviews yet. Our first buyers are rating their orders now. Check back soon!</div>'+how;return}
+  const avg=REV.reduce((a,r)=>a+r.rating,0)/n, cnt=[0,0,0,0,0,0]; REV.forEach(r=>cnt[r.rating]++);
+  const tags={}; REV.forEach(r=>(r.tags||[]).forEach(t=>tags[t]=(tags[t]||0)+1));
+  const list=revFilter?REV.filter(r=>r.rating===revFilter):REV;
+  box.innerHTML=`<div class="rv-sum"><div class="rv-avg"><b>${avg.toFixed(1)}</b><div class="st">${rvStars(Math.round(avg))}</div><span>${n} review${n>1?'s':''} · verified buyers</span></div>
+    <div class="rv-bars">${[5,4,3,2,1].map(k=>`<button data-rf="${k}">${k}★<i><em style="width:${n?cnt[k]/n*100:0}%"></em></i>${cnt[k]}</button>`).join('')}</div></div>
+    ${Object.keys(tags).length?`<div class="rv-tags">${Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`<span>${rvEsc(t)} · ${c}</span>`).join('')}</div>`:''}
+    <div class="rv-filter">${[0,5,4,3,2,1].map(k=>`<button data-rf="${k}" class="${revFilter===k?'on':''}">${k?k+'★':'All'}</button>`).join('')}</div>
+    ${list.map(r=>{const nm=r.first||'Verified buyer';const dt=r.created?new Date(r.created).toLocaleDateString('en-PH',{month:'short',year:'numeric'}):'';
+      return `<article class="rv"><div class="hd"><div class="av">${rvEsc(nm[0])}</div><div><div class="who">${rvEsc(nm)}</div><div class="vb">✓ Verified buyer</div></div><div class="dt">${dt}</div></div>
+      <div class="st" style="margin-top:8px">${rvStars(r.rating)}</div>${r.text?`<p>${rvEsc(r.text)}</p>`:''}
+      ${(r.tags||[]).length?`<div class="tg">${r.tags.map(t=>`<span>${rvEsc(t)}</span>`).join('')}</div>`:''}
+      ${(r.items||[]).length?`<div class="it" style="margin-top:8px">Bought: ${r.items.map(rvEsc).join(', ')}</div>`:''}
+      ${r.reply?`<div class="rp"><b>💬 Casimir Pasa"buy" replied</b>${rvEsc(r.reply)}</div>`:''}</article>`}).join('')||'<div class="rv-empty">No reviews with this rating yet.</div>'}${how}`;
+}
+document.getElementById('reviews').addEventListener('click',e=>{const b=e.target.closest('[data-rf]');if(!b)return;revFilter=+b.dataset.rf;drawReviews()});
 
 function renderGrid(){
+  const isRev=tab==='reviews', isOrd=tab==='order';
+  document.getElementById('grid').classList.toggle('hidden',isRev||isOrd); document.getElementById('reviews').classList.toggle('hidden',!isRev);
+  document.getElementById('orderbox').classList.toggle('hidden',!isOrd);
+  document.querySelector('#shop .legend').classList.toggle('hidden',isRev||isOrd);
+  if(isOrd){ document.getElementById('shopnote').classList.add('hidden'); document.getElementById('tabnote').textContent='Check your order anytime: what\'s bought, where your items are, payments and tracking. Use the order ID and PIN from our DM.'; openOrderFrame(); return; }
+  if(isRev){ document.getElementById('shopnote').classList.add('hidden'); document.getElementById('tabnote').textContent='What our buyers say. Every review is from a real Casimir Pasa"buy" order.'; loadReviews(); return; }
   const list = (tab==='fancon'?FANCON:tab==='namtan'?NAMTAN:tab==='jj'?JJ:tab==='eb'?EB:tab==='bl'?BL:SHOP).slice().sort((x,y)=>(x.closed?1:0)-(y.closed?1:0)); // cut-off items go last
   document.getElementById('grid').innerHTML = list.map(itemCard).join('');
   const used=new Set(list.filter(i=>!i.closed).map(i=>i.ship)); document.querySelectorAll('.legend [data-g]').forEach(el=>el.classList.toggle('hidden',!used.has(el.dataset.g)));
@@ -502,6 +566,21 @@ document.getElementById('grid').addEventListener('click',e=>{
   bag[k]=Math.max(0,(bag[k]||0)+d); if(!bag[k]) delete bag[k];
   renderAll();
 });
+/* ---------- My order tab: the order page inside this site, so buyers keep one link ---------- */
+let orderHash='';
+function openOrderFrame(){
+  const f=document.getElementById('orderframe'); const want='my-order/?embed=1'+(orderHash?'#'+orderHash:'');
+  if(!f.dataset.src||(orderHash&&f.dataset.src!==want)){ f.dataset.src=want; f.src=want; }
+}
+setInterval(()=>{ const f=document.getElementById('orderframe'); if(!f||tab!=='order') return;
+  try{ const h=f.contentDocument.documentElement.scrollHeight; if(h&&Math.abs(h-f.offsetHeight)>4) f.style.height=h+'px'; }catch(_){} },400);
+function goTab(t){ const b=document.querySelector('.tabs [data-tab="'+t+'"]'); if(b){ b.click(); setTimeout(()=>document.getElementById('shop').scrollIntoView(),60);} }
+function openReviewsFromHash(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h==='reviews') return goTab('reviews');
+  if(h==='order'||h==='track') return goTab('order');
+  if(/^CSB-?[A-Z0-9]{4,6}-[A-Z0-9]{4,8}$/i.test(h)){ orderHash=h; if(tab==='order') openOrderFrame(); goTab('order'); }
+}
 /* "Open now" banner: only deadlines that haven't passed */
 (function(){
   const G=[{ids:['eb_tee','eb_earhat','nf_randoll_set','nf_earhat'],t:'<b>Lunar &amp; ANY</b> in-stock items'},{ids:['dvd','nf_dvd'],t:'<b>MilkLove &amp; NamtanFilm DVD Boxsets</b>'},{ids:['jj_dvd'],t:'<b>JanJingJing DVD Boxset</b>'},{ids:['bubble','bagtag'],t:'<b>MuvMuv Bubble Puff &amp; Bag Tag</b>'}];
@@ -509,10 +588,11 @@ document.getElementById('grid').addEventListener('click',e=>{
   const open=G.map(g=>{const it=g.ids.map(id=>ALL[id]).filter(i=>i&&!i.closed&&i.cutoff); return it.length?{t:g.t,c:it[0].cutoff}:null}).filter(Boolean).sort((a,b)=>a.c.localeCompare(b.c));
   const hand=Object.values(ALL).filter(i=>i.onhand&&!i.closed&&(i.max-(i.taken||0))>0).length;
   const el=document.getElementById('opennow');
-  if(!open.length&&!hand){el.innerHTML='<b>Orders are closed for now 🧡</b> Follow us for the next drop. Already ordered? We\'ll update you in your DMs.';return}
+  if(!open.length&&!hand){el.innerHTML='<b>Orders are closed for now 🧡</b> Follow us for the next drop. Already ordered? <a href="#order">Track your order here</a>.';return}
   el.innerHTML='<b>Open now 🎉</b> '+open.map(o=>`${o.t} until <b>${fmt(o.c)}</b>`).join(' · ')+(hand?`${open.length?' · ':''}<b>Last pieces</b> ready to ship`:'')+'.'
-    +'<span>Already ordered? We\'ll update you in your DMs (<b>@csmrzrzr</b>).</span>';
+    +'<span>Already ordered? Tap <a href="#order">📦 Track my order</a> and use the order ID + PIN from our DM.</span>';
 })();
+window.addEventListener('hashchange',openReviewsFromHash);
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   tab=b.dataset.tab; document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); renderGrid();
 }));
@@ -586,6 +666,7 @@ document.getElementById('bar-go').addEventListener('click',()=>{
 document.getElementById('close').addEventListener('click',()=>document.getElementById('modal').classList.remove('on'));
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.target.classList.remove('on')});
 renderAll();
+openReviewsFromHash();
 
 /* In-app browsers (TikTok, Instagram) can show an old saved copy of this page.
    On open, fetch the live page; if its prices/slots script differs, reload once. */

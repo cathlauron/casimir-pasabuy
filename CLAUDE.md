@@ -137,16 +137,36 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 7. **Price floor:** never below cost + shipping (e.g. DVD Boxset ≈ ₱5,050 via GMMTV direct).
 8. **When it's regular income:** look into DTI business name + BIR registration (not legal advice; she should check requirements).
 
-## Hero + "Open now" banner (Dec 14, 2026)
-- Hero (Cath picked, Dec 14): "Official GL merch, from your faves to your doorstep".
-- "Open now" banner (`#opennow`) is built from item cutoffs and hides groups whose cutoff has passed (groups list `G` in the "Open now" script). Add new groups there when adding items with a cutoff.
+## Buyer order page — `my-order/` (added Dec 14, 2026)
+- Public page `https://cathlauron.github.io/casimir-pasabuy/my-order/` (noindex). Buyer enters order ID + 6-char PIN, or opens the magic link `my-order/#CSB-XXXXX-PIN` (the part after # never leaves the phone). Remembers up to 6 orders on the device (localStorage `csb-my`).
+- Shows: status hero, 8-step journey (Order received → Paid → Bought → On the way to us → Arrived at our place → Packed → Shipped → Delivered), per-item stage chips, payments/refund/shipping fee (GCash QR modal), courier + tracking (copy), note from us, DM buttons that copy a message with the order ID. No address, phone, GCash name/ref, private notes or profit.
+- Data: Firestore collection `track`, doc id = SHA-256 of `OID|PIN`, one field `data` = JSON string from `publicView()` in the tracker. Read with the Firestore REST API (no SDK).
+- Tracker: each order has `pin`, `itemStage[]` (Waiting to buy / Pre-order placed / Bought / On the way to us / Arrived at our place / Sold out) and `buyerNote`. Every save re-publishes the buyer page. Buttons: Create buyer page + PIN, Copy message for buyer, Copy link, Preview, New PIN (old link stops working), and "🔗 Buyer pages for all orders" (top).
+- Firestore Rules needed (Cath/Bebi paste in the Firebase console):
+  ```
+  rules_version = '2';
+  service cloud.firestore {
+    match /databases/{database}/documents {
+      function isAdmin() { return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email in ['catherine.lauron26@gmail.com','angelitapunzalan1999@gmail.com']; }
+      match /orders/{id} { allow read, write: if isAdmin(); }
+      match /track/{id} { allow get: if true; allow list: if false; allow write: if isAdmin(); }
+    }
+  }
+  ```
+
+## Reviews (added Dec 14, 2026)
+- Website: "⭐ Reviews" tab (`#reviews` link opens it). Reads public collection `reviews` via REST: average, star bars, tag counts, star filter, "✓ Verified buyer", items bought, our reply.
+- Buyers post from `my-order/` ("Rate your order", shown once shipStatus is Shipped/Delivered): 1–5 stars, tags, text ≤1000, optional first name. Writes to `reviewInbox/{trackHash}` (one review per order; create-only, rules check the track doc exists).
+- Tracker "⭐ Reviews" tab: Publish (copies to `reviews` with a random id so the track hash stays private), reply, hide, delete. Order panel has "⭐ Copy review request" once shipped.
+- Rules add: `reviewInbox` (get: public · list/update/delete: admin · create: validated, status 'pending') and `reviews` (read: public · write: admin). Full rules text in the Firebase console.
+
+## Hero + one link for everything (Dec 14, 2026)
+- Hero (Cath picked, Dec 14): "Official GL merch, from your faves to your doorstep" (no single fancon names in the headline). Chips: 📦 Track my order (#order), ⭐ Buyer reviews (#reviews).
+- "Open now" banner (`#opennow`) is built from item cutoffs and hides groups whose cutoff has passed (groups list `G` near `openReviewsFromHash`). Add new groups there when adding items with a cutoff.
+- "📦 My order" tab embeds `my-order/?embed=1` in an iframe (auto-height). Buyer links are now `https://cathlauron.github.io/casimir-pasabuy/#CSB-XXXXX-PIN` (tracker `BUYER_URL`); old `my-order/#…` links still work.
 - Transit text no longer promises dates; `jj_randoll_oh` shows "Already bought" (not "On the way") until Dragon ships it.
 
-## Removed on Dec 15, 2026 (Bebi's call — don't re-add unless asked)
-- The public buyer order page (`my-order/`, PIN links, "My order" tab) and the Reviews feature (website tab, buyer rating form, tracker Reviews tab) were built Dec 14 and removed Dec 15. The `track` collection was deleted.
-- Firestore Rules are back to **orders only, admins only** (Cath + Bebi); every other path is denied:
-  ```
-  match /orders/{id} { allow read, write: if request.auth != null && request.auth.token.email_verified == true
-    && request.auth.token.email in ['catherine.lauron26@gmail.com','angelitapunzalan1999@gmail.com']; }
-  ```
-- Some order docs still carry unused `pin` / `itemStage` / `buyerNote` fields from that day; harmless.
+## Dec 15, 2026 — kept on the public site (Bebi confirmed)
+- Bebi briefly asked to remove Reviews + My order (Dec 15, ~midnight), then clarified the tabs **should be on the official website**. They were restored the same night. The private tracker keeps the Buyer page box, PIN buttons and Reviews inbox (needed to run them; the tracker itself stays admin-only).
+- The tab row sits on its own line under "Choose your items" (`.shop-sec .sec-head` column layout) so it never jumps when the tab note length changes. Tab notes list only deadlines that are still open.
