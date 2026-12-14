@@ -365,7 +365,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-15 Status card refresh';
+const PAGE_VERSION = '2026-12-15 Status clears on refresh';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -680,7 +680,6 @@ async function checkStatus(code){
       return `<div class="st-item"><div class="st-top"><h3>${nm}</h3><span class="st-pill ${last?'ok':''}">${ST[it.step][0]} ${pre?'Pre-ordered':ST[it.step][1]}</span></div>
         <div class="st-say">${say}</div><div class="st-bar"><i style="width:${Math.round((it.step+1)/6*100)}%"></i></div>
         <ol class="st-steps">${ST.map(([e,n],i)=>`<li class="${i<it.step?'done':i===it.step?'now':''}"><i>${i<it.step?'✓':e}</i>${n}</li>`).join('')}</ol></div>`}).join('')||'<div class="st-msg">No items on this order.</div>';
-    try{history.replaceState(null,'','#'+oid)}catch(_){}
   }catch(_){box.innerHTML='<div class="st-msg">Can\'t connect right now. Please try again.</div>'}
 }
 document.getElementById('stgo').addEventListener('click',()=>checkStatus(document.getElementById('stcode').value));
@@ -697,8 +696,11 @@ function openReviewsFromHash(){
   if(h==='reviews') return goTab('reviews');
   if(h==='order'||h==='track') return goTab('order');
   if(/^CSB-?[A-Z0-9]{4,6}-[A-Z0-9]{4,8}$/i.test(h)){ orderHash=h; if(tab==='order') openOrderFrame(); goTab('order'); return; }
-  if(/^CSB-?[A-Z0-9]{4,6}$/i.test(h)){ goTab('order'); checkStatus(h); }
+  if(/^CSB-?[A-Z0-9]{4,6}$/i.test(h)){ goTab('order'); checkStatus(h); try{history.replaceState(null,'',location.pathname)}catch(_){} }
 }
+/* Refresh = fresh start: no code, no status left over */
+document.getElementById('stcode').value='';
+window.addEventListener('pageshow',e=>{ if(e.persisted){ document.getElementById('stcode').value=''; document.getElementById('stres').innerHTML=''; } });
 /* "Open now" banner: only deadlines that haven't passed */
 (function(){
   const G=[{ids:['eb_tee','eb_earhat','nf_randoll_set','nf_earhat'],t:'<b>Lunar &amp; ANY</b> in-stock items'},{ids:['dvd','nf_dvd'],t:'<b>MilkLove &amp; NamtanFilm DVD Boxsets</b>'},{ids:['jj_dvd'],t:'<b>JanJingJing DVD Boxset</b>'},{ids:['bubble','bagtag'],t:'<b>MuvMuv Bubble Puff &amp; Bag Tag</b>'}];
