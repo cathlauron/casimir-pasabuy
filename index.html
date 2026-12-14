@@ -225,8 +225,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
       <button data-tab="jj" role="tab">JanJingJing</button>
       <button data-tab="eb" role="tab">EmiBonnie</button>
       <button data-tab="bl" role="tab">BL</button>
-      <button data-tab="reviews" role="tab">⭐ Reviews</button>
-      <button data-tab="order" role="tab">📦 My order</button>
+      <button data-tab="reviews" role="tab" class="hidden">⭐ Reviews</button>
+      <button data-tab="order" role="tab" class="hidden">📦 My order</button>
       <button data-tab="shop" role="tab" class="hidden">GMMTV Shop MuvMuv</button>
     </div>
     <p id="tabnote">Official Milk Love Whimsical House Fancon merchandise. DVD Boxset orders close Dec 27, 11:59 PM.</p>
@@ -365,7 +365,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-15 Status clears on refresh';
+const PAGE_VERSION = '2026-12-15 Reviews and My order from top buttons only';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -713,6 +713,9 @@ window.addEventListener('pageshow',e=>{ if(e.persisted){ document.getElementById
     +'<span>Already ordered? Tap <a href="#order">📦 Track my order</a> and type your order code (CSB-XXXXX).</span>';
 })();
 window.addEventListener('hashchange',openReviewsFromHash);
+/* Reviews / My order open only from the top buttons (no tab in the row) */
+document.addEventListener('click',e=>{ const a=e.target.closest('a[href="#order"],a[href="#reviews"],a[href="#track"]'); if(!a) return;
+  e.preventDefault(); goTab(a.getAttribute('href')==='#reviews'?'reviews':'order'); });
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   tab=b.dataset.tab; document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); renderGrid();
 }));
