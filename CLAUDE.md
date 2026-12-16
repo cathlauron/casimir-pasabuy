@@ -187,3 +187,8 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - MuvMuv Random Doll ×3 (CSB-8VGWA, CSB-E57GT + **1 extra stock**), Jewel Journey Bag (CSB-8J4FS), Baby MuvMuv Rubber Bag Tag (CSB-5PUWF), Moonshadow: The Afterglow Collectible Card Set ×1 (extra stock). Subtotal ฿3,420 + shipping ฿880.
 - Tracker item stages for those buyers set to "On the way to us" Dec 15.
 - Extras to sell (Bebi, Dec 15): MuvMuv Random Doll (`randoll_oh`, MilkLove tab), Jewel Random Doll (`jj_randoll_oh`, JanJingJing tab, now 'On the way'), Moonshadow card set (`moonshadow`, moved to the EmiBonnie tab). 1 slot each, all show "On the way to us".
+
+## GMMTV stock check (Dec 16, 2026)
+- NamtanFilm Lunar Fluffy Ear Pop Hat (`nf_earhat`) sold out at GMMTV → marked sold out on the website (no buyer had ordered it).
+- Still OK: ANY Ear Pop Hat, ANY Love Session tee (S sold out; M–XXL in stock), Lunar Random Doll whole set, all 3 GL DVD Boxsets (pre-order open).
+- How to check: open each collection page in the built-in browser; a card with an `img[alt="Sold Out"]` badge = sold out, a span = IN STOCK / PRE-ORDER / PRE-ORDER CLOSE. JJ DVD is only in /categories/preorder, not /collections/jewel.
