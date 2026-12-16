@@ -192,3 +192,10 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - NamtanFilm Lunar Fluffy Ear Pop Hat (`nf_earhat`) sold out at GMMTV → marked sold out on the website (no buyer had ordered it).
 - Still OK: ANY Ear Pop Hat, ANY Love Session tee (S sold out; M–XXL in stock), Lunar Random Doll whole set, all 3 GL DVD Boxsets (pre-order open).
 - How to check: open each collection page in the built-in browser; a card with an `img[alt="Sold Out"]` badge = sold out, a span = IN STOCK / PRE-ORDER / PRE-ORDER CLOSE. JJ DVD is only in /categories/preorder, not /collections/jewel.
+
+## BL merch (Dec 16, 2026) — BL tab grouped by couple (`grp` field → `.grp-h` headings)
+- LukeMick · Good Boy Series: Collectible Card Set ₱940, Flowerbloom Bandana ₱920 (in stock), RuthJi Photo Strip Keychain ₱670 (pre-order, ship group I = late Jan 2027). Order until Dec 26.
+- WilliamEst: Wesley Card Holder + photocard ₱920 (pre-order, closes **Dec 20** — GMMTV closes Dec 21), Wesley Rubber Phone Strap ₱600 (in stock, until Dec 26).
+- **Dragon pricing:** these use `shipRate:0.5` = (baht × 1.12 + g × ฿0.50) × ₱1.92 (Dragon ≈ ฿507/kg incl. ฿50 Thai delivery). Keep Dragon boxes ≥ 1 kg.
+- Photos: `img/bl_*.jpg`, captured from GMMTV product pages in the built-in browser (logo cropped). The container cannot reach cdn.gmm-tv.com.
+- Posters must not show real people, so the X poster (`X-Casimir-BL-Merch.jpg`) uses icons for the card set and RuthJi keychain.
