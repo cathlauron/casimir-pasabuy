@@ -201,4 +201,4 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - Posters must not show real people, so the X poster (`X-Casimir-BL-Merch.jpg`) uses icons for the card set and RuthJi keychain.
 
 ## Dragon: no perfume (LINE, Dec 16, 2026)
-- Dragon Courier **cannot ship perfume**, including 30 ml bottles. So MILLFOIS (Love's perfume brand, At The Clockwise, ฿1,190 each on LINE Shopping @millfois) is **not listed**. Options: hand-carry on a trip, or MILLFOIS shipping to PH directly if they offer it.
+- Dragon Courier **cannot ship perfume**, including 30 ml bottles. So MILLFOIS (Love's perfume brand, At The Clockwise, **16 ml** bottles, ฿1,190 each on LINE Shopping @millfois) is **not listed**. MILLFOIS (LINE, Dec 16): delivers anywhere in Thailand incl. Sukhumvit Soi 4, but **no international shipping to PH**. Only option: hand-carry on a trip (16 ml fits the 100 ml cabin-liquids rule).
