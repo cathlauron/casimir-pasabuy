@@ -199,3 +199,6 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - **Dragon pricing:** these use `shipRate:0.5` = (baht × 1.12 + g × ฿0.50) × ₱1.92 (Dragon ≈ ฿507/kg incl. ฿50 Thai delivery). Keep Dragon boxes ≥ 1 kg.
 - Photos: `img/bl_*.jpg`, captured from GMMTV product pages in the built-in browser (logo cropped). The container cannot reach cdn.gmm-tv.com.
 - Posters must not show real people, so the X poster (`X-Casimir-BL-Merch.jpg`) uses icons for the card set and RuthJi keychain.
+
+## Dragon: no perfume (LINE, Dec 16, 2026)
+- Dragon Courier **cannot ship perfume**, including 30 ml bottles. So MILLFOIS (Love's perfume brand, At The Clockwise, ฿1,190 each on LINE Shopping @millfois) is **not listed**. Options: hand-carry on a trip, or MILLFOIS shipping to PH directly if they offer it.
