@@ -203,3 +203,8 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 ## Dragon: no perfume (LINE, Dec 16, 2026)
 - Dragon Courier **cannot ship perfume**, including 30 ml bottles. So MILLFOIS (Love's perfume brand, At The Clockwise, **16 ml** bottles, ฿1,190 each on LINE Shopping @millfois) is **not listed**. MILLFOIS (LINE, Dec 16): delivers anywhere in Thailand incl. Sukhumvit Soi 4, but **no international shipping to PH**. Only option: hand-carry on a trip (16 ml fits the 100 ml cabin-liquids rule).
 - Dec 16: the extra MuvMuv Random Doll (`randoll_oh`) was bought by CSB-E93AU (paid ₱1,070) → marked sold out on the website; tracker stage set to "On the way to us" (same parcel #3431997).
+
+## Dec 17, 2026 — JimmySea check + stock
+- Good Boy Collectible Card Set (`bl_gb_cards`) now OUT OF STOCK at GMMTV → marked sold out (no buyer had ordered it).
+- JimmySea **I Will Always Save You** (series starts Dec 19, GMM25): GMMTV has only the **novel (Thai version)**, ฿390, 400 g, 354 pages, bonus postcard + bookmark, `/product/i-will-always-save-you-novel-thai-version-th`, **stock_qty 1** on Dec 17. No photocard set yet. Dragon price ≈ ₱1,220.
+- Tip: the product page calls `POST /api/product-info`; its response has `weight` (g), `stock_qty`, `unitprice`. Read it with the built-in browser network tool to price items with real weights.
