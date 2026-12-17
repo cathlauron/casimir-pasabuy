@@ -367,7 +367,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-17 Jewel extra doll available again';
+const PAGE_VERSION = '2026-12-17 Good Boy card set sold out';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -413,7 +413,7 @@ const EB = [
   {id:'eb_earhat', ship:'A', shipg:250, shipRate:0.5, cutoff:'2027-01-02T23:59:59+08:00', name:'EmiBonnie ANY Fluffy Ear Pop Hat', thb:890, max:5, taken:0, meta:'80 cm · squeeze the tips and the ears pop up · bonus EmiBonnie postcard 5 × 7 in · order until Jan 2', tag:'In stock'},
 ];
 const BL = [
-  {id:'bl_gb_cards', grp:'LukeMick · Good Boy Series', ship:'A', shipg:100, shipRate:0.5, cutoff:'2026-12-26T23:59:59+08:00', name:'Good Boy Series Collectible Card Set', thb:390, max:5, taken:0, meta:'20 photocards, 5.5 × 8.5 cm (incl. 1 random card of 5 designs) · order until Dec 26', tag:'In stock'},
+  {id:'bl_gb_cards', soldout:true, closed:true, grp:'LukeMick · Good Boy Series', ship:'A', shipg:100, shipRate:0.5, cutoff:'2026-12-26T23:59:59+08:00', name:'Good Boy Series Collectible Card Set', thb:390, max:5, taken:0, meta:'Sold out at the official shop', tag:'In stock'},
   {id:'bl_gb_bandana', grp:'LukeMick · Good Boy Series', ship:'A', shipg:80, shipRate:0.5, cutoff:'2026-12-26T23:59:59+08:00', name:'Good Boy Series Flowerbloom Bandana', thb:390, max:5, taken:0, meta:'42 × 42 cm · bonus Luke & Mick photocard 3.5 × 5 in · order until Dec 26', tag:'In stock'},
   {id:'bl_gb_ruthji', grp:'LukeMick · Good Boy Series', ship:'I', shipg:50, shipRate:0.5, cutoff:'2026-12-26T23:59:59+08:00', name:'RuthJi Photo Strip Acrylic Keychain (Good Boy Series)', thb:290, max:5, taken:0, meta:'3.9 × 12.2 cm · order until Dec 26', tag:'Pre-order'},
   {id:'bl_we_holder', grp:'WilliamEst', ship:'I', shipg:80, shipRate:0.5, cutoff:'2026-12-20T23:59:59+08:00', name:'Wesley Card Holder with Photocard (William Est Reign Together Concert)', thb:390, max:5, taken:0, meta:'11.2 × 14.2 cm · bonus William & Est photocard 5.5 × 8.5 cm · order until Dec 20', tag:'Pre-order'},
@@ -712,7 +712,7 @@ document.getElementById('stcode').value='';
 window.addEventListener('pageshow',e=>{ if(e.persisted){ document.getElementById('stcode').value=''; document.getElementById('stres').innerHTML=''; } });
 /* "Open now" banner: only deadlines that haven't passed */
 (function(){
-  const G=[{ids:['eb_tee','eb_earhat','nf_randoll_set','nf_earhat'],t:'<b>Lunar &amp; ANY</b> in-stock items'},{ids:['bl_we_holder'],t:'<b>WilliamEst</b> Card Holder'},{ids:['bl_gb_cards','bl_gb_bandana','bl_gb_ruthji','bl_we_strap'],t:'<b>LukeMick &amp; WilliamEst</b> BL merch'},{ids:['dvd','nf_dvd'],t:'<b>MilkLove &amp; NamtanFilm DVD Boxsets</b>'},{ids:['jj_dvd'],t:'<b>JanJingJing DVD Boxset</b>'},{ids:['bubble','bagtag'],t:'<b>MuvMuv Bubble Puff &amp; Bag Tag</b>'}];
+  const G=[{ids:['eb_tee','eb_earhat','nf_randoll_set','nf_earhat'],t:'<b>Lunar &amp; ANY</b> in-stock items'},{ids:['bl_we_holder'],t:'<b>WilliamEst</b> Card Holder'},{ids:['bl_gb_bandana','bl_gb_ruthji','bl_we_strap'],t:'<b>LukeMick &amp; WilliamEst</b> BL merch'},{ids:['dvd','nf_dvd'],t:'<b>MilkLove &amp; NamtanFilm DVD Boxsets</b>'},{ids:['jj_dvd'],t:'<b>JanJingJing DVD Boxset</b>'},{ids:['bubble','bagtag'],t:'<b>MuvMuv Bubble Puff &amp; Bag Tag</b>'}];
   const fmt=c=>new Date(c).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'Asia/Manila'});
   const open=G.map(g=>{const it=g.ids.map(id=>ALL[id]).filter(i=>i&&!i.closed&&i.cutoff); return it.length?{t:g.t,c:it[0].cutoff}:null}).filter(Boolean).sort((a,b)=>a.c.localeCompare(b.c));
   const hand=Object.values(ALL).filter(i=>i.onhand&&!i.closed&&(i.max-(i.taken||0))>0).length;
