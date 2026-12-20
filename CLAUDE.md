@@ -219,3 +219,4 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - #3442111 (to Dragon): GMMTV status still **paid, not shipped** on Dec 20. Fixed: CSB-8VGWA Jewel doll + CSB-QY8FA Jewel Headband stage back to "Bought"; website `jj_randoll_oh` back to `transit2` "Already bought".
 - **#3456906** (placed Dec 13, to Dragon, ฿590): MuvMuv Bubble Puff Doll Keychain pre-order for CSB-5PUWF (Bettina) — ships from early April 2027. Tracker stage set to "Pre-order placed".
 - Thai Post EMS tracking works in the built-in browser: track.thailandpost.co.th/?trackNumber=…
+- Dec 20 fix: in a *Partially bought* order, an item with bought qty 0 now shows "Sold out · refunded" to buyers when the order has a refund or is shipped/delivered (was "Order placed" for refunded random cards).
