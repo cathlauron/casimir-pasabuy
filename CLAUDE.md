@@ -212,3 +212,10 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 ## GMMTV stock check (Dec 20, 2026) — no website change needed
 - All listed items still available: Wesley card holder + RuthJi keychain + 3 GL DVD boxsets (pre-order open), Good Boy bandana, Wesley phone strap, ANY ear pop hat, ANY Love Session tee (S sold out; M–XXL in stock), Lunar random doll whole set, Ticket to Heaven novel 2nd ed. (English) — all IN STOCK.
 - Collection pages that work: /collections/emi-thasorn, film-rachanun, est-supha, good-boy-series, ticket-to-heaven, /categories/preorder.
+
+## GMMTV order check (Dec 20, 2026)
+- GMMTV order tracker: shop.gmm-tv.com/trackorder → order no. + last 4 digits of the **account** phone (not the delivery phone; the Dragon office number is rejected). Order emails go to catherine.lauron26@gmail.com.
+- #3431997 (direct to PH, EMS CP081549444TH): shipped Dec 11 → Hong Kong Dec 13 → arrived Manila Dec 18, **in PH customs**. Tracker stages stay "On the way to us".
+- #3442111 (to Dragon): GMMTV status still **paid, not shipped** on Dec 20. Fixed: CSB-8VGWA Jewel doll + CSB-QY8FA Jewel Headband stage back to "Bought"; website `jj_randoll_oh` back to `transit2` "Already bought".
+- **#3456906** (placed Dec 13, to Dragon, ฿590): MuvMuv Bubble Puff Doll Keychain pre-order for CSB-5PUWF (Bettina) — ships from early April 2027. Tracker stage set to "Pre-order placed".
+- Thai Post EMS tracking works in the built-in browser: track.thailandpost.co.th/?trackNumber=…
