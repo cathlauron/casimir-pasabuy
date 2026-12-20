@@ -185,7 +185,7 @@ function stageOf(o,idx){
   const st=(o.itemStage||[])[idx]; if(st&&STAGE.includes(st)) return st;
   if(o.buyStatus==='Sold out') return 'Sold out';
   if(o.buyStatus==='Bought') return 'Bought';
-  if(o.buyStatus==='Partially bought') return boughtOf(o,idx)>0?'Bought':'Waiting to buy';
+  if(o.buyStatus==='Partially bought') return boughtOf(o,idx)>0?'Bought':((+o.refundDue>0||o.shipStatus==='Delivered'||o.shipStatus==='Shipped')?'Sold out':'Waiting to buy');
   return 'Waiting to buy';
 }
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
