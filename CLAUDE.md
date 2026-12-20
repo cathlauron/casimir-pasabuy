@@ -208,3 +208,7 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - Good Boy Collectible Card Set (`bl_gb_cards`) now OUT OF STOCK at GMMTV → marked sold out (no buyer had ordered it).
 - JimmySea **I Will Always Save You** (series starts Dec 19, GMM25): GMMTV has only the **novel (Thai version)**, ฿390, 400 g, 354 pages, bonus postcard + bookmark, `/product/i-will-always-save-you-novel-thai-version-th`, **stock_qty 1** on Dec 17. No photocard set yet. Dragon price ≈ ₱1,220.
 - Tip: the product page calls `POST /api/product-info`; its response has `weight` (g), `stock_qty`, `unitprice`. Read it with the built-in browser network tool to price items with real weights.
+
+## GMMTV stock check (Dec 20, 2026) — no website change needed
+- All listed items still available: Wesley card holder + RuthJi keychain + 3 GL DVD boxsets (pre-order open), Good Boy bandana, Wesley phone strap, ANY ear pop hat, ANY Love Session tee (S sold out; M–XXL in stock), Lunar random doll whole set, Ticket to Heaven novel 2nd ed. (English) — all IN STOCK.
+- Collection pages that work: /collections/emi-thasorn, film-rachanun, est-supha, good-boy-series, ticket-to-heaven, /categories/preorder.
