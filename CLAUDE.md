@@ -220,3 +220,7 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - **#3456906** (placed Dec 13, to Dragon, ฿590): MuvMuv Bubble Puff Doll Keychain pre-order for CSB-5PUWF (Bettina) — ships from early April 2027. Tracker stage set to "Pre-order placed".
 - Thai Post EMS tracking works in the built-in browser: track.thailandpost.co.th/?trackNumber=…
 - Dec 20 fix: in a *Partially bought* order, an item with bought qty 0 now shows "Sold out · refunded" to buyers when the order has a refund or is shipped/delivered (was "Order placed" for refunded random cards).
+
+## Poster archive (Dec 21, 2026 — Bebi asked)
+- Every **approved** poster goes into Google Drive folder **"Casimir Pasabuy Posters"** (id `1duBU8dsW_0EGNyP4HL-Ixpc3zAoIE9OK`, owner catherine.lauron26@gmail.com). Name files `YYYY-MM-DD <name>.jpg`. Upload with the Google Drive connector (create_file, parentId = folder id). Only finals she approved, not draft options.
+- 51 posters (Nov 29 – Dec 21) uploaded Dec 21.
