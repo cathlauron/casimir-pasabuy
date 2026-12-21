@@ -223,4 +223,4 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 
 ## Poster archive (Dec 21, 2026 — Bebi asked)
 - Every **approved** poster goes into Google Drive folder **"Casimir Pasabuy Posters"** (id `1duBU8dsW_0EGNyP4HL-Ixpc3zAoIE9OK`, owner catherine.lauron26@gmail.com). Name files `YYYY-MM-DD <name>.jpg`. Upload with the Google Drive connector (create_file, parentId = folder id). Only finals she approved, not draft options.
-- 51 posters (Nov 29 – Dec 21) uploaded Dec 21.
+- 51 posters (Nov 29 – Dec 21) uploaded Dec 21. Folder shared with Bebi (angelitapunzalan1999@gmail.com) as **editor** — she sees it under "Shared with me"; storage stays in Cath's Drive (Bebi chose this, Dec 21).
