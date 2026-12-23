@@ -236,3 +236,9 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 
 ## Reopened Dec 23, 2026 (Bebi) — photocard items, no deadline
 - `tps` (MilkLove TPS ₱940), `nf_tps` (₱980), `jj_tps` (₱980), `holder` (MuvMuv Card Holder ₱990): `nocutoff:true` → open while stocks last (all in stock on GMMTV Dec 23). Same prices as before. Banner group + tab notes updated.
+
+## 📸 Photocards tab (added Dec 23, 2026 — Bebi)
+- New tab `pc`: list `PCS` (20 in-stock GMMTV photocard sets, 5 slots each, `cutoff` **Jan 10, 2027 11:59 PM**, ship A, `shipRate:0.5` Dragon pricing: Hotshot ₱1,110, OffGun Elements ₱1,210) + `PC_GROUPS` (headings by couple, "BL · Hotshot Series team" for the 14 single-set couples). Moonshadow (`moonshadow`, EmiBonnie tab) is also shown here (same object, slots stay in sync). Bebi removed non-photocard items (transparent photo sets, card holder) from this tab.
+- Layout **C = swipe rows per couple** (Bebi's pick); `?pclayout=A|B` previews compact grid / list rows. Cards show `label` (couple) + `sub` (series).
+- Photos `img/pc_*.jpg`: screenshots of GMMTV product images via the built-in browser (`/_next/image?url=https://cdn.gmm-tv.com/product/<img_primary>`), GMMTV logo cropped. Tracker `THB` has all 20 names (฿450).
+- Bebi (Dec 23): check out every 2 weeks-ish — GMMTV checkouts for these around Jan 6 and at the Jan 10 close (confirm with her).

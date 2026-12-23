@@ -176,6 +176,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 .hidden{display:none!important}
 .ship{font-size:12.5px;line-height:1.35;padding:6px 9px;border-radius:10px;margin-top:2px}
 .ship.s-a{background:#e6f6ec;color:#2f6b47}.ship.s-b{background:#fff4d6;color:#7a5500}.ship.s-c{background:#f1e8ff;color:#5b3a99}.ship.s-d{background:#e3f0ff;color:#1f4f8a}.ship.s-e{background:#ffe9dc;color:#8a3f12}.ship.s-h{background:#fde3e3;color:#8c1a1a}.ship.s-g{background:#dff6f6;color:#1f6b6b}.ship.s-f{background:#efe6dd;color:#5e4330}.ship.s-i{background:#efe4fb;color:#5a2d86}
+.item .sub{font-size:12.5px;color:#7a6a72;margin:-2px 0 6px}
+#grid.pcA{grid-template-columns:1fr 1fr;gap:10px}
+#grid.pcA .item .ph{aspect-ratio:1}#grid.pcA .meta,#grid.pcA .ship{display:none}#grid.pcA h3{font-size:15px;margin-bottom:2px}#grid.pcA .bd{padding:10px 11px 12px}#grid.pcA .tag{display:none}
+#grid.pcB{grid-template-columns:1fr;gap:8px}
+#grid.pcB .item{display:grid;grid-template-columns:104px 1fr;align-items:center}#grid.pcB .item .ph{aspect-ratio:1;border-bottom:0;border-right:1.5px solid var(--line);height:100%;width:104px}#grid.pcB .item .ph img{width:100%;height:100%;object-fit:contain}
+#grid.pcB .meta,#grid.pcB .ship,#grid.pcB .tag{display:none}#grid.pcB .bd{padding:9px 12px;display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center}
+#grid.pcB h3{grid-column:1/-1;font-size:15px;margin:0}#grid.pcB .sub{grid-column:1/-1;margin:0 0 4px}#grid.pcB .price{grid-column:1}#grid.pcB .slots{grid-column:1;margin:0}#grid.pcB .qty{grid-column:2;grid-row:3/5}
+#grid .grp-h .swipe{order:3;font:600 12.5px Inter,Nunito,sans-serif;color:#c2185b;white-space:nowrap}
+#grid.pcC .pcrow{grid-column:1/-1;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px}
+#grid.pcC .pcrow .item{flex:0 0 168px;scroll-snap-align:start}#grid.pcC .item .ph{aspect-ratio:1}#grid.pcC .meta,#grid.pcC .ship,#grid.pcC .tag{display:none}#grid.pcC h3{font-size:14.5px}#grid.pcC .bd{padding:9px 10px 11px}
 .grp-h{grid-column:1/-1;font:700 19px/1.2 Fredoka,Nunito,sans-serif;margin:10px 2px -2px;display:flex;align-items:center;gap:10px}.grp-h:after{content:'';flex:1;height:2px;background:#f0dce5;border-radius:2px}
 .legend{display:grid;gap:6px;margin:0 0 14px}
 .final{background:var(--pink);border:1.5px solid var(--pink-2)!important;border-radius:16px;padding:14px 16px!important;margin-top:18px}
@@ -226,6 +236,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
       <button data-tab="jj" role="tab">JanJingJing</button>
       <button data-tab="eb" role="tab">EmiBonnie</button>
       <button data-tab="bl" role="tab">BL</button>
+      <button data-tab="pc" role="tab">📸 Photocards</button>
       <button data-tab="reviews" role="tab" class="hidden">⭐ Reviews</button>
       <button data-tab="order" role="tab" class="hidden">📦 My order</button>
       <button data-tab="shop" role="tab" class="hidden">GMMTV Shop MuvMuv</button>
@@ -367,7 +378,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-23 Reopen transparent photo sets + card holder';
+const PAGE_VERSION = '2026-12-23 Photocards tab (swipe rows)';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -412,6 +423,38 @@ const EB = [
   {id:'moonshadow', ship:'transit', shipg:150, shipRate:0.5, name:'MOONSHADOW: The Afterglow Collectible Card Set', thb:390, max:1, taken:0, onhand:true, meta:'Emi & Bonnie · set of 20 cards, 5.5 × 8.5 cm (incl. 1 random card of 5 designs)', tag:'On the way'},
   {id:'eb_tee', ship:'A', shipg:250, shipRate:0.5, cutoff:'2027-01-02T23:59:59+08:00', name:'EmiBonnie ANY Official T-Shirt (Love Session)', thb:790, max:5, taken:0, meta:'White ringer tee, pink & orange trim · bonus EmiBonnie postcard 5 × 7 in · S sold out · order until Jan 2', sizes:['M','L','XL','XXL'], tag:'In stock'},
   {id:'eb_earhat', ship:'A', shipg:250, shipRate:0.5, cutoff:'2027-01-02T23:59:59+08:00', name:'EmiBonnie ANY Fluffy Ear Pop Hat', thb:890, max:5, taken:0, meta:'80 cm · squeeze the tips and the ears pop up · bonus EmiBonnie postcard 5 × 7 in · order until Jan 2', tag:'In stock'},
+];
+const PCS = [
+  {id:'pc_earthmix', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'EarthMix', sub:'Hotshot Series · photocard set', name:'EarthMix Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_bounprem', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'BounPrem', sub:'Hotshot Series · photocard set', name:'BounPrem Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_forcebook', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'ForceBook', sub:'Hotshot Series · photocard set', name:'ForceBook Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_joongdunk', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'JoongDunk', sub:'Hotshot Series · photocard set', name:'JoongDunk Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_jimmysea', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'JimmySea', sub:'Hotshot Series · photocard set', name:'JimmySea Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_seakeen', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'SeaKeen', sub:'Hotshot Series · photocard set', name:'SeaKeen Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_perthsanta', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'PerthSanta', sub:'Hotshot Series · photocard set', name:'PerthSanta Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_juniormark', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'JuniorMark', sub:'Hotshot Series · photocard set', name:'JuniorMark Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_markohm', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'MarkOhm', sub:'Hotshot Series · photocard set', name:'MarkOhm Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_lukemick', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'LukeMick', sub:'Hotshot Series · photocard set', name:'LukeMick Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_chokunaston', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'ChokunAston', sub:'Hotshot Series · photocard set', name:'ChokunAston Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_savefranc', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'SaveFranc', sub:'Hotshot Series · photocard set', name:'SaveFranc Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_ohmpoon', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'OhmPoon', sub:'Hotshot Series · photocard set', name:'OhmPoon Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_surfjava', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'SurfJava', sub:'Hotshot Series · photocard set', name:'SurfJava Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_thammac', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'Thammac', sub:'Hotshot Series · photocard set', name:'Thammac Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_barcodekin', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'BarcodeKin', sub:'Hotshot Series · photocard set', name:'BarcodeKin Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_viewmim', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'ViewMim', sub:'Hotshot Series · photocard set', name:'ViewMim Hotshot Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_markohm_mes', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'MarkOhm', sub:'Mesmerizing Series · photocard set', name:'MarkOhm Mesmerizing Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_thammac_eos', ship:'A', shipg:150, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'Thammac', sub:'Elements of Seasons Series · photocard set', name:'Thammac Elements of Seasons Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+  {id:'pc_offgun_eos', ship:'A', shipg:250, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', label:'OffGun', sub:'Elements of Seasons Series · photocard set', name:'OffGun Elements of Seasons Series Exclusive Photocard Set', thb:450, max:5, taken:0, meta:'Official photocard set · order until Jan 10', tag:'In stock'},
+];
+// Photocards tab: groups (couple, or a 'team' for series with many couples). Existing items from other tabs are shown here too.
+const PC_LAYOUT = (new URLSearchParams(location.search).get('pclayout')||'C').toUpperCase(); // preview: A compact grid · B list · C swipe rows
+const PC_GROUPS = [
+  {g:'GL · EmiBonnie', ids:['moonshadow']},
+  {g:'GL · ViewMim', ids:['pc_viewmim']},
+  {g:'BL · MarkOhm', ids:['pc_markohm','pc_markohm_mes']},
+  {g:'BL · Thammac', ids:['pc_thammac','pc_thammac_eos']},
+  {g:'BL · OffGun', ids:['pc_offgun_eos']},
+  {g:'BL · Hotshot Series team', ids:['pc_barcodekin','pc_bounprem','pc_chokunaston','pc_earthmix','pc_forcebook','pc_jimmysea','pc_joongdunk','pc_juniormark','pc_lukemick','pc_ohmpoon','pc_perthsanta','pc_savefranc','pc_seakeen','pc_surfjava']},
 ];
 const BL = [
   {id:'bl_gb_cards', soldout:true, closed:true, grp:'LukeMick · Good Boy Series', ship:'A', shipg:100, shipRate:0.5, cutoff:'2026-12-26T23:59:59+08:00', name:'Good Boy Series Collectible Card Set', thb:390, max:5, taken:0, meta:'Sold out at the official shop', tag:'In stock'},
@@ -478,11 +521,11 @@ const price = i => i.fixed || php(i.thb, i.shipg||0, i.shipRate);
 const php = (thb, g=0, rate) => { const withFee = thb*(1+MARKUP) + g*(rate ?? SHIP_PER_G); return Math.round(Math.ceil(Math.round(withFee*RATE*100)/100)/10)*10; }; // rounded to the nearest ₱10
 const peso = n => '₱' + n.toLocaleString('en-PH');
 const baht = n => '฿' + n.toLocaleString('en-US');
-const ALL = {}; FANCON.forEach(i=>{i.src='fancon';ALL[i.id]=i}); SHOP.forEach(i=>{i.src='shop';ALL[i.id]=i}); NAMTAN.forEach(i=>{i.src='namtan';ALL[i.id]=i}); JJ.forEach(i=>{i.src='jj';ALL[i.id]=i}); EB.forEach(i=>{i.src='eb';ALL[i.id]=i}); BL.forEach(i=>{i.src='bl';ALL[i.id]=i});
+const ALL = {}; FANCON.forEach(i=>{i.src='fancon';ALL[i.id]=i}); SHOP.forEach(i=>{i.src='shop';ALL[i.id]=i}); NAMTAN.forEach(i=>{i.src='namtan';ALL[i.id]=i}); JJ.forEach(i=>{i.src='jj';ALL[i.id]=i}); EB.forEach(i=>{i.src='eb';ALL[i.id]=i}); BL.forEach(i=>{i.src='bl';ALL[i.id]=i}); PCS.forEach(i=>{i.src='pc';ALL[i.id]=i});
 // Automatic cut-off: after 11:59 PM (PH time) on each date, items close by themselves
 const CUTOFF={fancon:'2026-11-30T23:59:59+08:00', namtan:'2026-11-29T23:59:59+08:00', jj:'2026-12-07T20:00:00+08:00'};
 (function(){const now=Date.now();
-  for(const [tab,list] of [['fancon',FANCON],['namtan',NAMTAN],['jj',JJ],['eb',EB],['bl',BL]]) for(const i of list){
+  for(const [tab,list] of [['fancon',FANCON],['namtan',NAMTAN],['jj',JJ],['eb',EB],['bl',BL],['pc',PCS]]) for(const i of list){
     const c=i.nocutoff?null:i.cutoff||((i.ship==='onhand'||i.ship==='transit'||i.ship==='transit2')?null:CUTOFF[tab]); if(c&&now>Date.parse(c)) i.closed=true; }})();
 const bag = {}; // key -> qty ; key is id or id|size
 const prefs = {}; // fancon id -> {mode:'refund'|'swap', swap:''}
@@ -608,8 +651,11 @@ function renderGrid(){
   document.querySelector('#shop .legend').classList.toggle('hidden',isRev||isOrd);
   if(isOrd){ document.getElementById('shopnote').classList.add('hidden'); document.getElementById('tabnote').textContent='Type your order code (CSB-XXXXX) to see where your items are.'; openOrderFrame(); return; }
   if(isRev){ document.getElementById('shopnote').classList.add('hidden'); document.getElementById('tabnote').textContent='What our buyers say. Every review is from a real Casimir Pasa"buy" order.'; loadReviews(); return; }
-  const list = (tab==='fancon'?FANCON:tab==='namtan'?NAMTAN:tab==='jj'?JJ:tab==='eb'?EB:tab==='bl'?BL:SHOP).slice().sort((x,y)=>(x.closed?1:0)-(y.closed?1:0)); // cut-off items go last
-  if(tab==='bl'){ const order=[...new Set(BL.map(i=>i.grp||''))]; document.getElementById('grid').innerHTML = order.map(g=>{const its=list.filter(i=>(i.grp||'')===g); return its.length?(g?`<div class="grp-h">${g}</div>`:'')+its.map(itemCard).join(''):''}).join(''); }
+  const list = (tab==='fancon'?FANCON:tab==='namtan'?NAMTAN:tab==='jj'?JJ:tab==='eb'?EB:tab==='bl'?BL:tab==='pc'?PC_GROUPS.flatMap(G=>G.ids.map(id=>ALL[id]).filter(Boolean)):SHOP).slice().sort((x,y)=>(x.closed?1:0)-(y.closed?1:0)); // cut-off items go last
+  const gEl=document.getElementById('grid'); gEl.classList.remove('pcA','pcB','pcC');
+  if(tab==='pc'){ const L=PC_LAYOUT; if(L) gEl.classList.add('pc'+L); const card=i=>itemCard(i).replace(`<h3>${i.name}</h3>`,`<h3>${i.label||i.name}</h3>${i.sub?`<div class="sub">${i.sub}</div>`:''}`);
+    gEl.innerHTML = PC_GROUPS.map(G=>{const its=G.ids.map(id=>ALL[id]).filter(Boolean).sort((x,y)=>(x.closed?1:0)-(y.closed?1:0)); if(!its.length) return ''; const cards=its.map(card).join(''); return `<div class="grp-h">${G.g}${L==='C'&&its.length>2?'<small class="swipe">swipe →</small>':''}</div>`+(L==='C'?`<div class="pcrow">${cards}</div>`:cards)}).join(''); }
+  else if(tab==='bl'){ const order=[...new Set(BL.map(i=>i.grp||''))]; document.getElementById('grid').innerHTML = order.map(g=>{const its=list.filter(i=>(i.grp||'')===g); return its.length?(g?`<div class="grp-h">${g}</div>`:'')+its.map(itemCard).join(''):''}).join(''); }
   else document.getElementById('grid').innerHTML = list.map(itemCard).join('');
   const used=new Set(list.filter(i=>!i.closed).map(i=>i.ship)); document.querySelectorAll('.legend [data-g]').forEach(el=>el.classList.toggle('hidden',!used.has(el.dataset.g)));
   document.getElementById('shopnote').classList.toggle('hidden',tab!=='shop');
@@ -618,6 +664,7 @@ function renderGrid(){
     : tab==='namtan' ? 'Official NamtanFilm merchandise. DVD Boxset orders close Dec 27 · Lunar Whole Set & Fluffy Ear Pop Hat close Jan 2, 11:59 PM · Transparent Photo Set is open while stocks last.'
     : tab==='jj' ? 'Official JanJingJing Bewitch You Fancon merchandise. DVD Boxset orders close Jan 3, 11:59 PM · Transparent Photo Set is open while stocks last.'
     : tab==='eb' ? 'Official EmiBonnie (ANY) merchandise, in stock. Orders close Jan 2, 11:59 PM.'
+    : tab==='pc' ? 'Official GL & BL photocard sets, by couple. New photocard sets close Jan 10, 11:59 PM.'
     : tab==='bl' ? 'Official BL merch, by couple. Wesley Card Holder closes Dec 20 · other LukeMick & WilliamEst items close Dec 26, 11:59 PM.'
     : 'In-stock MuvMuv & MilkLove items from the GMMTV Shop. Order them on their own, or pick one as a backup.';
 }
@@ -713,7 +760,7 @@ document.getElementById('stcode').value='';
 window.addEventListener('pageshow',e=>{ if(e.persisted){ document.getElementById('stcode').value=''; document.getElementById('stres').innerHTML=''; } });
 /* "Open now" banner: only deadlines that haven't passed */
 (function(){
-  const G=[{ids:['eb_tee','eb_earhat','nf_randoll_set','nf_earhat'],t:'<b>Lunar &amp; ANY</b> in-stock items'},{ids:['bl_we_holder'],t:'<b>WilliamEst</b> Card Holder'},{ids:['bl_gb_bandana','bl_gb_ruthji','bl_we_strap'],t:'<b>LukeMick &amp; WilliamEst</b> BL merch'},{ids:['bb_dvd'],t:'<b>Blush Blossom DVD Boxset</b>'},{ids:['tps','jj_tps','nf_tps','holder'],t:'<b>Transparent Photo Sets &amp; MuvMuv Card Holder</b>'},{ids:['dvd','nf_dvd'],t:'<b>MilkLove &amp; NamtanFilm DVD Boxsets</b>'},{ids:['jj_dvd'],t:'<b>JanJingJing DVD Boxset</b>'},{ids:['bubble','bagtag'],t:'<b>MuvMuv Bubble Puff &amp; Bag Tag</b>'}];
+  const G=[{ids:['eb_tee','eb_earhat','nf_randoll_set','nf_earhat'],t:'<b>Lunar &amp; ANY</b> in-stock items'},{ids:['bl_we_holder'],t:'<b>WilliamEst</b> Card Holder'},{ids:['bl_gb_bandana','bl_gb_ruthji','bl_we_strap'],t:'<b>LukeMick &amp; WilliamEst</b> BL merch'},{ids:['bb_dvd'],t:'<b>Blush Blossom DVD Boxset</b>'},{ids:['pc_earthmix','pc_bounprem','pc_forcebook','pc_joongdunk','pc_jimmysea','pc_seakeen','pc_perthsanta','pc_juniormark','pc_markohm','pc_lukemick','pc_chokunaston','pc_savefranc','pc_ohmpoon','pc_surfjava','pc_thammac','pc_barcodekin','pc_viewmim','pc_markohm_mes','pc_thammac_eos','pc_offgun_eos'],t:'<b>GL &amp; BL photocard sets</b>'},{ids:['tps','jj_tps','nf_tps','holder'],t:'<b>Transparent Photo Sets &amp; MuvMuv Card Holder</b>'},{ids:['dvd','nf_dvd'],t:'<b>MilkLove &amp; NamtanFilm DVD Boxsets</b>'},{ids:['jj_dvd'],t:'<b>JanJingJing DVD Boxset</b>'},{ids:['bubble','bagtag'],t:'<b>MuvMuv Bubble Puff &amp; Bag Tag</b>'}];
   const fmt=c=>new Date(c).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'Asia/Manila'});
   const open=G.map(g=>{const it=g.ids.map(id=>ALL[id]).filter(i=>i&&!i.closed&&(i.cutoff||i.nocutoff)); return it.length?{t:g.t,c:it[0].cutoff||''}:null}).filter(Boolean).sort((a,b)=>(a.c||'9').localeCompare(b.c||'9'));
   const hand=Object.values(ALL).filter(i=>i.onhand&&!i.closed&&(i.max-(i.taken||0))>0).length;
