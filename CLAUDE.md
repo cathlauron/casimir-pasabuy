@@ -226,6 +226,6 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - 51 posters (Nov 29 – Dec 21) uploaded Dec 21. Folder shared with Bebi (angelitapunzalan1999@gmail.com) as **editor** — she sees it under "Shared with me"; storage stays in Cath's Drive (Bebi chose this, Dec 21).
 
 ## Blush Blossom DVD Boxset (added Dec 23, 2026)
-- `bb_dvd` on the MilkLove tab: Blush Blossom Fan Fest 2026: Midnight Bloom DVD Boxset, ฿2,190, **fixed ₱5,900** (Bebi's price), 5 slots, In stock (ship A), order until **Jan 3, 2027**. **Ship through Dragon Courier.** Bebi (Dec 23): **we check out once 5 orders are in** (on the item text + posters).
+- `bb_dvd` on the MilkLove tab: Blush Blossom Fan Fest 2026: Midnight Bloom DVD Boxset, ฿2,190, **fixed ₱5,900** (Bebi's price), 5 slots, In stock (ship A), **no deadline** (Bebi, Dec 23: GMMTV gave none) — `nocutoff:true` keeps it open past the fancon tab's default cutoff; banner + tab note say "while stocks last". **Ship through Dragon Courier.** Bebi (Dec 23): **we check out once 5 orders are in** (on the item text + posters).
 - GMMTV page: /product/dvd-boxset-blush-blossom-fan-fest-2026-midnight-bloom-th. Weight not readable (API needs a token); estimated **1.4 kg** → Dragon 1.5 kg ฿530 + ~฿50 Thai delivery = cost ≈ ₱5,318, profit ≈ ₱582/box. Direct to PH would be ฿880 → profit only ≈ ₱6. Check the real weight at checkout.
 - Photo `img/bb_dvd.jpg` = crop of the GMMTV product image (logo cropped). Tracker `THB` has the name.
