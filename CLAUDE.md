@@ -251,6 +251,7 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 
 ## 🎹 The Love of Siam tab (added Dec 26, 2026 — Bebi)
 - 13 items from GMMTV's "The Love of Siam The Musical" merch (GeminiFourth), list `LOS`, tab `los` (between EmiBonnie and BL), 5 slots each, Dragon pricing (`shipRate:0.5`, real API weights). In-stock items `nocutoff:true` ("open while stocks last"); **ANY Bear Doll** (`los_bear`, ₱3,140) is a pre-order, `cutoff` Jan 10 2027, ship group **J** = "ships early May 2027" (GMMTV closes Jan 11; ships early May — over our ~3-month pre-order limit, Bebi OK'd it because ANY fans will wait). Look Khunnoo random doll = sold out at GMMTV, not listed.
+- Dec 26: Collectible Random Card hidden from the website (sells out fast; Bebi). Removed from the poster too.
 - Prices: tee ₱1,870 (S–XXL), hoodie ₱3,040 (no size picker yet — GMMTV lists no sizes), June Bag ₱3,160, Mew Cap ₱1,340, Tong backpack ₱1,470, Gemini/Fourth necklace ₱1,290, mini photo set ₱1,060, rubber doll keychain ₱1,160, notebook ₱1,220, program book ₱1,140, random card ₱530.
 - Photos `img/los_*.jpg` (GMMTV product images via the built-in browser, logo painted out). Tracker `THB` has all 13 names.
 - Direct link for fans: `https://cathlauron.github.io/casimir-pasabuy/#loveofsiam` (hash handler also accepts #fancon #namtan #jj #eb #bl #pc). Tab row now scrolls the chosen tab into view.
