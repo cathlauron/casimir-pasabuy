@@ -241,7 +241,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
       <button data-tab="order" role="tab" class="hidden">📦 My order</button>
       <button data-tab="shop" role="tab" class="hidden">GMMTV Shop MuvMuv</button>
     </div>
-    <p id="tabnote">Official MilkLove merchandise. Whimsical House DVD Boxset orders close Dec 27, 11:59 PM · Blush Blossom DVD Boxset, Transparent Photo Set &amp; MuvMuv Card Holder are open while stocks last.</p>
+    <p id="tabnote">Official MilkLove merchandise. Whimsical House DVD Boxset orders close Dec 27, 11:59 PM · Transparent Photo Set &amp; MuvMuv Card Holder are open while stocks last.</p>
   </div>
   <div class="legend">
     <div class="ship s-a" data-g="A">🟢 <b>A · In stock</b>: ships out in 5–10 working days</div>
@@ -378,7 +378,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-23 Photocards tab (swipe rows)';
+const PAGE_VERSION = '2026-12-26 stock check: Blush Blossom DVD sold out';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -387,7 +387,7 @@ const FANCON = [
   {id:'yo_brown', ship:'onhand', name:'Yoonighty YO★ Cap (Beige / Brown)', thb:0, fixed:1100, max:3, taken:0, onhand:true, meta:'On hand, bought in Bangkok', tag:'On hand'},
   {id:'yo_grey', ship:'onhand', name:'Yoonighty YO★ Cap (White / Grey)', thb:0, fixed:1100, max:3, taken:0, onhand:true, meta:'On hand, bought in Bangkok', tag:'On hand'},
   {id:'dvd', ship:'F', shipg:1000, shipRate:0.5, fixed:5600, cutoff:'2026-12-27T23:59:59+08:00', name:'MilkLove Whimsical House Fancon DVD Boxset', thb:2190, max:5, taken:0, meta:'2 DVDs · 100-page photobook · 4 signed photocards · 13 postcards · 6 special photocards (1 random of 2) · paper doll house · thank you card · order until Dec 27', tag:'Pre-order'},
-  {id:'bb_dvd', ship:'A', shipg:1400, shipRate:0.5, fixed:5900, nocutoff:true, name:'Blush Blossom Fan Fest 2026: Midnight Bloom DVD Boxset', thb:2190, max:5, taken:0, meta:'3 DVDs · 100-page photobook · 9 signed photocards · 27 postcards · 16 special photocards · 8 ellipse postcards + frame tag · 16 thank you cards (English subtitles) · we\'ll check out once we reach 5 orders · open while stocks last', tag:'In stock'},
+  {id:'bb_dvd', soldout:true, closed:true, ship:'A', shipg:1400, shipRate:0.5, fixed:5900, nocutoff:true, name:'Blush Blossom Fan Fest 2026: Midnight Bloom DVD Boxset', thb:2190, max:5, taken:0, meta:'Sold out at the official shop', tag:'In stock'},
   {id:'bubble', ship:'G', shipg:80, shipRate:0.5, name:'MuvMuv Bubble Puff Doll Keychain', thb:590, max:5, taken:0, cutoff:'2026-12-13T23:59:59+08:00', meta:'≈ 12 cm · squeeze it and a balloon pops out · order until Dec 13', tag:'Pre-order'},
   {id:'bagtag', ship:'A', shipg:60, shipRate:0.5, name:'Baby MuvMuv Rubber Bag Tag', thb:390, max:5, taken:0, cutoff:'2026-12-13T23:59:59+08:00', meta:'Flexible rubber luggage tag · write your details on the back · order until Dec 13', tag:'In stock'},
   {id:'talkie',shipg:300, shipRate:0.5, ship:'C', name:'Talkie MuvMuv Doll Keychain', thb:990, max:5, taken:0, meta:'17 cm · 14 voice messages', tag:'Pre-order'},
@@ -660,7 +660,7 @@ function renderGrid(){
   const used=new Set(list.filter(i=>!i.closed).map(i=>i.ship)); document.querySelectorAll('.legend [data-g]').forEach(el=>el.classList.toggle('hidden',!used.has(el.dataset.g)));
   document.getElementById('shopnote').classList.toggle('hidden',tab!=='shop');
   document.getElementById('tabnote').textContent = tab==='fancon'
-    ? 'Official MilkLove merchandise. Whimsical House DVD Boxset orders close Dec 27, 11:59 PM · Blush Blossom DVD Boxset, Transparent Photo Set & MuvMuv Card Holder are open while stocks last.'
+    ? 'Official MilkLove merchandise. Whimsical House DVD Boxset orders close Dec 27, 11:59 PM · Transparent Photo Set & MuvMuv Card Holder are open while stocks last.'
     : tab==='namtan' ? 'Official NamtanFilm merchandise. DVD Boxset orders close Dec 27 · Lunar Whole Set & Fluffy Ear Pop Hat close Jan 2, 11:59 PM · Transparent Photo Set is open while stocks last.'
     : tab==='jj' ? 'Official JanJingJing Bewitch You Fancon merchandise. DVD Boxset orders close Jan 3, 11:59 PM · Transparent Photo Set is open while stocks last.'
     : tab==='eb' ? 'Official EmiBonnie (ANY) merchandise, in stock. Orders close Jan 2, 11:59 PM.'

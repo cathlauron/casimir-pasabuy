@@ -243,3 +243,8 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - Photos `img/pc_*.jpg`: screenshots of GMMTV product images via the built-in browser (`/_next/image?url=https://cdn.gmm-tv.com/product/<img_primary>`), GMMTV logo cropped. Tracker `THB` has all 20 names (฿450).
 - Bebi (Dec 23): check out every 2 weeks-ish — GMMTV checkouts for these around Jan 6 and at the Jan 10 close (confirm with her).
 - Profit check (Dec 23): Hotshot-type PC sets ≈ ₱102 each, OffGun ≈ ₱106 (at Dragon ≈ ฿0.50/g, i.e. boxes ≥ 1 kg); Blush Blossom DVD ≈ ₱722. Bebi kept ₱1,110 for now. A PC set shipped alone in a small Dragon box loses money → only check out PC sets in a ≥ 1 kg Dragon box (with the DVD or 6+ sets).
+
+## GMMTV stock check (Dec 26, 2026)
+- **Blush Blossom DVD Boxset (`bb_dvd`) SOLD OUT at GMMTV** (stock_status_id 1 in boxset, milk-pansa and emi-thasorn) → marked `soldout:true, closed:true`, meta "Sold out at the official shop"; removed from the MilkLove tab note (banner hides it automatically).
+- Everything else open is still available: MilkLove + NamtanFilm DVDs (pre-order close Dec 28), JJ DVD (Jan 4), MilkLove/NamtanFilm/JJ transparent photo sets, MuvMuv card holder, ANY Love Session tee + ANY ear pop hat (only in /api/product-collection `emi-thasorn`, not in categories), Lunar random doll whole set, all 20 photocard sets, Good Boy bandana, RuthJi keychain (GMMTV closes Dec 28), Wesley rubber strap, Ticket to Heaven novel 2nd ed (English), Moonshadow card set.
+- Tip: `POST /api/product-collection {url_path:'<collection>'}` lists a collection (e.g. emi-thasorn, film-rachanun, muvmuv, jewel, milk-pansa) — some items are missing from the category lists.
