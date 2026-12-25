@@ -235,6 +235,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
       <button data-tab="namtan" role="tab">NamtanFilm</button>
       <button data-tab="jj" role="tab">JanJingJing</button>
       <button data-tab="eb" role="tab">EmiBonnie</button>
+      <button data-tab="los" role="tab">🎹 The Love of Siam</button>
       <button data-tab="bl" role="tab">BL</button>
       <button data-tab="pc" role="tab">📸 Photocards</button>
       <button data-tab="reviews" role="tab" class="hidden">⭐ Reviews</button>
@@ -379,7 +380,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-26 The Love of Siam merch (BL tab)';
+const PAGE_VERSION = '2026-12-26 The Love of Siam tab';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -458,25 +459,27 @@ const PC_GROUPS = [
   {g:'BL · Hotshot Series team', ids:['pc_barcodekin','pc_bounprem','pc_chokunaston','pc_earthmix','pc_forcebook','pc_jimmysea','pc_joongdunk','pc_juniormark','pc_lukemick','pc_ohmpoon','pc_perthsanta','pc_savefranc','pc_seakeen','pc_surfjava']},
 ];
 const BL = [
-  {id:'los_tee', grp:'GeminiFourth · The Love of Siam The Musical', ship:'A', shipg:400, shipRate:0.5, nocutoff:true, name:'The Love of Siam The Musical Official T-Shirt', thb:690, max:5, taken:0, meta:'White ringer tee · bonus postcard 5 × 7 in · open while stocks last', sizes:['S','M','L','XL','XXL'], tag:'In stock'},
-  {id:'los_hoodie', grp:'GeminiFourth · The Love of Siam The Musical', ship:'A', shipg:500, shipRate:0.5, nocutoff:true, name:'You Know. Hoodie (The Love of Siam)', thb:1190, max:5, taken:0, meta:'Blue hoodie · bonus postcard 5 × 7 in · open while stocks last', tag:'In stock'},
-  {id:'los_junebag', grp:'GeminiFourth · The Love of Siam The Musical', ship:'A', shipg:400, shipRate:0.5, nocutoff:true, name:'June Bag (The Love of Siam)', thb:1290, max:5, taken:0, meta:'40 × 30 cm · butterfly charm · bonus postcard 5 × 7 in · open while stocks last', tag:'In stock'},
-  {id:'los_mewcap', grp:'GeminiFourth · The Love of Siam The Musical', ship:'A', shipg:300, shipRate:0.5, nocutoff:true, name:'Mew Cap (The Love of Siam)', thb:490, max:5, taken:0, meta:'Corduroy cap · fits 44–56 cm · bonus postcard 5 × 7 in · open while stocks last', tag:'In stock'},
-  {id:'los_tongbag', grp:'GeminiFourth · The Love of Siam The Musical', ship:'A', shipg:300, shipRate:0.5, nocutoff:true, name:'Tong Drawstring Backpack (The Love of Siam)', thb:550, max:5, taken:0, meta:'13 × 17 in · bonus postcard · open while stocks last', tag:'In stock'},
-  {id:'los_neck_gemini', grp:'GeminiFourth · The Love of Siam The Musical', ship:'A', shipg:250, shipRate:0.5, nocutoff:true, name:'Gemini Necklace', thb:490, max:5, taken:0, meta:'Necklace length 49–55 cm · open while stocks last', tag:'In stock'},
-  {id:'los_neck_fourth', grp:'GeminiFourth · The Love of Siam The Musical', ship:'A', shipg:250, shipRate:0.5, nocutoff:true, name:'Fourth Necklace', thb:490, max:5, taken:0, meta:'Necklace length 49–55 cm · open while stocks last', tag:'In stock'},
-  {id:'los_miniset', grp:'GeminiFourth · The Love of Siam The Musical', ship:'A', shipg:100, shipRate:0.5, nocutoff:true, name:'GeminiFourth Mini Photo Set (The Love of Siam The Musical)', thb:450, max:5, taken:0, meta:'5 postcards 4 × 6 in · 6 photocards · 2 photo strips · 2 polaroid photocards · open while stocks last', tag:'In stock'},
-  {id:'los_keychain', grp:'GeminiFourth · The Love of Siam The Musical', ship:'A', shipg:200, shipRate:0.5, nocutoff:true, name:'The Love of Siam The Musical Rubber Doll Keychain', thb:450, max:5, taken:0, meta:'Gingerbread doll in a Santa hat · 7.5 × 8 cm · open while stocks last', tag:'In stock'},
-  {id:'los_notebook', grp:'GeminiFourth · The Love of Siam The Musical', ship:'A', shipg:400, shipRate:0.5, nocutoff:true, name:'Keep the Beat Notebook with Pen (The Love of Siam)', thb:390, max:5, taken:0, meta:'Notebook 15 × 21 cm, 192 pages + pen · bonus photocard · open while stocks last', tag:'In stock'},
-  {id:'los_book', grp:'GeminiFourth · The Love of Siam The Musical', ship:'A', shipg:400, shipRate:0.5, nocutoff:true, name:'The Love of Siam The Musical Program Book', thb:350, max:5, taken:0, meta:'20 × 26 cm · 64 pages · open while stocks last', tag:'In stock'},
-  {id:'los_randcard', grp:'GeminiFourth · The Love of Siam The Musical', ship:'A', shipg:100, shipRate:0.5, nocutoff:true, name:'The Love of Siam The Musical Collectible Random Card', thb:200, max:5, taken:0, meta:'1 random pack · 10 of 35 cards · 5.5 × 8.5 cm · open while stocks last', tag:'In stock'},
-  {id:'los_bear', grp:'GeminiFourth · The Love of Siam The Musical', ship:'J', shipg:600, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', name:'ANY Bear Doll (The Love of Siam)', thb:1190, max:5, taken:0, meta:'33 cm plush · pre-order · order until Jan 10', tag:'Pre-order'},
   {id:'bl_gb_cards', soldout:true, closed:true, grp:'LukeMick · Good Boy Series', ship:'A', shipg:100, shipRate:0.5, cutoff:'2026-12-26T23:59:59+08:00', name:'Good Boy Series Collectible Card Set', thb:390, max:5, taken:0, meta:'Sold out at the official shop', tag:'In stock'},
   {id:'bl_gb_bandana', grp:'LukeMick · Good Boy Series', ship:'A', shipg:80, shipRate:0.5, cutoff:'2026-12-26T23:59:59+08:00', name:'Good Boy Series Flowerbloom Bandana', thb:390, max:5, taken:0, meta:'42 × 42 cm · bonus Luke & Mick photocard 3.5 × 5 in · order until Dec 26', tag:'In stock'},
   {id:'bl_gb_ruthji', grp:'LukeMick · Good Boy Series', ship:'I', shipg:50, shipRate:0.5, cutoff:'2026-12-26T23:59:59+08:00', name:'RuthJi Photo Strip Acrylic Keychain (Good Boy Series)', thb:290, max:5, taken:0, meta:'3.9 × 12.2 cm · order until Dec 26', tag:'Pre-order'},
   {id:'bl_we_holder', grp:'WilliamEst', ship:'I', shipg:80, shipRate:0.5, cutoff:'2026-12-20T23:59:59+08:00', name:'Wesley Card Holder with Photocard (William Est Reign Together Concert)', thb:390, max:5, taken:0, meta:'11.2 × 14.2 cm · bonus William & Est photocard 5.5 × 8.5 cm · order until Dec 20', tag:'Pre-order'},
   {id:'bl_we_strap', grp:'WilliamEst', ship:'A', shipg:60, shipRate:0.5, cutoff:'2026-12-26T23:59:59+08:00', name:'Wesley Rubber Phone Strap', thb:250, max:5, taken:0, meta:'2.2 × 20.8 cm · order until Dec 26', tag:'In stock'},
   {id:'bl_tth_novel', grp:'Books', ship:'A', shipg:500, shipRate:0.5, name:'Ticket to Heaven Novel, Second Edition (English Version)', thb:450, max:5, taken:0, meta:'Novel by Kittisak Kongka · English translation · bonus: 2 postcards, 1 bookmark, 4 photocards', tag:'In stock'},
+];
+const LOS = [
+  {id:'los_tee', ship:'A', shipg:400, shipRate:0.5, nocutoff:true, name:'The Love of Siam The Musical Official T-Shirt', thb:690, max:5, taken:0, meta:'White ringer tee · bonus postcard 5 × 7 in · open while stocks last', sizes:['S','M','L','XL','XXL'], tag:'In stock'},
+  {id:'los_hoodie', ship:'A', shipg:500, shipRate:0.5, nocutoff:true, name:'You Know. Hoodie (The Love of Siam)', thb:1190, max:5, taken:0, meta:'Blue hoodie · bonus postcard 5 × 7 in · open while stocks last', tag:'In stock'},
+  {id:'los_junebag', ship:'A', shipg:400, shipRate:0.5, nocutoff:true, name:'June Bag (The Love of Siam)', thb:1290, max:5, taken:0, meta:'40 × 30 cm · butterfly charm · bonus postcard 5 × 7 in · open while stocks last', tag:'In stock'},
+  {id:'los_mewcap', ship:'A', shipg:300, shipRate:0.5, nocutoff:true, name:'Mew Cap (The Love of Siam)', thb:490, max:5, taken:0, meta:'Corduroy cap · fits 44–56 cm · bonus postcard 5 × 7 in · open while stocks last', tag:'In stock'},
+  {id:'los_tongbag', ship:'A', shipg:300, shipRate:0.5, nocutoff:true, name:'Tong Drawstring Backpack (The Love of Siam)', thb:550, max:5, taken:0, meta:'13 × 17 in · bonus postcard · open while stocks last', tag:'In stock'},
+  {id:'los_neck_gemini', ship:'A', shipg:250, shipRate:0.5, nocutoff:true, name:'Gemini Necklace', thb:490, max:5, taken:0, meta:'Necklace length 49–55 cm · open while stocks last', tag:'In stock'},
+  {id:'los_neck_fourth', ship:'A', shipg:250, shipRate:0.5, nocutoff:true, name:'Fourth Necklace', thb:490, max:5, taken:0, meta:'Necklace length 49–55 cm · open while stocks last', tag:'In stock'},
+  {id:'los_miniset', ship:'A', shipg:100, shipRate:0.5, nocutoff:true, name:'GeminiFourth Mini Photo Set (The Love of Siam The Musical)', thb:450, max:5, taken:0, meta:'5 postcards 4 × 6 in · 6 photocards · 2 photo strips · 2 polaroid photocards · open while stocks last', tag:'In stock'},
+  {id:'los_keychain', ship:'A', shipg:200, shipRate:0.5, nocutoff:true, name:'The Love of Siam The Musical Rubber Doll Keychain', thb:450, max:5, taken:0, meta:'Gingerbread doll in a Santa hat · 7.5 × 8 cm · open while stocks last', tag:'In stock'},
+  {id:'los_notebook', ship:'A', shipg:400, shipRate:0.5, nocutoff:true, name:'Keep the Beat Notebook with Pen (The Love of Siam)', thb:390, max:5, taken:0, meta:'Notebook 15 × 21 cm, 192 pages + pen · bonus photocard · open while stocks last', tag:'In stock'},
+  {id:'los_book', ship:'A', shipg:400, shipRate:0.5, nocutoff:true, name:'The Love of Siam The Musical Program Book', thb:350, max:5, taken:0, meta:'20 × 26 cm · 64 pages · open while stocks last', tag:'In stock'},
+  {id:'los_randcard', ship:'A', shipg:100, shipRate:0.5, nocutoff:true, name:'The Love of Siam The Musical Collectible Random Card', thb:200, max:5, taken:0, meta:'1 random pack · 10 of 35 cards · 5.5 × 8.5 cm · open while stocks last', tag:'In stock'},
+  {id:'los_bear', ship:'J', shipg:600, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', name:'ANY Bear Doll (The Love of Siam)', thb:1190, max:5, taken:0, meta:'33 cm plush · pre-order · order until Jan 10', tag:'Pre-order'},
 ];
 const NAMTAN = [
   {id:'nf_dvd', ship:'F', shipg:1000, shipRate:0.5, fixed:5600, cutoff:'2026-12-27T23:59:59+08:00', name:'NamtanFilm Glamorous Fancon DVD Boxset', thb:2190, max:5, taken:0, meta:'2 DVDs · 100-page photobook · 4 signed photocards · 13 postcards · 6 special photocards (1 random of 2) · paper hand fan with acrylic keychain · 2 thank you cards · order until Dec 27', tag:'Pre-order'},
@@ -536,11 +539,11 @@ const price = i => i.fixed || php(i.thb, i.shipg||0, i.shipRate);
 const php = (thb, g=0, rate) => { const withFee = thb*(1+MARKUP) + g*(rate ?? SHIP_PER_G); return Math.round(Math.ceil(Math.round(withFee*RATE*100)/100)/10)*10; }; // rounded to the nearest ₱10
 const peso = n => '₱' + n.toLocaleString('en-PH');
 const baht = n => '฿' + n.toLocaleString('en-US');
-const ALL = {}; FANCON.forEach(i=>{i.src='fancon';ALL[i.id]=i}); SHOP.forEach(i=>{i.src='shop';ALL[i.id]=i}); NAMTAN.forEach(i=>{i.src='namtan';ALL[i.id]=i}); JJ.forEach(i=>{i.src='jj';ALL[i.id]=i}); EB.forEach(i=>{i.src='eb';ALL[i.id]=i}); BL.forEach(i=>{i.src='bl';ALL[i.id]=i}); PCS.forEach(i=>{i.src='pc';ALL[i.id]=i});
+const ALL = {}; FANCON.forEach(i=>{i.src='fancon';ALL[i.id]=i}); SHOP.forEach(i=>{i.src='shop';ALL[i.id]=i}); NAMTAN.forEach(i=>{i.src='namtan';ALL[i.id]=i}); JJ.forEach(i=>{i.src='jj';ALL[i.id]=i}); EB.forEach(i=>{i.src='eb';ALL[i.id]=i}); BL.forEach(i=>{i.src='bl';ALL[i.id]=i}); LOS.forEach(i=>{i.src='los';ALL[i.id]=i}); PCS.forEach(i=>{i.src='pc';ALL[i.id]=i});
 // Automatic cut-off: after 11:59 PM (PH time) on each date, items close by themselves
 const CUTOFF={fancon:'2026-11-30T23:59:59+08:00', namtan:'2026-11-29T23:59:59+08:00', jj:'2026-12-07T20:00:00+08:00'};
 (function(){const now=Date.now();
-  for(const [tab,list] of [['fancon',FANCON],['namtan',NAMTAN],['jj',JJ],['eb',EB],['bl',BL],['pc',PCS]]) for(const i of list){
+  for(const [tab,list] of [['fancon',FANCON],['namtan',NAMTAN],['jj',JJ],['eb',EB],['bl',BL],['los',LOS],['pc',PCS]]) for(const i of list){
     const c=i.nocutoff?null:i.cutoff||((i.ship==='onhand'||i.ship==='transit'||i.ship==='transit2')?null:CUTOFF[tab]); if(c&&now>Date.parse(c)) i.closed=true; }})();
 const bag = {}; // key -> qty ; key is id or id|size
 const prefs = {}; // fancon id -> {mode:'refund'|'swap', swap:''}
@@ -666,7 +669,7 @@ function renderGrid(){
   document.querySelector('#shop .legend').classList.toggle('hidden',isRev||isOrd);
   if(isOrd){ document.getElementById('shopnote').classList.add('hidden'); document.getElementById('tabnote').textContent='Type your order code (CSB-XXXXX) to see where your items are.'; openOrderFrame(); return; }
   if(isRev){ document.getElementById('shopnote').classList.add('hidden'); document.getElementById('tabnote').textContent='What our buyers say. Every review is from a real Casimir Pasa"buy" order.'; loadReviews(); return; }
-  const list = (tab==='fancon'?FANCON:tab==='namtan'?NAMTAN:tab==='jj'?JJ:tab==='eb'?EB:tab==='bl'?BL:tab==='pc'?PC_GROUPS.flatMap(G=>G.ids.map(id=>ALL[id]).filter(Boolean)):SHOP).slice().sort((x,y)=>(x.closed?1:0)-(y.closed?1:0)); // cut-off items go last
+  const list = (tab==='fancon'?FANCON:tab==='namtan'?NAMTAN:tab==='jj'?JJ:tab==='eb'?EB:tab==='bl'?BL:tab==='los'?LOS:tab==='pc'?PC_GROUPS.flatMap(G=>G.ids.map(id=>ALL[id]).filter(Boolean)):SHOP).slice().sort((x,y)=>(x.closed?1:0)-(y.closed?1:0)); // cut-off items go last
   const gEl=document.getElementById('grid'); gEl.classList.remove('pcA','pcB','pcC');
   if(tab==='pc'){ const L=PC_LAYOUT; if(L) gEl.classList.add('pc'+L); const card=i=>itemCard(i).replace(`<h3>${i.name}</h3>`,`<h3>${i.label||i.name}</h3>${i.sub?`<div class="sub">${i.sub}</div>`:''}`);
     gEl.innerHTML = PC_GROUPS.map(G=>{const its=G.ids.map(id=>ALL[id]).filter(Boolean).sort((x,y)=>(x.closed?1:0)-(y.closed?1:0)); if(!its.length) return ''; const cards=its.map(card).join(''); return `<div class="grp-h">${G.g}${L==='C'&&its.length>2?'<small class="swipe">swipe →</small>':''}</div>`+(L==='C'?`<div class="pcrow">${cards}</div>`:cards)}).join(''); }
@@ -680,7 +683,8 @@ function renderGrid(){
     : tab==='jj' ? 'Official JanJingJing Bewitch You Fancon merchandise. DVD Boxset orders close Jan 3, 11:59 PM · Transparent Photo Set is open while stocks last.'
     : tab==='eb' ? 'Official EmiBonnie (ANY) merchandise, in stock. Orders close Jan 2, 11:59 PM.'
     : tab==='pc' ? 'Official GL & BL photocard sets, by couple. New photocard sets close Jan 10, 11:59 PM.'
-    : tab==='bl' ? 'Official BL merch, by couple. The Love of Siam items are open while stocks last · ANY Bear Doll pre-order closes Jan 10 · LukeMick & WilliamEst items close Dec 26, 11:59 PM.'
+    : tab==='los' ? 'Official The Love of Siam The Musical merchandise (GeminiFourth). In-stock items are open while stocks last · ANY Bear Doll pre-order closes Jan 10, 11:59 PM.'
+    : tab==='bl' ? 'Official BL merch, by couple. LukeMick & WilliamEst items close Dec 26, 11:59 PM.'
     : 'In-stock MuvMuv & MilkLove items from the GMMTV Shop. Order them on their own, or pick one as a backup.';
 }
 
@@ -767,6 +771,7 @@ function openReviewsFromHash(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(h==='reviews') return goTab('reviews');
   if(h==='order'||h==='track') return goTab('order');
+  if(['loveofsiam','los','fancon','namtan','jj','eb','bl','pc'].includes(h.toLowerCase())) return goTab(h.toLowerCase()==='loveofsiam'?'los':h.toLowerCase());
   if(/^CSB-?[A-Z0-9]{4,6}-[A-Z0-9]{4,8}$/i.test(h)){ orderHash=h; if(tab==='order') openOrderFrame(); goTab('order'); return; }
   if(/^CSB-?[A-Z0-9]{4,6}$/i.test(h)){ goTab('order'); checkStatus(h); try{history.replaceState(null,'',location.pathname)}catch(_){} }
 }
@@ -789,7 +794,7 @@ window.addEventListener('hashchange',openReviewsFromHash);
 document.addEventListener('click',e=>{ const a=e.target.closest('a[href="#order"],a[href="#reviews"],a[href="#track"]'); if(!a) return;
   e.preventDefault(); goTab(a.getAttribute('href')==='#reviews'?'reviews':'order'); });
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
-  tab=b.dataset.tab; document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); renderGrid();
+  tab=b.dataset.tab; document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); renderGrid(); try{const r=b.parentElement;r.scrollTo({left:b.offsetLeft-(r.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}catch(_){}
 }));
 document.getElementById('prefs').addEventListener('change',e=>{
   const t=e.target;
