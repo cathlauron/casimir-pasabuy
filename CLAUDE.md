@@ -266,3 +266,8 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - Dragon sent arrival photos on LINE Dec 26, 5:54 pm: EMS box 0.904 kg, contents bubble-wrapped. They asked for item details/quantities + receiver's full address (Bebi replying). Next: Dragon's final cost → pay (Krung Thai / Wise) → export (Mon/Wed/Thu/Sat).
 - Monday update (Bebi): tell **CSB-8VGWA (Angela)** (Jewel Random Doll) and **CSB-QY8FA (Rizza)** (Jewel Headband) that GMMTV has shipped their items and they're on the way to PH via our forwarder. Set their tracker stage to "On the way to us". Extra stock Jewel doll `jj_randoll_oh` is in the same box (can switch to "On the way").
 - #3431997 (EMS CP081549444TH, PHLPost tracking.phlpost.gov.ph, Bebi's screenshot Dec 26): Dec 18 received in PH → sent to customs; **Dec 21 "Handed over to customs authority for final delivery"**. Waiting for delivery to us. Buyers told (Dec 26): CSB-8VGWA, CSB-E57GT, CSB-E93AU (MuvMuv Random Doll), CSB-8J4FS (Jewel Journey Bag), CSB-5PUWF (Baby MuvMuv Bag Tag).
+
+## Dec 26, 2026 — parcels update (Bebi)
+- #3442111 (Dragon, 0.904 kg) reached Dragon's office Dec 26 and is going to PH → tracker: CSB-QY8FA Jewel Headband + CSB-8VGWA Jewel Random Doll set to "On the way to us"; website `jj_randoll_oh` back to `transit` "On the way". Dragon asked for item list + receiver address on LINE.
+- #3431997 (EMS, first batch) released by PH customs, on its way to us (tracker stages already "On the way to us").
+- Bettina CSB-5PUWF MilkLove DVD still "Waiting to buy" — GMMTV pre-order closes Dec 28.
