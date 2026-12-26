@@ -237,6 +237,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
       <button data-tab="jj" role="tab">JanJingJing</button>
       <button data-tab="eb" role="tab">EmiBonnie</button>
       <button data-tab="los" role="tab">🎹 The Love of Siam</button>
+      <button data-tab="mbg" role="tab">💌 My Baby Girl</button>
       <button data-tab="bl" role="tab">BL</button>
       <button data-tab="pc" role="tab">📸 Photocards</button>
       <button data-tab="reviews" role="tab" class="hidden">⭐ Reviews</button>
@@ -381,7 +382,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-26 Jewel doll on the way';
+const PAGE_VERSION = '2026-12-26 My Baby Girl tab';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -481,6 +482,13 @@ const LOS = [
   {id:'los_book', ship:'A', shipg:400, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', name:'The Love of Siam The Musical Program Book', thb:350, max:5, taken:0, meta:'20 × 26 cm · 64 pages · order until Jan 10', tag:'In stock'},
   {id:'los_bear', ship:'J', shipg:600, shipRate:0.5, cutoff:'2027-01-10T23:59:59+08:00', name:'ANY Bear Doll (The Love of Siam)', thb:1190, max:5, taken:0, meta:'33 cm plush · pre-order · order until Jan 10', tag:'Pre-order'},
 ];
+const MBG = [
+  {id:'mbg_dkgrey', ship:'A', shipg:300, shipRate:0.5, cutoff:'2027-01-17T23:59:59+08:00', name:'My Baby Girl Club Long Sleeve (Dark Grey)', thb:930, max:5, taken:0, meta:'Free size · model is 167 cm · order until Jan 17', tag:'In stock'},
+  {id:'mbg_blue', ship:'A', shipg:300, shipRate:0.5, cutoff:'2027-01-17T23:59:59+08:00', name:'My Baby Girl Club Long Sleeve (Baby Blue)', thb:930, max:5, taken:0, meta:'Free size · model is 167 cm · order until Jan 17', tag:'In stock'},
+  {id:'mbg_white', ship:'A', shipg:300, shipRate:0.5, cutoff:'2027-01-17T23:59:59+08:00', name:'My Baby Girl Club Long Sleeve (White)', thb:930, max:5, taken:0, meta:'Free size · model is 167 cm · order until Jan 17', tag:'In stock'},
+  {id:'mbg_wassup_grey', ship:'A', shipg:250, shipRate:0.5, cutoff:'2027-01-17T23:59:59+08:00', name:'Wassup Baby Girl Tee (Grey)', thb:850, max:5, taken:0, meta:'Free size · model is 167 cm · order until Jan 17', tag:'In stock'},
+  {id:'mbg_wassup_cream', ship:'A', shipg:250, shipRate:0.5, cutoff:'2027-01-17T23:59:59+08:00', name:'Wassup Baby Girl Tee (Cream)', thb:850, max:5, taken:0, meta:'Free size · model is 167 cm · order until Jan 17', tag:'In stock'},
+];
 const NAMTAN = [
   {id:'nf_dvd', ship:'F', shipg:1000, shipRate:0.5, fixed:5600, cutoff:'2026-12-27T23:59:59+08:00', name:'NamtanFilm Glamorous Fancon DVD Boxset', thb:2190, max:5, taken:0, meta:'2 DVDs · 100-page photobook · 4 signed photocards · 13 postcards · 6 special photocards (1 random of 2) · paper hand fan with acrylic keychain · 2 thank you cards · order until Dec 27', tag:'Pre-order'},
   {id:'nf_talkie', ship:'C', shipg:300, shipRate:0.5, name:'NamtanFilm Talkie Lunar Doll Keychain', thb:990, max:5, taken:0, meta:'15 cm · 14 voice messages (Thai)', tag:'Pre-order'},
@@ -539,11 +547,11 @@ const price = i => i.fixed || php(i.thb, i.shipg||0, i.shipRate);
 const php = (thb, g=0, rate) => { const withFee = thb*(1+MARKUP) + g*(rate ?? SHIP_PER_G); return Math.round(Math.ceil(Math.round(withFee*RATE*100)/100)/10)*10; }; // rounded to the nearest ₱10
 const peso = n => '₱' + n.toLocaleString('en-PH');
 const baht = n => '฿' + n.toLocaleString('en-US');
-const ALL = {}; FANCON.forEach(i=>{i.src='fancon';ALL[i.id]=i}); SHOP.forEach(i=>{i.src='shop';ALL[i.id]=i}); NAMTAN.forEach(i=>{i.src='namtan';ALL[i.id]=i}); JJ.forEach(i=>{i.src='jj';ALL[i.id]=i}); EB.forEach(i=>{i.src='eb';ALL[i.id]=i}); BL.forEach(i=>{i.src='bl';ALL[i.id]=i}); LOS.forEach(i=>{i.src='los';ALL[i.id]=i}); PCS.forEach(i=>{i.src='pc';ALL[i.id]=i});
+const ALL = {}; FANCON.forEach(i=>{i.src='fancon';ALL[i.id]=i}); SHOP.forEach(i=>{i.src='shop';ALL[i.id]=i}); NAMTAN.forEach(i=>{i.src='namtan';ALL[i.id]=i}); JJ.forEach(i=>{i.src='jj';ALL[i.id]=i}); EB.forEach(i=>{i.src='eb';ALL[i.id]=i}); BL.forEach(i=>{i.src='bl';ALL[i.id]=i}); LOS.forEach(i=>{i.src='los';ALL[i.id]=i}); MBG.forEach(i=>{i.src='mbg';ALL[i.id]=i}); PCS.forEach(i=>{i.src='pc';ALL[i.id]=i});
 // Automatic cut-off: after 11:59 PM (PH time) on each date, items close by themselves
 const CUTOFF={fancon:'2026-11-30T23:59:59+08:00', namtan:'2026-11-29T23:59:59+08:00', jj:'2026-12-07T20:00:00+08:00'};
 (function(){const now=Date.now();
-  for(const [tab,list] of [['fancon',FANCON],['namtan',NAMTAN],['jj',JJ],['eb',EB],['bl',BL],['los',LOS],['pc',PCS]]) for(const i of list){
+  for(const [tab,list] of [['fancon',FANCON],['namtan',NAMTAN],['jj',JJ],['eb',EB],['bl',BL],['los',LOS],['mbg',MBG],['pc',PCS]]) for(const i of list){
     const c=i.nocutoff?null:i.cutoff||((i.ship==='onhand'||i.ship==='transit'||i.ship==='transit2')?null:CUTOFF[tab]); if(c&&now>Date.parse(c)) i.closed=true; }})();
 const bag = {}; // key -> qty ; key is id or id|size
 const prefs = {}; // fancon id -> {mode:'refund'|'swap', swap:''}
@@ -669,7 +677,7 @@ function renderGrid(){
   document.querySelector('#shop .legend').classList.toggle('hidden',isRev||isOrd);
   if(isOrd){ document.getElementById('shopnote').classList.add('hidden'); document.getElementById('tabnote').textContent='Type your order code (CSB-XXXXX) to see where your items are.'; openOrderFrame(); return; }
   if(isRev){ document.getElementById('shopnote').classList.add('hidden'); document.getElementById('tabnote').textContent='What our buyers say. Every review is from a real Casimir Pasa"buy" order.'; loadReviews(); return; }
-  const list = (tab==='fancon'?FANCON:tab==='namtan'?NAMTAN:tab==='jj'?JJ:tab==='eb'?EB:tab==='bl'?BL:tab==='los'?LOS:tab==='pc'?PC_GROUPS.flatMap(G=>G.ids.map(id=>ALL[id]).filter(Boolean)):SHOP).slice().sort((x,y)=>(x.closed?1:0)-(y.closed?1:0)); // cut-off items go last
+  const list = (tab==='fancon'?FANCON:tab==='namtan'?NAMTAN:tab==='jj'?JJ:tab==='eb'?EB:tab==='bl'?BL:tab==='los'?LOS:tab==='mbg'?MBG:tab==='pc'?PC_GROUPS.flatMap(G=>G.ids.map(id=>ALL[id]).filter(Boolean)):SHOP).slice().sort((x,y)=>(x.closed?1:0)-(y.closed?1:0)); // cut-off items go last
   const gEl=document.getElementById('grid'); gEl.classList.remove('pcA','pcB','pcC','flat'); if(tab!=='pc'&&tab!=='bl') gEl.classList.add('flat');
   if(tab==='pc'){ const L=PC_LAYOUT; if(L) gEl.classList.add('pc'+L); const card=i=>itemCard(i).replace(`<h3>${i.name}</h3>`,`<h3>${i.label||i.name}</h3>${i.sub?`<div class="sub">${i.sub}</div>`:''}`);
     gEl.innerHTML = PC_GROUPS.map(G=>{const its=G.ids.map(id=>ALL[id]).filter(Boolean).sort((x,y)=>(x.closed?1:0)-(y.closed?1:0)); if(!its.length) return ''; const cards=its.map(card).join(''); return `<div class="grp-h">${G.g}${L==='C'&&its.length>2?'<small class="swipe">swipe →</small>':''}</div>`+(L==='C'?`<div class="pcrow">${cards}</div>`:cards)}).join(''); }
@@ -683,6 +691,7 @@ function renderGrid(){
     : tab==='jj' ? 'Official JanJingJing Bewitch You Fancon merchandise. DVD Boxset orders close Jan 3, 11:59 PM · Back in stock: Random Doll Keychains, Journey Bag, Headband & Phone Strap · Transparent Photo Set is open while stocks last.'
     : tab==='eb' ? 'Official EmiBonnie (ANY) merchandise, in stock. Orders close Jan 2, 11:59 PM.'
     : tab==='pc' ? 'Official GL & BL photocard sets, by couple. New photocard sets close Jan 10, 11:59 PM.'
+    : tab==='mbg' ? 'My Baby Girl Club tees and long sleeves (free size). Orders close Jan 17, 11:59 PM.'
     : tab==='los' ? 'Official The Love of Siam The Musical merchandise (GeminiFourth). Orders close Jan 10, 11:59 PM · we check out Jan 10–15.'
     : tab==='bl' ? 'Official BL merch, by couple. LukeMick & WilliamEst items close Dec 26, 11:59 PM.'
     : 'In-stock MuvMuv & MilkLove items from the GMMTV Shop. Order them on their own, or pick one as a backup.';
@@ -771,7 +780,7 @@ function openReviewsFromHash(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(h==='reviews') return goTab('reviews');
   if(h==='order'||h==='track') return goTab('order');
-  if(['loveofsiam','los','fancon','namtan','jj','eb','bl','pc'].includes(h.toLowerCase())) return goTab(h.toLowerCase()==='loveofsiam'?'los':h.toLowerCase());
+  if(['loveofsiam','los','mbg','mybabygirl','fancon','namtan','jj','eb','bl','pc'].includes(h.toLowerCase())) return goTab(h.toLowerCase()==='loveofsiam'?'los':h.toLowerCase()==='mybabygirl'?'mbg':h.toLowerCase());
   if(/^CSB-?[A-Z0-9]{4,6}-[A-Z0-9]{4,8}$/i.test(h)){ orderHash=h; if(tab==='order') openOrderFrame(); goTab('order'); return; }
   if(/^CSB-?[A-Z0-9]{4,6}$/i.test(h)){ goTab('order'); checkStatus(h); try{history.replaceState(null,'',location.pathname)}catch(_){} }
 }
@@ -780,7 +789,7 @@ document.getElementById('stcode').value='';
 window.addEventListener('pageshow',e=>{ if(e.persisted){ document.getElementById('stcode').value=''; document.getElementById('stres').innerHTML=''; } });
 /* "Open now" banner: only deadlines that haven't passed */
 (function(){
-  const G=[{ids:['randoll','randoll_set','bag','headband','acrylic','nf_randoll','nf_bag','nf_headband','nf_strap','nf_acrylic','jj_randoll','jj_randoll_set','jj_bag','jj_headband','jj_strap'],t:'<b>Back in stock:</b> MuvMuv, Lunar &amp; Jewel dolls, bags, headbands &amp; more'},{ids:['eb_tee','eb_earhat','nf_randoll_set','nf_earhat'],t:'<b>Lunar &amp; ANY</b> in-stock items'},{ids:['bl_we_holder'],t:'<b>WilliamEst</b> Card Holder'},{ids:['bl_gb_bandana','bl_gb_ruthji','bl_we_strap'],t:'<b>LukeMick &amp; WilliamEst</b> BL merch'},{ids:['bb_dvd'],t:'<b>Blush Blossom DVD Boxset</b>'},{ids:['los_bear','los_tee','los_hoodie','los_junebag','los_mewcap','los_tongbag','los_neck_gemini','los_neck_fourth','los_miniset','los_keychain','los_notebook','los_book'],t:'<b>The Love of Siam</b> merch'},{ids:['pc_earthmix','pc_bounprem','pc_forcebook','pc_joongdunk','pc_jimmysea','pc_seakeen','pc_perthsanta','pc_juniormark','pc_markohm','pc_lukemick','pc_chokunaston','pc_savefranc','pc_ohmpoon','pc_surfjava','pc_thammac','pc_barcodekin','pc_viewmim','pc_markohm_mes','pc_thammac_eos','pc_offgun_eos'],t:'<b>GL &amp; BL photocard sets</b>'},{ids:['tps','jj_tps','nf_tps','holder'],t:'<b>Transparent Photo Sets &amp; MuvMuv Card Holder</b>'},{ids:['dvd','nf_dvd'],t:'<b>MilkLove &amp; NamtanFilm DVD Boxsets</b>'},{ids:['jj_dvd'],t:'<b>JanJingJing DVD Boxset</b>'},{ids:['bubble','bagtag'],t:'<b>MuvMuv Bubble Puff &amp; Bag Tag</b>'}];
+  const G=[{ids:['randoll','randoll_set','bag','headband','acrylic','nf_randoll','nf_bag','nf_headband','nf_strap','nf_acrylic','jj_randoll','jj_randoll_set','jj_bag','jj_headband','jj_strap'],t:'<b>Back in stock:</b> MuvMuv, Lunar &amp; Jewel dolls, bags, headbands &amp; more'},{ids:['eb_tee','eb_earhat','nf_randoll_set','nf_earhat'],t:'<b>Lunar &amp; ANY</b> in-stock items'},{ids:['bl_we_holder'],t:'<b>WilliamEst</b> Card Holder'},{ids:['bl_gb_bandana','bl_gb_ruthji','bl_we_strap'],t:'<b>LukeMick &amp; WilliamEst</b> BL merch'},{ids:['bb_dvd'],t:'<b>Blush Blossom DVD Boxset</b>'},{ids:['los_bear','los_tee','los_hoodie','los_junebag','los_mewcap','los_tongbag','los_neck_gemini','los_neck_fourth','los_miniset','los_keychain','los_notebook','los_book'],t:'<b>The Love of Siam</b> merch'},{ids:['mbg_dkgrey','mbg_blue','mbg_white','mbg_wassup_grey','mbg_wassup_cream'],t:'<b>My Baby Girl</b> tees'},{ids:['pc_earthmix','pc_bounprem','pc_forcebook','pc_joongdunk','pc_jimmysea','pc_seakeen','pc_perthsanta','pc_juniormark','pc_markohm','pc_lukemick','pc_chokunaston','pc_savefranc','pc_ohmpoon','pc_surfjava','pc_thammac','pc_barcodekin','pc_viewmim','pc_markohm_mes','pc_thammac_eos','pc_offgun_eos'],t:'<b>GL &amp; BL photocard sets</b>'},{ids:['tps','jj_tps','nf_tps','holder'],t:'<b>Transparent Photo Sets &amp; MuvMuv Card Holder</b>'},{ids:['dvd','nf_dvd'],t:'<b>MilkLove &amp; NamtanFilm DVD Boxsets</b>'},{ids:['jj_dvd'],t:'<b>JanJingJing DVD Boxset</b>'},{ids:['bubble','bagtag'],t:'<b>MuvMuv Bubble Puff &amp; Bag Tag</b>'}];
   const fmt=c=>new Date(c).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'Asia/Manila'});
   const open=G.map(g=>{const it=g.ids.map(id=>ALL[id]).filter(i=>i&&!i.closed&&(i.cutoff||i.nocutoff)); return it.length?{t:g.t,c:it[0].cutoff||''}:null}).filter(Boolean).sort((a,b)=>(a.c||'9').localeCompare(b.c||'9'));
   const hand=Object.values(ALL).filter(i=>i.onhand&&!i.closed&&(i.max-(i.taken||0))>0).length;
