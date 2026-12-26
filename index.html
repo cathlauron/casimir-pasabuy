@@ -244,7 +244,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
       <button data-tab="order" role="tab" class="hidden">📦 My order</button>
       <button data-tab="shop" role="tab" class="hidden">GMMTV Shop MuvMuv</button>
     </div>
-    <p id="tabnote">Official MilkLove merchandise. Whimsical House DVD Boxset orders close Dec 27, 11:59 PM · Back in stock: Random Doll Keychains, Journey Bag, Headband &amp; Acrylic Display Set · Transparent Photo Set &amp; MuvMuv Card Holder are open while stocks last.</p>
+    <p id="tabnote">Official MilkLove merchandise. Whimsical House DVD Boxset orders close Dec 27, 11:59 PM · Back in stock: Random Doll Keychains, Journey Bag &amp; Headband · Transparent Photo Set &amp; MuvMuv Card Holder are open while stocks last.</p>
   </div>
   <div class="legend">
     <div class="ship s-a" data-g="A">🟢 <b>A · In stock</b>: ships out in 5–10 working days</div>
@@ -382,7 +382,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-26 My Baby Girl tab';
+const PAGE_VERSION = '2026-12-26 MilkLove acrylic set sold out';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -395,7 +395,7 @@ const FANCON = [
   {id:'bubble', ship:'G', shipg:80, shipRate:0.5, name:'MuvMuv Bubble Puff Doll Keychain', thb:590, max:5, taken:0, cutoff:'2026-12-13T23:59:59+08:00', meta:'≈ 12 cm · squeeze it and a balloon pops out · order until Dec 13', tag:'Pre-order'},
   {id:'bagtag', ship:'A', shipg:60, shipRate:0.5, name:'Baby MuvMuv Rubber Bag Tag', thb:390, max:5, taken:0, cutoff:'2026-12-13T23:59:59+08:00', meta:'Flexible rubber luggage tag · write your details on the back · order until Dec 13', tag:'In stock'},
   {id:'talkie',shipg:300, shipRate:0.5, ship:'C', name:'Talkie MuvMuv Doll Keychain', thb:990, max:5, taken:0, meta:'17 cm · 14 voice messages', tag:'Pre-order'},
-  {id:'acrylic', nocutoff:true,shipg:400, shipRate:0.5, ship:'A', name:'Acrylic Photo Display Set', thb:650, max:5, taken:0, meta:'19 × 14.8 cm · photocard 5.5 × 8.5 cm', tag:'Back in stock'},
+  {id:'acrylic', soldout:true, closed:true, nocutoff:true,shipg:400, shipRate:0.5, ship:'A', name:'Acrylic Photo Display Set', thb:650, max:5, taken:0, meta:'Sold out at the official shop', tag:'Sold out'},
   {id:'holder',nocutoff:true, shipg:250, shipRate:0.5, ship:'A', name:'MuvMuv Card Holder with Photocard', thb:350, max:5, taken:0, meta:'12 × 14.7 cm · photocard 5.5 × 8.5 cm'},
   {id:'tps',   nocutoff:true, shipg:150, shipRate:0.5, ship:'A', name:'Transparent Photo Set', thb:370, max:10, taken:0, meta:'4 transparent photocards, 1 photo strip, 1 photo keychain'},
   {id:'randoll', nocutoff:true,shipg:110, shipRate:0.5, ship:'A', name:'MuvMuv Random Doll Keychain (single box)', thb:450, max:6, taken:0, meta:'1 sealed blind box · 7 designs (1 secret)', tag:'Back in stock'},
@@ -686,7 +686,7 @@ function renderGrid(){
   const used=new Set(list.filter(i=>!i.closed).map(i=>i.ship)); document.querySelectorAll('.legend [data-g]').forEach(el=>el.classList.toggle('hidden',!used.has(el.dataset.g)));
   document.getElementById('shopnote').classList.toggle('hidden',tab!=='shop');
   document.getElementById('tabnote').textContent = tab==='fancon'
-    ? 'Official MilkLove merchandise. Whimsical House DVD Boxset orders close Dec 27, 11:59 PM · Back in stock: Random Doll Keychains, Journey Bag, Headband & Acrylic Display Set · Transparent Photo Set & MuvMuv Card Holder are open while stocks last.'
+    ? 'Official MilkLove merchandise. Whimsical House DVD Boxset orders close Dec 27, 11:59 PM · Back in stock: Random Doll Keychains, Journey Bag & Headband · Transparent Photo Set & MuvMuv Card Holder are open while stocks last.'
     : tab==='namtan' ? 'Official NamtanFilm merchandise. DVD Boxset orders close Dec 27 · Lunar Whole Set & Fluffy Ear Pop Hat close Jan 2, 11:59 PM · Back in stock: Random Doll Keychain, Journey Bag, Headband, Phone Strap & Acrylic Display Set · Transparent Photo Set is open while stocks last.'
     : tab==='jj' ? 'Official JanJingJing Bewitch You Fancon merchandise. DVD Boxset orders close Jan 3, 11:59 PM · Back in stock: Random Doll Keychains, Journey Bag, Headband & Phone Strap · Transparent Photo Set is open while stocks last.'
     : tab==='eb' ? 'Official EmiBonnie (ANY) merchandise, in stock. Orders close Jan 2, 11:59 PM.'

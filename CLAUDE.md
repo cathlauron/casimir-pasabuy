@@ -276,3 +276,6 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - New source: LINE shop **mybabygirl.club** (https://shop.line.me/@mybabygirl.club, "My Baby Girl Club" apparel, free size, model 167 cm). Tab `mbg`, list `MBG`, 5 in-stock items, 5 slots each, ship A, `shipRate:0.5`, **orders until Jan 17, 2027** (Bebi): Long Sleeve Dark Grey / Baby Blue / White ฿930 → ₱2,290 (profit ≈ ₱216), Wassup Baby Girl Tee Grey / Cream ฿850 → ₱2,070 (≈ ₱198). Weights are guesses (300 g / 250 g) — the shop lists none. Shop must deliver to Dragon's office (ask seller on LINE; Thai delivery fee not in the price).
 - Photos `img/mbg_*.jpg` = product-only shots from the LINE shop gallery (no model photos). Link: `#mybabygirl`. Tracker THB updated.
 - Poster "What's up baby girl?" (Starter Pack style), 4 colour versions in /home/claude/poster/mbg.
+
+## Dec 26, 2026 (evening) — MilkLove Acrylic Photo Display Set sold out
+- GMMTV Shop posted SOLD OUT (X, Dec 26, 8:14 pm) for the MilkLove Acrylic Photo Display Set (and the Fandom Character Calendar 2027, not on our site). `acrylic` → `soldout:true, closed:true`, "Sold out at the official shop"; removed from the MilkLove tab note. NamtanFilm `nf_acrylic` unchanged (not in the post).
