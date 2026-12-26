@@ -256,3 +256,8 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - Photos `img/los_*.jpg` (GMMTV product images via the built-in browser, logo painted out). Tracker `THB` has all 13 names.
 - Direct link for fans: `https://cathlauron.github.io/casimir-pasabuy/#loveofsiam` (hash handler also accepts #fancon #namtan #jj #eb #bl #pc). Tab row now scrolls the chosen tab into view.
 - Poster: `LoveOfSiam-Casimir-Prices.jpg` = official poster with peso prices, our QR (top-left), brand chip (top-right), "ORDER NOW WITH US!" / "PRE-ORDER NOW!" banners (GMMTV wording covered), Look Khunnoo prices → "SOLD OUT".
+
+## Back in stock (Dec 26, 2026 — Bebi)
+- Reopened 15 items that GMMTV has back in stock, `nocutoff:true` + tag "Back in stock", while stocks last, same prices/slots: MuvMuv `randoll`, `randoll_set`, `bag`, `headband`, `acrylic`; Lunar `nf_randoll`, `nf_bag`, `nf_headband`, `nf_strap`, `nf_acrylic`; Jewel `jj_randoll`, `jj_randoll_set`, `jj_bag`, `jj_headband`, `jj_strap`. Both acrylic sets moved from ship B (pre-order) to A (in stock). New "Back in stock" group in the banner list `G`; tab notes updated. MuvMuv phone strap is NOT back (sold out at GMMTV).
+- Poster `2026-12-26 Back In Stock.jpg` (Drive posters folder): mix of the "MuvMuv Last Pieces" style (cream dots, polaroids, MuvMuv sticker) + "PC Sets" receipt. Character items only, no real people.
+- GMMTV `/api/category` now returns "Unauthorized"; use the category names (boxset, keychain, bag, accessories, apparel, photocard, preorder, others, stationery) and collections directly. `/api/product-category` returns a bare array.
