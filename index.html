@@ -384,7 +384,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2026-12-28 Yoonighty tab';
+const PAGE_VERSION = '2026-12-28 Yoonighty sizes';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -492,11 +492,11 @@ const MBG = [
   {id:'mbg_wassup_cream', ship:'A', shipg:250, shipRate:0.5, cutoff:'2027-01-17T23:59:59+08:00', name:'Wassup Baby Girl Tee (Cream)', thb:850, max:5, taken:0, meta:'Free size · model is 167 cm · order until Jan 17', tag:'In stock'},
 ];
 const YOO = [
-  {id:'yoo_ringer', nocutoff:true, ship:'A', shipg:250, shipRate:0.5, name:'Yoonighty Clock Out, Dream In Oversized Ringer Tee', thb:990, max:5, taken:0, meta:'Oversized · chest 45.5 in · 100% cotton · pick your color', sizes:['Misty Grey','Space Navy','Eclipse Black'], tag:'In stock'},
-  {id:'yoo_hoodie', nocutoff:true, ship:'A', shipg:700, shipRate:0.5, name:'Yoonighty Clock Out, Dream In Hoodie Sweater', thb:1990, max:5, taken:0, meta:'Chest 45.5 in · pick your color', sizes:['Dreamy Blue','Space Navy'], tag:'In stock'},
+  {id:'yoo_ringer', nocutoff:true, ship:'A', shipg:250, shipRate:0.5, name:'Yoonighty Clock Out, Dream In Oversized Ringer Tee', thb:990, max:5, taken:0, meta:'100% cotton · pick your color', sizes:['Misty Grey','Space Navy','Eclipse Black'], tag:'In stock'},
+  {id:'yoo_hoodie', nocutoff:true, ship:'A', shipg:700, shipRate:0.5, name:'Yoonighty Clock Out, Dream In Hoodie Sweater', thb:1990, max:5, taken:0, meta:'Pick your color', sizes:['Dreamy Blue','Space Navy'], tag:'In stock'},
   {id:'yoo_sweater', nocutoff:true, ship:'A', shipg:550, shipRate:0.5, name:'Yoonighty Stay Yoo Logo Sweater', thb:1290, max:5, taken:0, meta:'Pick your color', sizes:['Soft White','Dark Grey'], tag:'In stock'},
   {id:'yoo_tee', nocutoff:true, ship:'A', shipg:250, shipRate:0.5, name:'Yoonighty Stay Yoo Logo Tee', thb:790, max:5, taken:0, meta:'Pick your color', sizes:['Dark Grey','Soft White'], tag:'In stock'},
-  {id:'yoo_raglan', nocutoff:true, ship:'A', shipg:350, shipRate:0.5, name:'Yoonighty Yoo Raglan Long Sleeve', thb:1290, max:5, taken:0, meta:'Oversized fit · pick color & size (Size 1 or Size 2)', sizes:['Toffee · Size 1','Toffee · Size 2','Dark Blue · Size 1','Dark Blue · Size 2'], tag:'In stock'},
+  {id:'yoo_raglan', nocutoff:true, ship:'A', shipg:350, shipRate:0.5, name:'Yoonighty Yoo Raglan Long Sleeve', thb:1290, max:5, taken:0, meta:'Oversized fit · pick your color & size', sizes:['Toffee · Size 1','Toffee · Size 2','Dark Blue · Size 1','Dark Blue · Size 2'], tag:'In stock'},
 ];
 const NAMTAN = [
   {id:'nf_dvd', ship:'F', shipg:1000, shipRate:0.5, fixed:5600, cutoff:'2026-12-27T23:59:59+08:00', name:'NamtanFilm Glamorous Fancon DVD Boxset', thb:2190, max:5, taken:0, meta:'2 DVDs · 100-page photobook · 4 signed photocards · 13 postcards · 6 special photocards (1 random of 2) · paper hand fan with acrylic keychain · 2 thank you cards · order until Dec 27', tag:'Pre-order'},
@@ -532,7 +532,7 @@ const SHOP = [
 /* SLOTS: available slots per item, saved from the admin panel */
 const PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const SLOTS = (()=>{try{return JSON.parse(document.getElementById('slots-state').textContent.replace('/*SLOTS*/','').replace('/*/SLOTS*/',''))||{}}catch(_){return {}}})();
-const SIZE_NOTE = {s_pajamas:'Size options vary. Tell us your size in the special request box.'};
+const SIZE_NOTE = {yoo_ringer:'📏 One size (oversized): chest 45.5 in · length 27 in · shoulder 20.5 in · sleeve 8 in', yoo_hoodie:'📏 One size: chest 45.5 in · length 25.5 in · shoulder 21 in · sleeve 24.5 in', yoo_sweater:'📏 Free size: bust 48 in · length 27 in · sleeve 21 in', yoo_tee:'📏 Free size (oversized): bust 48 in · length 29.5 in · sleeve 9.5 in', yoo_raglan:'📏 Size 1: chest 36 in · Size 2: chest 40 in · both: length 21.5 in, sleeve 29 in', s_pajamas:'Size options vary. Tell us your size in the special request box.'};
 
 const SHIP = {
   A:{cls:'s-a', txt:'🟢 <b>A · In stock</b> · ships out in 5–10 working days'},
