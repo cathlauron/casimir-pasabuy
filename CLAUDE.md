@@ -292,3 +292,9 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 
 ## GMMTV order #3485655 (Dec 27, 2026, to Dragon)
 - MilkLove Whimsical House Fancon DVD Boxset ×1 (฿2,190, Thai shipping ฿0) for CSB-5PUWF (Bettina) — pre-order, ships from early March 2027. Tracker stage set to "Pre-order placed" Dec 28.
+
+## 🌙 Yoonighty tab (added Dec 28, 2026 — Bebi)
+- Source: LINE shop **@yoonighty** (https://shop.line.me/@yoonighty). Tab `yoo`, list `YOO`, link `#yoonighty`. 5 in-stock items, **5 slots each (shared across colors)**, `nocutoff:true` (while stocks last), ship A, `shipRate:0.5`. Colors (and raglan sizes) use the `sizes` picker.
+- Ringer Tee ฿990 → ₱2,370 (Misty Grey/Space Navy/Eclipse Black) · Hoodie Sweater ฿1,990 → ₱4,950 (Dreamy Blue/Space Navy) · Stay Yoo Logo Sweater ฿1,290 (sale, was ฿1,690) → ₱3,300 · Stay Yoo Logo Tee ฿790 (sale, was ฿990) → ₱1,940 · Yoo Raglan Long Sleeve ฿1,290 → ₱3,110 (Toffee/Dark Blue × Size 1/2). Weights guessed (250/700/550/250/350 g). Sold out at the shop: Stay Yoo Cap, World Wide Yoo Hoodie, Signal Lost Tee. If the sale ends, sweater/tee prices lose money.
+- Photos `img/yoo_*.jpg` = product shots from the LINE gallery (captured in the built-in browser; container can't reach obs-ect.line-scdn.net). Poster `Yoonighty-Drop.jpg` (hand-drawn boxes, sticker cutouts, our QR).
+- `.sizes .qty` is now a grid so the −/+ buttons line up in every size/color picker (all tabs).
