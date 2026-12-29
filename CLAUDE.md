@@ -305,3 +305,8 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 
 ## Dragon 2027 price list (effective Jan 1, 2027 — Bebi, Dec 28)
 - PDF "General Duty & Tax Inclusive – 1st January 2027 Dragon" (all surcharges included). **Philippines rates unchanged** vs the Dec 6 quote (Luzon/Cavite 31-C: 0.5 kg ฿349 · 1 ฿457 · 1.5 ฿530 · 2 ฿612 · 2.5 ฿711 · 3 ฿809 · 3.5 ฿935 · 4 ฿1,033 · 4.5 ฿1,144 · 5 ฿1,242 · 6 ฿1,450 · 8 ฿1,868 · 10 ฿2,285 · 15 ฿3,329 · 20 ฿4,372 · 30 ฿6,459; Pick-up 31-A slightly cheaper). 2027 increases hit USA/Canada/UK/AU/NZ/SG/Malaysia/Gulf/duty-exclusive only. Keep using `shipRate:0.5` Dragon pricing.
+
+## Stock check (Dec 29, 2026) — no website change needed
+- All open GMMTV items still available (stock_status_id 2): MilkLove/JJ/NamtanFilm back-in-stock items, 3 transparent photo sets, MuvMuv card holder, JJ DVD (pre-order closes Jan 4), EB tee + ear hat, all 20 photocard sets, Ticket to Heaven 2nd ed (English), all 12 Love of Siam items incl. ANY Bear Doll (closes Jan 11), NamtanFilm acrylic set.
+- Yoonighty: our 5 items available, sale prices unchanged (cap, World Wide hoodie, Signal Lost tee sold out — not listed). My Baby Girl: our 5 available (navy, black, Wassup black, nylon set, Baby navy sold out — not listed).
+- Parcels: #3431997 still "Held by Customs" on PHLPost since Dec 21 (no release yet). Dragon #3442111 arrived Manila hub Dec 29, customs inspection, ETA Cavite Jan 8.
