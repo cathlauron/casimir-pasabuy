@@ -51,11 +51,12 @@ const set=async(sel,v)=>p.evaluate(([s,v])=>{const e=document.querySelector(s);e
 
 // 2. Pick items
 await cap('<b>1</b> · Pick your items');
-await scrollTo(['#shop',8],30); await hold(20);
-await scrollTo(['button[data-k="randoll"][data-d="1"]',380],26);
-await tap('button[data-k="randoll"][data-d="1"]'); await hold(14);
-await scrollTo(['button[data-k="bag"][data-d="1"]',380],24);
-await tap('button[data-k="bag"][data-d="1"]'); await hold(24);
+await scrollTo(['#shop',8],30); await hold(10);
+await tap('.tabs button[data-tab="yoo"]'); await p.waitForTimeout(300); await hold(16);
+await scrollTo(['#grid .item:nth-child(1) button[data-d="1"]',380],26);
+await tap('#grid .item:nth-child(1) button[data-d="1"]'); await hold(14);
+await scrollTo(['#grid .item:nth-child(4) button[data-d="1"]',380],26);
+await tap('#grid .item:nth-child(4) button[data-d="1"]'); await hold(24);
 // 3. Details
 await cap('<b>2</b> · Fill in your details');
 await scrollTo(['#f-name',150],30); await hold(6);
