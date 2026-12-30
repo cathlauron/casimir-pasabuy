@@ -16,6 +16,7 @@ and MuvMuv / MilkLove items from the **GMMTV Shop**, then ship to buyers in the 
 - Order cut-off **Nov 14, 11:59 PM**. Refunds by **Nov 16**. Shipping in PH from **Nov 21**; buyer pays local shipping separately; **no meetups**.
 - If sold out: buyer chooses **full refund** or **swap** for a GMMTV Shop item (pays the difference; if cheaper, the difference is refunded; if the backup is also gone, full refund). GMMTV Shop items are refund-only.
 - Random items can't be chosen/exchanged. No cancellation after purchase.
+- **Orders (Dec 31, 2026):** buyers tap **Place my order** → saved automatically (see "Place my order" section); they then DM only their order code. Old copy-paste message is the fallback if saving fails.
 - Contact: IG / TikTok **@csmrzrzr**, X **@casimirpasabuy** (https://x.com/casimirpasabuy, created Dec 8, 2026; on the website in step 3, the FAQ, a "Copy & open X" button, and the `/links/` page — Cath's IG bio link page). Orders are captured only when the buyer DMs the order message.
 
 ## Slots (max quantities Cath can carry)
@@ -310,3 +311,10 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - All open GMMTV items still available (stock_status_id 2): MilkLove/JJ/NamtanFilm back-in-stock items, 3 transparent photo sets, MuvMuv card holder, JJ DVD (pre-order closes Jan 4), EB tee + ear hat, all 20 photocard sets, Ticket to Heaven 2nd ed (English), all 12 Love of Siam items incl. ANY Bear Doll (closes Jan 11), NamtanFilm acrylic set.
 - Yoonighty: our 5 items available, sale prices unchanged (cap, World Wide hoodie, Signal Lost tee sold out — not listed). My Baby Girl: our 5 available (navy, black, Wassup black, nylon set, Baby navy sold out — not listed).
 - Parcels: #3431997 still "Held by Customs" on PHLPost since Dec 21 (no release yet). Dragon #3442111 arrived Manila hub Dec 29, customs inspection, ETA Cavite Jan 8.
+
+## Place my order — automatic order saving (Dec 31, 2026; Cath/Bebi asked)
+- Website modal: **✅ Place my order** → `POST` Firestore REST `orderInbox/{OID}` with `{msg, imported:false, at, v}` (msg = the same order message text as before) **and** a no-cors POST to the Apps Script web app (`ORDER_HOOK` in index.html). Success → "Order placed!" + buyer DMs only a short message with the code (`copyOrder` copies the short text when `placeState==='ok'`). Failure → falls back to the old copy-paste full message. Same form contents re-submitted reuse the placed order (no duplicates).
+- Firestore rule (published Dec 31 in the console by Claude, Cath's account): `match /orderInbox/{id}` — public **create** only (id `CSB-XXXXX`, keys only msg/imported/at/v, msg < 8000 chars and must start with `CASIMIR PASA"BUY" ORDER <id>`, imported == false); read/update/delete admin only.
+- Tracker: `onSnapshot(orderInbox)` → `window.importInbox` parses each non-imported msg with `parseOrder`, adds it to `orders` with `fromWeb:true` (row shows "🌐 Website"), then sets `imported:true`. Runs whenever an admin has the tracker open.
+- Google Sheet **"Casimir Pasabuy Orders"** (Cath's Drive, id `1DSm4cDA56vRMyJDbOyazZqEAlacWMaWwm_nRG-uCJ1A`), tab **Orders**: one row per order (time PH, ID, buyer, handle, mobile, items, total, ship to, saved?, full msg). Bound Apps Script (`tools/order-hook/Code.gs`, project "Untitled project" → rename OK) deployed as Web app, execute as catherine.lauron26, access Anyone. Emails **angelitapunzalan1999@gmail.com** (Bebi's choice) for each new order. Web app URL is `ORDER_HOOK`. **If you change Code.gs, redeploy: Deploy → Manage deployments → edit → New version** (keeps the same URL).
+- Request-a-item box was built then **parked** by Bebi (Dec 31) — not on the site.

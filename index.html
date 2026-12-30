@@ -885,7 +885,7 @@ document.getElementById('go-x').addEventListener('click',copyOrder);
 
 /* ===== Place my order (Dec 31): saves the order to our tracker inbox + Google Sheet/email, then the buyer DMs only the code ===== */
 const FS_BASE='https://firestore.googleapis.com/v1/projects/casimir-pasabuy/databases/(default)/documents/', FS_KEY='?key=AIzaSyBsbruYJHNItc-CFcEqmHwLloCwIcDRHQg';
-const ORDER_HOOK=''; /* Google Apps Script web app URL (Sheet row + email). Empty = skip. */
+const ORDER_HOOK='https://script.google.com/macros/s/AKfycbwooGm6KlQGPqHJDInjBL8YcIRCaUCNYbWnzCkjJzu90sLUno928m4odtRprzeQ-mIzlQ/exec'; /* Google Apps Script web app URL (Sheet row + email). Empty = skip. */
 let placeState='new', placedKey='', placedOid='';
 function setPlaceState(st, txt){
   placeState=st; const g=id=>document.getElementById(id), oid=g('oid').textContent;
