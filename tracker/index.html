@@ -393,7 +393,7 @@ function renderRows(){
   if(!orders.length){tb.innerHTML='<tr><td colspan="9" class="empty">No orders yet. Paste a buyer\'s order message above to add the first one.</td></tr>';return}
   if(!list.length){tb.innerHTML='<tr><td colspan="9" class="empty">No orders match these filters.</td></tr>';return}
   tb.innerHTML=list.map(o=>`<tr class="main ${openId===o.oid?'open':''}" data-open="${esc(o.oid)}">
-    <td class="oid">${esc(o.oid)}</td><td><b>${esc(o.buyer)||'—'}</b><div class="items">${esc(o.handle)}</div></td>
+    <td class="oid">${esc(o.oid)}${o.fromWeb?'<div class="items" style="color:var(--mint-ink);font-weight:800">🌐 Website</div>':''}</td><td><b>${esc(o.buyer)||'—'}</b><div class="items">${esc(o.handle)}</div></td>
     <td class="items">${esc(itemsShort(o))}</td><td class="right">${peso(o.itemTotal)}</td>
     <td><span class="pill ${PAYC[o.payStatus]||''}">${esc(o.payStatus)}</span></td><td class="right">${peso(o.amountPaid)}</td>
     <td><span class="pill ${BUYC[o.buyStatus]||''}">${esc(o.buyStatus)}</span></td>
@@ -515,6 +515,25 @@ document.getElementById('rows').addEventListener('change',e=>{
   Object.assign(o,patch); renderStats(); renderProfit(); if(f==='buyStatus') renderRows(); save(oid,patch);
 });
 
+
+/* ---------- website orders (Dec 31): the order page saves to orderInbox; add new ones here automatically ---------- */
+let inboxBusy=false, inboxQueue=null;
+window.importInbox=async list=>{
+  if(inboxBusy){inboxQueue=list;return} inboxBusy=true;
+  try{
+    const fresh=list.filter(d=>!d.imported&&d.msg); const added=[];
+    for(const d of fresh){
+      const o=parseOrder(cleanPaste(String(d.msg)));
+      try{
+        if(o&&o.items.length&&!(await store.exists(o.oid))){ await store.set(o.oid,Object.assign(blank(o),{fromWeb:true,created:d.at||new Date().toISOString()})); added.push(o); }
+        await store.inboxDone(d.id);
+      }catch(e){}
+    }
+    if(added.length){ const m=document.getElementById('addmsg'); m.className='msg';
+      m.innerHTML=`<div style="color:var(--mint-ink)">🌐 ${added.length} new order${added.length>1?'s':''} from the website: ${added.map(o=>esc(o.oid)+' · '+esc(o.buyer||'buyer')+' · '+peso(o.itemTotal)).join('; ')}</div>`;
+      renderRows(); }
+  } finally { inboxBusy=false; if(inboxQueue){const q=inboxQueue;inboxQueue=null;window.importInbox(q)} }
+};
 let pendingReplace=[];
 async function addOrders(list,msgEl){
   if(!db){msgEl.className='msg bad';msgEl.textContent='Please sign in first.';return}
@@ -668,12 +687,14 @@ onAuthStateChanged(auth,user=>{
     },
     pub:(id,data)=>setDoc(doc(fs,'track',id),data),
     stat:(id,data)=>setDoc(doc(fs,'status',id),data),
-    unpub:id=>deleteDoc(doc(fs,'track',id))
+    unpub:id=>deleteDoc(doc(fs,'track',id)),
+    inboxDone:id=>updateDoc(doc(fs,'orderInbox',id),{imported:true,importedAt:new Date().toISOString()})
   });
   let _in=[],_pub={}; const push=()=>window.setReviews&&window.setReviews(_in,_pub);
   window._revUnsub=[
     onSnapshot(collection(fs,'reviewInbox'),s=>{_in=s.docs.map(d=>({...d.data(),id:d.id}));push()},()=>{}),
-    onSnapshot(collection(fs,'reviews'),s=>{_pub={};s.docs.forEach(d=>_pub[d.id]=d.data());push()},()=>{})
+    onSnapshot(collection(fs,'reviews'),s=>{_pub={};s.docs.forEach(d=>_pub[d.id]=d.data());push()},()=>{}),
+    onSnapshot(collection(fs,'orderInbox'),s=>{window.importInbox&&window.importInbox(s.docs.map(d=>({...d.data(),id:d.id})))},()=>{})
   ];
 });
 </script>
