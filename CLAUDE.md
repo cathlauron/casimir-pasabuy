@@ -322,3 +322,4 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 ## Jan 2, 2027 — Dragon box #3442111 arrived at home (Bebi)
 - First Dragon shipment delivered (ETA was Jan 8; arrived early). To do on the tracker: CSB-8VGWA (Angela) Jewel Random Doll + CSB-QY8FA (Rizza) Jewel Headband → "Arrived at our place"; website `jj_randoll_oh` (extra Jewel doll) → on hand. Reminder set in Google Calendar Jan 2, 6 PM PH.
 - Growth limit #2: this is the first successful Dragon test shipment.
+- Jan 2 (Saturday run): tracker updated — CSB-QY8FA Jewel Headband + CSB-8VGWA Jewel Random Doll → "Arrived at our place" (buyer page shows "Preparing in PH"). Website `jj_randoll_oh` → `ship:'onhand'`, tag "On hand". #3431997 still "Held by Customs" (PHLPost, Dec 21) — Bebi calls PHLPost Mon Jan 4. Local shipping fee for Rizza/Angela to be collected (Bebi sends the amount).
