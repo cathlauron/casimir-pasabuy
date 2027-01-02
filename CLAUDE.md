@@ -318,3 +318,7 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - Tracker: `onSnapshot(orderInbox)` → `window.importInbox` parses each non-imported msg with `parseOrder`, adds it to `orders` with `fromWeb:true` (row shows "🌐 Website"), then sets `imported:true`. Runs whenever an admin has the tracker open.
 - Google Sheet **"Casimir Pasabuy Orders"** (Cath's Drive, id `1DSm4cDA56vRMyJDbOyazZqEAlacWMaWwm_nRG-uCJ1A`), tab **Orders**: one row per order (time PH, ID, buyer, handle, mobile, items, total, ship to, saved?, full msg). Bound Apps Script (`tools/order-hook/Code.gs`, project "Untitled project" → rename OK) deployed as Web app, execute as catherine.lauron26, access Anyone. Emails **angelitapunzalan1999@gmail.com** (Bebi's choice) for each new order. Web app URL is `ORDER_HOOK`. **If you change Code.gs, redeploy: Deploy → Manage deployments → edit → New version** (keeps the same URL).
 - Request-a-item box was built then **parked** by Bebi (Dec 31) — not on the site.
+
+## Jan 2, 2027 — Dragon box #3442111 arrived at home (Bebi)
+- First Dragon shipment delivered (ETA was Jan 8; arrived early). To do on the tracker: CSB-8VGWA (Angela) Jewel Random Doll + CSB-QY8FA (Rizza) Jewel Headband → "Arrived at our place"; website `jj_randoll_oh` (extra Jewel doll) → on hand. Reminder set in Google Calendar Jan 2, 6 PM PH.
+- Growth limit #2: this is the first successful Dragon test shipment.
