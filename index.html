@@ -281,7 +281,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 
 <section id="checkout">
   <div class="sec-head"><div><h2>Your order &amp; details</h2><p>Fill in your details, review your order, then tap <b>Place my order</b>. It goes straight to us, no copy-paste needed.</p></div></div>
-  <div style="max-width:760px;margin:0 auto">
+  <div id="co-closed" class="card-box" style="max-width:760px;margin:0 auto;text-align:center;padding:26px 20px">
+    <p style="margin:0 0 14px;font-weight:700">Done picking your items? Tap below to add your details and place your order.</p>
+    <button class="btn" type="button" id="co-open">Start my order →</button>
+    <p id="co-empty" class="hidden" style="margin:12px 0 0;color:#c0392b;font-weight:700;font-size:14px">Your bag is empty. Add items above first 💗</p>
+  </div>
+  <div id="co-form" class="hidden" style="max-width:760px;margin:0 auto">
     <form id="form" class="card-box" novalidate>
       <div class="formsec">
         <h3>Contact</h3>
@@ -389,7 +394,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
 <script>
 /* ===== SETTINGS: edit these ===== */
 /* Change PAGE_VERSION whenever you change anything on this page (text too), so old saved copies in TikTok/IG reload. */
-const PAGE_VERSION = '2027-01-02 New drops tab';
+const PAGE_VERSION = '2027-01-02 Order form opens on tap';
 const RATE = 1.92;     // pesos per baht (locked)
 const MARKUP = 0.12;   // service fee
 /* "taken" = slots already confirmed/paid. Update as orders come in. */
@@ -736,6 +741,7 @@ function renderSummary(){
   const ls=lines(); const n=ls.reduce((a,l)=>a+l.qty,0); const tot=ls.reduce((a,l)=>a+l.total,0);
   document.getElementById('bartext').innerHTML = `${n} item${n===1?'':'s'} · ${peso(tot)}<small>Shipping billed separately</small>`;
   const el=document.getElementById('sum');
+  if(ls.length){const ce=document.getElementById('co-empty'); if(ce) ce.classList.add('hidden');}
   if(!ls.length){el.innerHTML='<p style="color:var(--muted);font-size:14px">Your bag is empty. Add items to get started.</p>';return}
   el.innerHTML='<table>'+ls.map(l=>`<tr><td>${l.qty} × ${l.i.name}${l.size?` (${l.size})`:''}<div class="meta" style="font-size:12px;color:var(--muted)">${peso(l.unit)} each</div></td><td class="r">${peso(l.total)}</td></tr>`).join('')+
     `<tr class="tot"><td>Item total</td><td class="r">${peso(tot)}</td></tr></table><p style="font-size:12.5px;color:var(--muted);margin:6px 0 0">+ local shipping, billed when your order ships.</p>`;
@@ -934,7 +940,17 @@ document.getElementById('place').addEventListener('click',async()=>{
   else { setPlaceState('fail',txt); g('m-place').classList.add('hidden'); }
 });
 document.getElementById('sent').addEventListener('change',e=>{document.getElementById('oid2').textContent=document.getElementById('oid').textContent;document.getElementById('donebox').classList.toggle('hidden',!e.target.checked)});
+function openCheckout(){
+  const empty=!lines().length;
+  document.getElementById('co-empty').classList.toggle('hidden',!empty);
+  if(empty){ document.getElementById('checkout').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  document.getElementById('co-closed').classList.add('hidden');
+  document.getElementById('co-form').classList.remove('hidden');
+  document.getElementById('checkout').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('co-open').addEventListener('click',openCheckout);
 document.getElementById('bar-go').addEventListener('click',()=>{
+  if(document.getElementById('co-form').classList.contains('hidden')){ openCheckout(); return; }
   const f=document.getElementById('form');
   if(f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit',{cancelable:true}));
 });
