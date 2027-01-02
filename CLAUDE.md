@@ -332,3 +332,7 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 
 ## Order form opens on tap (Jan 2, 2027 — Bebi)
 - The checkout form (`#co-form`) is hidden until the buyer taps **Start my order →** (`#co-open`, box `#co-closed`) or the bottom bar button. `openCheckout()` checks the bag: empty → shows `#co-empty` "Your bag is empty…" and keeps the form closed; else opens the form and scrolls to `#checkout`. Once open, the bar button submits the form as before. Reason: the page was too long with the form always showing.
+
+## My Baby Girl LINE shop check (Jan 2, 2027) — no website change needed
+- 13 products on shop.line.me/@mybabygirl.club. Our 5 still available at the same prices: MBG dk.grey / baby blue / white ฿930, Wassup grey / cream ฿850.
+- Sold out (not listed): Nylon set ฿2,190, MBG navy, MBG black, Wassup black, Baby navy ฿950, Baby white ฿950, 29 cap ฿1,150, My baby girl cap ฿1,090. Nothing new in stock to add.
