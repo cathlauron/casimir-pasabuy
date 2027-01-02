@@ -323,3 +323,8 @@ Pattern so far: up to ~1 kg = ฿720 · ~1–2 kg = ฿880 · above 2 kg = more 
 - First Dragon shipment delivered (ETA was Jan 8; arrived early). To do on the tracker: CSB-8VGWA (Angela) Jewel Random Doll + CSB-QY8FA (Rizza) Jewel Headband → "Arrived at our place"; website `jj_randoll_oh` (extra Jewel doll) → on hand. Reminder set in Google Calendar Jan 2, 6 PM PH.
 - Growth limit #2: this is the first successful Dragon test shipment.
 - Jan 2 (Saturday run): tracker updated — CSB-QY8FA Jewel Headband + CSB-8VGWA Jewel Random Doll → "Arrived at our place" (buyer page shows "Preparing in PH"). Website `jj_randoll_oh` → `ship:'onhand'`, tag "On hand". #3431997 still "Held by Customs" (PHLPost, Dec 21) — Bebi calls PHLPost Mon Jan 4. Local shipping fee for Rizza/Angela to be collected (Bebi sends the amount).
+
+## ✨ New tab (added Jan 2, 2027 — Bebi "yes sure" to the Saturday-run list)
+- Tab `new` (after Yoonighty), list `NEW`, grouped by couple like BL (`grp`), link `#new` / `#newdrops`. 9 in-stock GMMTV items, 5 slots each, ship A, `shipRate:0.5` (Dragon), `nocutoff:true`, tag "New":
+  MilkLove Acrylic Keychain (Girl Rules) ₱1,030 · MilkLove Customizable Acrylic Keychain ₱990 · MilkLove Phone Buckle ₱820 · MilkLove ID Holder Pin Keychain ₱630 · NamtanFilm Acrylic Keychain (Girl Rules) ₱1,030 · NamtanFilm Pin Set ₱720 · EmiBonnie Pin Set ₱720 · ViewMim Acrylic Keychain (Girl Rules) ₱1,030 · ViewMim Collectible Card Set ₱900. Real API weights (100–250 g).
+- Photos `img/gr_ml|gr_nf|gr_vm|ml_custom|ml_buckle|ml_idholder|nf_pins|eb_pins|vm_cards.jpg` = GMMTV product images via the built-in browser (`/_next/image?url=…/product/<img_primary>`), GMMTV logo corner painted out. Banner group added. Tracker THB updated.
